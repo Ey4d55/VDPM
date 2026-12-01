@@ -1,0 +1,4 @@
+track,candidates,corners,vdpm_package_s,vdpm_vectorised_s,pointmass_qss_s,reference_qss_s
+Monza,100,8,0.00321327,4.15328e-05,0.202514,22.0881
+Budapest,100,12,0.00479278,5.21618e-05,0.154179,16.8742
+Spa,100,15,0.0058261,5.71144e-05,0.243173,26.0303

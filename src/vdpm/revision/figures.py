@@ -114,7 +114,7 @@ def fig_operating_points() -> tuple[Any, str]:
         _clean(a)
     fig.tight_layout()
     cap = (
-        "Table 1 inputs (m = 800 kg, A = 1.5 m^2, rho = 1.225 kg/m^3, mu = 1.5). (a, b) Drag and downforce "
+        "Table 3 inputs (m = 800 kg, A = 1.5 m^2, rho = 1.225 kg/m^3, mu = 1.5). (a, b) Drag and downforce "
         "against speed; dashed lines mark every speed that appears in the original manuscript. (c) Margin at "
         "30 m/s against radius, with the three gate cases of Table 3."
     )
@@ -124,6 +124,14 @@ def fig_operating_points() -> tuple[Any, str]:
 # --------------------------------------------------------------------------- #
 # Real circuits and aero map
 # --------------------------------------------------------------------------- #
+
+
+_TRACK_LABELS = {"SaoPaulo": "São Paulo", "MexicoCity": "Mexico City", "YasMarina": "Yas Marina"}
+
+
+def track_label(name: str) -> str:
+    """Circuit name for display (the database uses names without spaces)."""
+    return _TRACK_LABELS.get(name, name)
 
 
 def fig_tracks(study: Any) -> tuple[Any, str]:
@@ -136,11 +144,11 @@ def fig_tracks(study: Any) -> tuple[Any, str]:
         for kind, ix in td.layout.pieces:
             if kind == "corner":
                 ax.plot(x[ix], y[ix], color=BLUE, lw=1.6, solid_capstyle="round")
-        ax.set_aspect("equal")
+        ax.set_aspect("equal", adjustable="datalim")
         ax.axis("off")
         split = "train" if t in study.train else "test"
         ax.set_title(
-            f"{t}\ns = {td.straight_fraction:.2f}, {len(td.apex_radius)} corners, {split}",
+            f"{track_label(t)}\ns = {td.straight_fraction:.2f}, {len(td.apex_radius)} corners, {split}",
             fontsize=7.5,
             color=INK,
         )
@@ -183,7 +191,7 @@ def fig_aeromap(sections_csv: Path, candidates_csv: Path) -> tuple[Any, str]:
         )
         ax.set(xlabel="Angle of attack (deg)", ylabel=lab)
         _clean(ax)
-        _label(ax, "(ab"[j + 1] + ")")
+        _label(ax, f"({'ab'[j]})")
     axes[0].legend(frameon=False, fontsize=7)
     ax = axes[2]
     sc = ax.scatter(
@@ -209,11 +217,13 @@ def fig_aeromap(sections_csv: Path, candidates_csv: Path) -> tuple[Any, str]:
             mec="white",
             mew=1,
         )
+        left = s is cons.SETUP_B
         ax.annotate(
-            s.name + " (Table 1)",
+            s.name,
             (s.drag_coefficient, s.downforce_coefficient),
             textcoords="offset points",
-            xytext=(6, -3),
+            xytext=(-6, -3) if left else (6, -3),
+            ha="right" if left else "left",
             fontsize=7,
             color=INK,
         )
@@ -224,7 +234,7 @@ def fig_aeromap(sections_csv: Path, candidates_csv: Path) -> tuple[Any, str]:
     cap = (
         "(a, b) 2D section coefficients from the OpenFOAM campaign (inverted NACA 4412, Re = 8.6e5, medium "
         "mesh). (c) The 100 composed car-level candidates, coloured by front aero balance; diamonds: the "
-        "prescribed Setups A and B of Table 1."
+        "prescribed Setups A and B of Table 3."
     )
     return fig, cap
 
@@ -520,7 +530,7 @@ def fig_plausibility(path: Path) -> tuple[Any, str]:
     for r in rows:
         if abs(r["error_pct"]) > 2.5:
             ax.annotate(
-                r["track"],
+                track_label(r["track"]),
                 (r["measured_s"], r["simulated_s"]),
                 textcoords="offset points",
                 xytext=(4, -9),

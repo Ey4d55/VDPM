@@ -28,7 +28,7 @@ import {
 } from "./engine";
 import { setupColour, THEMES, type ChartTheme, type ThemeName } from "./theme";
 
-export const APP_VERSION = "0.1.0";
+export const APP_VERSION = "0.2.0";
 export type CircuitKey = "A" | "B" | "C";
 
 export type CircuitSource = { kind: "reference"; key: CircuitKey } | { kind: "custom"; circuit: Circuit };

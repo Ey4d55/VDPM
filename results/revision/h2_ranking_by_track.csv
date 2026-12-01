@@ -1,0 +1,109 @@
+track,split,method,kendall_tau,spearman_rho,regret_s,top5_hit,pick_feasible,pick
+Austin,train,VDPM (calibrated weights),0.812929,0.949259,0,1,1,FW12.0-h0.35-RW12.0
+Austin,train,VDPM (manuscript default weights),0.435556,0.601944,0.0909972,1,1,FW09.0-h0.35-RW09.0
+Austin,train,Drag only,-0.564444,-0.75796,2.25457,0,1,FW00.0-h0.35-RW00.0
+Austin,train,Downforce only,0.78101,0.930669,0,1,1,FW12.0-h0.35-RW12.0
+Austin,train,Efficiency (C_DF/C_D),0.730101,0.895206,0.0565925,1,1,FW09.0-h0.35-RW12.0
+Austin,train,Point-mass QSS lap time,0.808889,0.948575,0,1,1,FW12.0-h0.35-RW12.0
+Budapest,test,VDPM (calibrated weights),0.800808,0.94039,0,1,1,FW12.0-h0.35-RW12.0
+Budapest,test,VDPM (manuscript default weights),0.268687,0.369805,0.236548,0,1,FW09.0-h0.35-RW06.0
+Budapest,test,Drag only,-0.612121,-0.808713,2.26618,0,1,FW00.0-h0.35-RW00.0
+Budapest,test,Downforce only,0.813333,0.949979,0,1,1,FW12.0-h0.35-RW12.0
+Budapest,test,Efficiency (C_DF/C_D),0.700202,0.867327,0.0821778,1,1,FW09.0-h0.35-RW12.0
+Budapest,test,Point-mass QSS lap time,0.822626,0.955452,0,1,1,FW12.0-h0.35-RW12.0
+Catalunya,train,VDPM (calibrated weights),0.805657,0.945299,0,1,1,FW12.0-h0.35-RW12.0
+Catalunya,train,VDPM (manuscript default weights),0.400404,0.552823,0.105582,1,1,FW09.0-h0.35-RW09.0
+Catalunya,train,Drag only,-0.582222,-0.77883,2.10736,0,1,FW00.0-h0.35-RW00.0
+Catalunya,train,Downforce only,0.793939,0.939046,0,1,1,FW12.0-h0.35-RW12.0
+Catalunya,train,Efficiency (C_DF/C_D),0.716364,0.883852,0.0651266,1,1,FW09.0-h0.35-RW12.0
+Catalunya,train,Point-mass QSS lap time,0.814949,0.950903,0,1,1,FW12.0-h0.35-RW12.0
+Hockenheim,train,VDPM (calibrated weights),0.789899,0.937762,0.029886,1,1,FW09.0-h0.35-RW12.0
+Hockenheim,train,VDPM (manuscript default weights),-0.189495,-0.297282,0.421244,0,1,FW06.0-h0.35-RW03.0
+Hockenheim,train,Drag only,-0.534141,-0.722484,1.50096,0,1,FW00.0-h0.35-RW00.0
+Hockenheim,train,Downforce only,0.757172,0.912067,0,1,1,FW12.0-h0.35-RW12.0
+Hockenheim,train,Efficiency (C_DF/C_D),0.745859,0.906163,0.029886,1,1,FW09.0-h0.35-RW12.0
+Hockenheim,train,Point-mass QSS lap time,0.80202,0.940906,0,1,1,FW12.0-h0.35-RW12.0
+Melbourne,test,VDPM (calibrated weights),0.780202,0.930777,0,1,1,FW12.0-h0.35-RW12.0
+Melbourne,test,VDPM (manuscript default weights),0.0836364,0.120132,0.399281,0,1,FW06.0-h0.35-RW06.0
+Melbourne,test,Drag only,-0.532929,-0.721872,1.69411,0,1,FW00.0-h0.35-RW00.0
+Melbourne,test,Downforce only,0.743838,0.903042,0,1,1,FW12.0-h0.35-RW12.0
+Melbourne,test,Efficiency (C_DF/C_D),0.726869,0.892037,0.0396099,1,1,FW09.0-h0.35-RW12.0
+Melbourne,test,Point-mass QSS lap time,0.778586,0.929337,0,1,1,FW12.0-h0.35-RW12.0
+MexicoCity,test,VDPM (calibrated weights),0.881212,0.978062,0,1,1,FW09.0-h0.35-RW12.0
+MexicoCity,test,VDPM (manuscript default weights),-0.304242,-0.453141,0.69472,0,1,FW03.0-h0.35-RW00.0
+MexicoCity,test,Drag only,-0.509899,-0.686985,1.0532,0,1,FW00.0-h0.35-RW00.0
+MexicoCity,test,Downforce only,0.77899,0.927105,0.00230002,1,1,FW12.0-h0.35-RW12.0
+MexicoCity,test,Efficiency (C_DF/C_D),0.858182,0.969865,0,1,1,FW09.0-h0.35-RW12.0
+MexicoCity,test,Point-mass QSS lap time,0.908283,0.985503,0,1,1,FW09.0-h0.35-RW12.0
+Montreal,train,VDPM (calibrated weights),0.927273,0.990663,0,1,1,FW09.0-h0.35-RW12.0
+Montreal,train,VDPM (manuscript default weights),-0.33697,-0.478428,0.7829,0,1,FW00.0-h0.22-RW00.0
+Montreal,train,Drag only,-0.450505,-0.611581,0.890646,0,1,FW00.0-h0.35-RW00.0
+Montreal,train,Downforce only,0.729293,0.889469,0.0181624,1,1,FW12.0-h0.35-RW12.0
+Montreal,train,Efficiency (C_DF/C_D),0.921616,0.989655,0,1,1,FW09.0-h0.35-RW12.0
+Montreal,train,Point-mass QSS lap time,0.928081,0.991587,0,1,1,FW09.0-h0.35-RW12.0
+Monza,test,VDPM (calibrated weights),0.558384,0.753663,0.132803,0,1,FW12.0-h0.35-RW12.0
+Monza,test,VDPM (manuscript default weights),-0.0622222,-0.142862,0.498997,0,1,FW03.0-h0.35-RW00.0
+Monza,test,Drag only,-0.209293,-0.334377,0.960566,0,1,FW00.0-h0.35-RW00.0
+Monza,test,Downforce only,0.440404,0.615578,0.132803,0,1,FW12.0-h0.35-RW12.0
+Monza,test,Efficiency (C_DF/C_D),0.63596,0.833039,0.0831358,0,1,FW09.0-h0.35-RW12.0
+Monza,test,Point-mass QSS lap time,0.664242,0.86447,0.0283276,1,1,FW09.0-h0.35-RW09.0
+Sakhir,test,VDPM (calibrated weights),0.876768,0.976994,0.00451551,1,1,FW09.0-h0.35-RW12.0
+Sakhir,test,VDPM (manuscript default weights),-0.233535,-0.366025,0.814881,0,1,FW03.0-h0.35-RW03.0
+Sakhir,test,Drag only,-0.521212,-0.705647,1.44389,0,1,FW00.0-h0.35-RW00.0
+Sakhir,test,Downforce only,0.782222,0.930657,0,1,1,FW12.0-h0.35-RW12.0
+Sakhir,test,Efficiency (C_DF/C_D),0.823434,0.954047,0.00451551,1,1,FW09.0-h0.35-RW12.0
+Sakhir,test,Point-mass QSS lap time,0.878788,0.977246,0.00451551,1,1,FW09.0-h0.35-RW12.0
+SaoPaulo,train,VDPM (calibrated weights),0.817374,0.949643,0,1,1,FW12.0-h0.35-RW12.0
+SaoPaulo,train,VDPM (manuscript default weights),0.489293,0.676424,0.00712797,1,1,FW09.0-h0.35-RW09.0
+SaoPaulo,train,Drag only,-0.481212,-0.663654,1.31647,0,1,FW00.0-h0.35-RW00.0
+SaoPaulo,train,Downforce only,0.722828,0.892265,0,1,1,FW12.0-h0.35-RW12.0
+SaoPaulo,train,Efficiency (C_DF/C_D),0.795556,0.938086,0.00164605,1,1,FW09.0-h0.35-RW12.0
+SaoPaulo,train,Point-mass QSS lap time,0.82303,0.952319,0.00164605,1,1,FW09.0-h0.35-RW12.0
+Sepang,test,VDPM (calibrated weights),0.778182,0.930381,0,1,1,FW12.0-h0.35-RW12.0
+Sepang,test,VDPM (manuscript default weights),0.136162,0.196064,0.451295,0,1,FW06.0-h0.35-RW06.0
+Sepang,test,Drag only,-0.544646,-0.736634,2.0339,0,1,FW00.0-h0.35-RW00.0
+Sepang,test,Downforce only,0.754747,0.911947,0,1,1,FW12.0-h0.35-RW12.0
+Sepang,test,Efficiency (C_DF/C_D),0.721616,0.889145,0.0430258,1,1,FW09.0-h0.35-RW12.0
+Sepang,test,Point-mass QSS lap time,0.782626,0.933897,0.0430258,1,1,FW09.0-h0.35-RW12.0
+Shanghai,test,VDPM (calibrated weights),0.78101,0.931089,0.0304886,1,1,FW09.0-h0.35-RW12.0
+Shanghai,test,VDPM (manuscript default weights),-0.201616,-0.316328,0.507172,0,1,FW06.0-h0.35-RW03.0
+Shanghai,test,Drag only,-0.536566,-0.725233,2.03003,0,1,FW00.0-h0.35-RW00.0
+Shanghai,test,Downforce only,0.756364,0.914719,0,1,1,FW12.0-h0.35-RW12.0
+Shanghai,test,Efficiency (C_DF/C_D),0.742626,0.903246,0.0304886,1,1,FW09.0-h0.35-RW12.0
+Shanghai,test,Point-mass QSS lap time,0.799596,0.942466,0,1,1,FW12.0-h0.35-RW12.0
+Silverstone,train,VDPM (calibrated weights),0.713535,0.886121,0.0105104,1,1,FW12.0-h0.35-RW12.0
+Silverstone,train,VDPM (manuscript default weights),0.427475,0.581902,0.0356595,1,1,FW09.0-h0.35-RW09.0
+Silverstone,train,Drag only,-0.488889,-0.678656,2.24616,0,1,FW00.0-h0.35-RW00.0
+Silverstone,train,Downforce only,0.67798,0.854953,0.0105104,1,1,FW12.0-h0.35-RW12.0
+Silverstone,train,Efficiency (C_DF/C_D),0.679596,0.862766,0.0466545,1,1,FW09.0-h0.35-RW12.0
+Silverstone,train,Point-mass QSS lap time,0.707071,0.887117,0.0466545,1,1,FW09.0-h0.35-RW12.0
+Sochi,train,VDPM (calibrated weights),0.835152,0.96072,0.0160208,1,1,FW12.0-h0.35-RW12.0
+Sochi,train,VDPM (manuscript default weights),0.376566,0.551779,0.0662273,1,1,FW09.0-h0.35-RW06.0
+Sochi,train,Drag only,-0.465455,-0.632199,1.22583,0,1,FW00.0-h0.35-RW00.0
+Sochi,train,Downforce only,0.734545,0.895158,0.0160208,1,1,FW12.0-h0.35-RW12.0
+Sochi,train,Efficiency (C_DF/C_D),0.884848,0.979166,0,1,1,FW09.0-h0.35-RW12.0
+Sochi,train,Point-mass QSS lap time,0.89899,0.98411,0,1,1,FW09.0-h0.35-RW12.0
+Spa,train,VDPM (calibrated weights),0.664242,0.853153,0.0704186,0,1,FW12.0-h0.35-RW12.0
+Spa,train,VDPM (manuscript default weights),0.0286869,0.00127213,0.300763,0,1,FW06.0-h0.35-RW03.0
+Spa,train,Drag only,-0.38101,-0.56132,1.92458,0,1,FW00.0-h0.35-RW00.0
+Spa,train,Downforce only,0.591111,0.783126,0.0704186,0,1,FW12.0-h0.35-RW12.0
+Spa,train,Efficiency (C_DF/C_D),0.690505,0.875548,0.0463029,0,1,FW09.0-h0.35-RW12.0
+Spa,train,Point-mass QSS lap time,0.685657,0.871287,0.0463029,0,1,FW09.0-h0.35-RW12.0
+Spielberg,test,VDPM (calibrated weights),0.848889,0.965569,0,1,1,FW09.0-h0.35-RW12.0
+Spielberg,test,VDPM (manuscript default weights),-0.242828,-0.375446,0.572998,0,1,FW03.0-h0.35-RW00.0
+Spielberg,test,Drag only,-0.45697,-0.628299,0.927716,0,1,FW00.0-h0.35-RW00.0
+Spielberg,test,Downforce only,0.717172,0.88438,0.011212,1,1,FW12.0-h0.35-RW12.0
+Spielberg,test,Efficiency (C_DF/C_D),0.847273,0.964632,0,1,1,FW09.0-h0.35-RW12.0
+Spielberg,test,Point-mass QSS lap time,0.855354,0.969133,0,1,1,FW09.0-h0.35-RW12.0
+Suzuka,test,VDPM (calibrated weights),0.714343,0.889649,0.00769419,1,1,FW12.0-h0.35-RW12.0
+Suzuka,test,VDPM (manuscript default weights),0.649697,0.830963,0.03735,1,1,FW09.0-h0.35-RW12.0
+Suzuka,test,Drag only,-0.481212,-0.672283,1.9488,0,1,FW00.0-h0.35-RW00.0
+Suzuka,test,Downforce only,0.679192,0.85769,0.00769419,1,1,FW12.0-h0.35-RW12.0
+Suzuka,test,Efficiency (C_DF/C_D),0.691313,0.872691,0.03735,1,1,FW09.0-h0.35-RW12.0
+Suzuka,test,Point-mass QSS lap time,0.724444,0.896958,0.00769419,1,1,FW12.0-h0.35-RW12.0
+YasMarina,train,VDPM (calibrated weights),0.881616,0.978278,0.00427504,1,1,FW09.0-h0.35-RW12.0
+YasMarina,train,VDPM (manuscript default weights),-0.179394,-0.28246,0.412203,0,1,FW06.0-h0.35-RW03.0
+YasMarina,train,Drag only,-0.522828,-0.708683,1.57748,0,1,FW00.0-h0.35-RW00.0
+YasMarina,train,Downforce only,0.783838,0.932505,0,1,1,FW12.0-h0.35-RW12.0
+YasMarina,train,Efficiency (C_DF/C_D),0.826667,0.954443,0.00427504,1,1,FW09.0-h0.35-RW12.0
+YasMarina,train,Point-mass QSS lap time,0.886061,0.979694,0,1,1,FW12.0-h0.35-RW12.0

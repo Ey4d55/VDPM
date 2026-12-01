@@ -295,3 +295,24 @@ def test_gci_oscillatory_uses_half_range():
     out = gci(1.00, 1.02, 0.99, 1.0, 1.4, 2.0)
     assert out["convergence"] == "oscillatory"
     assert out["gci_fine"] == pytest.approx(0.5 * (1.02 - 0.99) / 1.00)
+
+
+def test_adopted_uncertainty_rules():
+    mod = _analyze_module()
+    r = math.sqrt(2.0)
+    # credible observed order: Celik GCI is kept
+    f = [1.0 + 0.05 * h**1.5 for h in (1.0, r, r * r)]
+    res = mod.gci(*f, 1.0, r, r * r)
+    u = mod.adopted_uncertainty(res, f[1], f[2])
+    assert u["u_fine"] == res["gci_fine"] and "Celik" in u["u_method"]
+    # observed order far below the formal order: Roache, Fs = 3, p = 2
+    f = [1.000, 1.010, 1.0199]
+    res = mod.gci(*f, 1.0, r, r * r)
+    assert res["p"] < 1.0
+    u = mod.adopted_uncertainty(res, f[1], f[2])
+    assert u["u_fine"] == pytest.approx(3 * 0.010 / (r**2 - 1))
+    assert u["u_medium"] == pytest.approx(3 * abs(f[2] - f[1]) / f[1] / (r**2 - 1))
+    # oscillatory: half range
+    res = mod.gci(1.00, 1.02, 0.99, 1.0, r, r * r)
+    u = mod.adopted_uncertainty(res, 1.02, 0.99)
+    assert u["u_fine"] == pytest.approx(0.015)

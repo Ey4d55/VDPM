@@ -1,0 +1,361 @@
+lambda,track,method,reference_feasible,allowed,regret_s,pick_feasible,kendall_tau
+0.94,Suzuka,VDPM gated (calibrated weights),80,100,0.00769419,1,0.71596
+0.94,Suzuka,VDPM gated (manuscript default weights),80,100,0.03735,1,0.650909
+0.94,Suzuka,VDPM (calibrated weights) (no gate),80,100,0.00769419,1,0.714343
+0.94,Suzuka,VDPM (manuscript default weights) (no gate),80,100,0.03735,1,0.649697
+0.94,Suzuka,Drag only (no gate),80,100,1.9488,0,-0.481212
+0.94,Suzuka,Downforce only (no gate),80,100,0.00769419,1,0.679192
+0.94,Suzuka,Efficiency (C_DF/C_D) (no gate),80,100,0.03735,1,0.691313
+0.94,Suzuka,Point-mass QSS lap time (no gate),80,100,0.00769419,1,0.724444
+0.94,Budapest,VDPM gated (calibrated weights),80,100,0,1,0.79798
+0.94,Budapest,VDPM gated (manuscript default weights),80,100,0.236548,1,0.257778
+0.94,Budapest,VDPM (calibrated weights) (no gate),80,100,0,1,0.800808
+0.94,Budapest,VDPM (manuscript default weights) (no gate),80,100,0.236548,1,0.268687
+0.94,Budapest,Drag only (no gate),80,100,2.26618,0,-0.612121
+0.94,Budapest,Downforce only (no gate),80,100,0,1,0.813333
+0.94,Budapest,Efficiency (C_DF/C_D) (no gate),80,100,0.0821778,1,0.700202
+0.94,Budapest,Point-mass QSS lap time (no gate),80,100,0,1,0.822626
+0.94,Sepang,VDPM gated (calibrated weights),80,100,0.0430258,1,0.78101
+0.94,Sepang,VDPM gated (manuscript default weights),80,100,0.451295,1,0.168889
+0.94,Sepang,VDPM (calibrated weights) (no gate),80,100,0,1,0.778182
+0.94,Sepang,VDPM (manuscript default weights) (no gate),80,100,0.451295,1,0.136162
+0.94,Sepang,Drag only (no gate),80,100,2.0339,0,-0.544646
+0.94,Sepang,Downforce only (no gate),80,100,0,1,0.754747
+0.94,Sepang,Efficiency (C_DF/C_D) (no gate),80,100,0.0430258,1,0.721616
+0.94,Sepang,Point-mass QSS lap time (no gate),80,100,0.0430258,1,0.782626
+0.94,Shanghai,VDPM gated (calibrated weights),80,100,0.0304886,1,0.792323
+0.94,Shanghai,VDPM gated (manuscript default weights),80,100,0.507172,1,-0.0775758
+0.94,Shanghai,VDPM (calibrated weights) (no gate),80,100,0.0304886,1,0.78101
+0.94,Shanghai,VDPM (manuscript default weights) (no gate),80,100,0.507172,1,-0.201616
+0.94,Shanghai,Drag only (no gate),80,100,2.03003,0,-0.536566
+0.94,Shanghai,Downforce only (no gate),80,100,0,1,0.756364
+0.94,Shanghai,Efficiency (C_DF/C_D) (no gate),80,100,0.0304886,1,0.742626
+0.94,Shanghai,Point-mass QSS lap time (no gate),80,100,0,1,0.799596
+0.94,Melbourne,VDPM gated (calibrated weights),80,100,0,1,0.780202
+0.94,Melbourne,VDPM gated (manuscript default weights),80,100,0.399281,1,0.10303
+0.94,Melbourne,VDPM (calibrated weights) (no gate),80,100,0,1,0.780202
+0.94,Melbourne,VDPM (manuscript default weights) (no gate),80,100,0.399281,1,0.0836364
+0.94,Melbourne,Drag only (no gate),80,100,1.69411,0,-0.532929
+0.94,Melbourne,Downforce only (no gate),80,100,0,1,0.743838
+0.94,Melbourne,Efficiency (C_DF/C_D) (no gate),80,100,0.0396099,1,0.726869
+0.94,Melbourne,Point-mass QSS lap time (no gate),80,100,0,1,0.778586
+0.94,MexicoCity,VDPM gated (calibrated weights),90,100,0,1,0.894141
+0.94,MexicoCity,VDPM gated (manuscript default weights),90,100,0.309346,1,-0.229899
+0.94,MexicoCity,VDPM (calibrated weights) (no gate),90,100,0,1,0.881212
+0.94,MexicoCity,VDPM (manuscript default weights) (no gate),90,100,0.69472,1,-0.304242
+0.94,MexicoCity,Drag only (no gate),90,100,1.0532,0,-0.509899
+0.94,MexicoCity,Downforce only (no gate),90,100,0.00230002,1,0.77899
+0.94,MexicoCity,Efficiency (C_DF/C_D) (no gate),90,100,0,1,0.858182
+0.94,MexicoCity,Point-mass QSS lap time (no gate),90,100,0,1,0.908283
+0.94,Sakhir,VDPM gated (calibrated weights),80,100,0.00451551,1,0.880808
+0.94,Sakhir,VDPM gated (manuscript default weights),80,100,0.409326,1,-0.176162
+0.94,Sakhir,VDPM (calibrated weights) (no gate),80,100,0.00451551,1,0.876768
+0.94,Sakhir,VDPM (manuscript default weights) (no gate),80,100,0.814881,1,-0.233535
+0.94,Sakhir,Drag only (no gate),80,100,1.44389,0,-0.521212
+0.94,Sakhir,Downforce only (no gate),80,100,0,1,0.782222
+0.94,Sakhir,Efficiency (C_DF/C_D) (no gate),80,100,0.00451551,1,0.823434
+0.94,Sakhir,Point-mass QSS lap time (no gate),80,100,0.00451551,1,0.878788
+0.94,Spielberg,VDPM gated (calibrated weights),90,100,0,1,0.850909
+0.94,Spielberg,VDPM gated (manuscript default weights),90,100,0.500451,1,-0.178182
+0.94,Spielberg,VDPM (calibrated weights) (no gate),90,100,0,1,0.848889
+0.94,Spielberg,VDPM (manuscript default weights) (no gate),90,100,0.572998,1,-0.242828
+0.94,Spielberg,Drag only (no gate),90,100,0.927716,0,-0.45697
+0.94,Spielberg,Downforce only (no gate),90,100,0.011212,1,0.717172
+0.94,Spielberg,Efficiency (C_DF/C_D) (no gate),90,100,0,1,0.847273
+0.94,Spielberg,Point-mass QSS lap time (no gate),90,100,0,1,0.855354
+0.94,Monza,VDPM gated (calibrated weights),80,100,0.132803,1,0.560808
+0.94,Monza,VDPM gated (manuscript default weights),80,100,0.464424,1,-0.0165657
+0.94,Monza,VDPM (calibrated weights) (no gate),80,100,0.132803,1,0.558384
+0.94,Monza,VDPM (manuscript default weights) (no gate),80,100,0.498997,1,-0.0622222
+0.94,Monza,Drag only (no gate),80,100,0.960566,0,-0.209293
+0.94,Monza,Downforce only (no gate),80,100,0.132803,1,0.440404
+0.94,Monza,Efficiency (C_DF/C_D) (no gate),80,100,0.0831358,1,0.63596
+0.94,Monza,Point-mass QSS lap time (no gate),80,100,0.0283276,1,0.664242
+0.96,Suzuka,VDPM gated (calibrated weights),75,100,0.00769419,1,0.716364
+0.96,Suzuka,VDPM gated (manuscript default weights),75,100,0.03735,1,0.639192
+0.96,Suzuka,VDPM (calibrated weights) (no gate),75,100,0.00769419,1,0.714343
+0.96,Suzuka,VDPM (manuscript default weights) (no gate),75,100,0.03735,1,0.649697
+0.96,Suzuka,Drag only (no gate),75,100,1.9488,0,-0.481212
+0.96,Suzuka,Downforce only (no gate),75,100,0.00769419,1,0.679192
+0.96,Suzuka,Efficiency (C_DF/C_D) (no gate),75,100,0.03735,1,0.691313
+0.96,Suzuka,Point-mass QSS lap time (no gate),75,100,0.00769419,1,0.724444
+0.96,Budapest,VDPM gated (calibrated weights),75,100,0,1,0.794747
+0.96,Budapest,VDPM gated (manuscript default weights),75,100,0.236548,1,0.226667
+0.96,Budapest,VDPM (calibrated weights) (no gate),75,100,0,1,0.800808
+0.96,Budapest,VDPM (manuscript default weights) (no gate),75,100,0.236548,1,0.268687
+0.96,Budapest,Drag only (no gate),75,100,2.26618,0,-0.612121
+0.96,Budapest,Downforce only (no gate),75,100,0,1,0.813333
+0.96,Budapest,Efficiency (C_DF/C_D) (no gate),75,100,0.0821778,1,0.700202
+0.96,Budapest,Point-mass QSS lap time (no gate),75,100,0,1,0.822626
+0.96,Sepang,VDPM gated (calibrated weights),75,100,0,1,0.778586
+0.96,Sepang,VDPM gated (manuscript default weights),75,100,0.451295,1,0.125657
+0.96,Sepang,VDPM (calibrated weights) (no gate),75,100,0,1,0.778182
+0.96,Sepang,VDPM (manuscript default weights) (no gate),75,100,0.451295,1,0.136162
+0.96,Sepang,Drag only (no gate),75,100,2.0339,0,-0.544646
+0.96,Sepang,Downforce only (no gate),75,100,0,1,0.754747
+0.96,Sepang,Efficiency (C_DF/C_D) (no gate),75,100,0.0430258,1,0.721616
+0.96,Sepang,Point-mass QSS lap time (no gate),75,100,0.0430258,1,0.782626
+0.96,Shanghai,VDPM gated (calibrated weights),65,100,0.0304886,1,0.77899
+0.96,Shanghai,VDPM gated (manuscript default weights),65,100,0.507172,1,-0.15798
+0.96,Shanghai,VDPM (calibrated weights) (no gate),65,100,0.0304886,1,0.78101
+0.96,Shanghai,VDPM (manuscript default weights) (no gate),65,100,0.507172,1,-0.201616
+0.96,Shanghai,Drag only (no gate),65,100,2.03003,0,-0.536566
+0.96,Shanghai,Downforce only (no gate),65,100,0,1,0.756364
+0.96,Shanghai,Efficiency (C_DF/C_D) (no gate),65,100,0.0304886,1,0.742626
+0.96,Shanghai,Point-mass QSS lap time (no gate),65,100,0,1,0.799596
+0.96,Melbourne,VDPM gated (calibrated weights),75,100,0,1,0.777778
+0.96,Melbourne,VDPM gated (manuscript default weights),75,100,0.399281,1,0.0638384
+0.96,Melbourne,VDPM (calibrated weights) (no gate),75,100,0,1,0.780202
+0.96,Melbourne,VDPM (manuscript default weights) (no gate),75,100,0.399281,1,0.0836364
+0.96,Melbourne,Drag only (no gate),75,100,1.69411,0,-0.532929
+0.96,Melbourne,Downforce only (no gate),75,100,0,1,0.743838
+0.96,Melbourne,Efficiency (C_DF/C_D) (no gate),75,100,0.0396099,1,0.726869
+0.96,Melbourne,Point-mass QSS lap time (no gate),75,100,0,1,0.778586
+0.96,MexicoCity,VDPM gated (calibrated weights),75,100,0,1,0.867879
+0.96,MexicoCity,VDPM gated (manuscript default weights),75,100,0.595891,0,-0.284444
+0.96,MexicoCity,VDPM (calibrated weights) (no gate),75,100,0,1,0.881212
+0.96,MexicoCity,VDPM (manuscript default weights) (no gate),75,100,0.69472,0,-0.304242
+0.96,MexicoCity,Drag only (no gate),75,100,1.0532,0,-0.509899
+0.96,MexicoCity,Downforce only (no gate),75,100,0.00230002,1,0.77899
+0.96,MexicoCity,Efficiency (C_DF/C_D) (no gate),75,100,0,1,0.858182
+0.96,MexicoCity,Point-mass QSS lap time (no gate),75,100,0,1,0.908283
+0.96,Sakhir,VDPM gated (calibrated weights),75,100,0.00451551,1,0.875556
+0.96,Sakhir,VDPM gated (manuscript default weights),75,100,0.814881,0,-0.223434
+0.96,Sakhir,VDPM (calibrated weights) (no gate),75,100,0.00451551,1,0.876768
+0.96,Sakhir,VDPM (manuscript default weights) (no gate),75,100,0.814881,0,-0.233535
+0.96,Sakhir,Drag only (no gate),75,100,1.44389,0,-0.521212
+0.96,Sakhir,Downforce only (no gate),75,100,0,1,0.782222
+0.96,Sakhir,Efficiency (C_DF/C_D) (no gate),75,100,0.00451551,1,0.823434
+0.96,Sakhir,Point-mass QSS lap time (no gate),75,100,0.00451551,1,0.878788
+0.96,Spielberg,VDPM gated (calibrated weights),75,100,0,1,0.854141
+0.96,Spielberg,VDPM gated (manuscript default weights),75,100,0.500451,0,-0.223838
+0.96,Spielberg,VDPM (calibrated weights) (no gate),75,100,0,1,0.848889
+0.96,Spielberg,VDPM (manuscript default weights) (no gate),75,100,0.572998,0,-0.242828
+0.96,Spielberg,Drag only (no gate),75,100,0.927716,0,-0.45697
+0.96,Spielberg,Downforce only (no gate),75,100,0.011212,1,0.717172
+0.96,Spielberg,Efficiency (C_DF/C_D) (no gate),75,100,0,1,0.847273
+0.96,Spielberg,Point-mass QSS lap time (no gate),75,100,0,1,0.855354
+0.96,Monza,VDPM gated (calibrated weights),75,100,0.132803,1,0.562828
+0.96,Monza,VDPM gated (manuscript default weights),75,100,0.498997,0,-0.0468687
+0.96,Monza,VDPM (calibrated weights) (no gate),75,100,0.132803,1,0.558384
+0.96,Monza,VDPM (manuscript default weights) (no gate),75,100,0.498997,0,-0.0622222
+0.96,Monza,Drag only (no gate),75,100,0.960566,0,-0.209293
+0.96,Monza,Downforce only (no gate),75,100,0.132803,1,0.440404
+0.96,Monza,Efficiency (C_DF/C_D) (no gate),75,100,0.0831358,1,0.63596
+0.96,Monza,Point-mass QSS lap time (no gate),75,100,0.0283276,1,0.664242
+0.98,Suzuka,VDPM gated (calibrated weights),60,90,0.00769419,1,0.67191
+0.98,Suzuka,VDPM gated (manuscript default weights),60,90,0.03735,1,0.579026
+0.98,Suzuka,VDPM (calibrated weights) (no gate),60,100,0.00769419,1,0.714343
+0.98,Suzuka,VDPM (manuscript default weights) (no gate),60,100,0.03735,1,0.649697
+0.98,Suzuka,Drag only (no gate),60,100,1.9488,0,-0.481212
+0.98,Suzuka,Downforce only (no gate),60,100,0.00769419,1,0.679192
+0.98,Suzuka,Efficiency (C_DF/C_D) (no gate),60,100,0.03735,1,0.691313
+0.98,Suzuka,Point-mass QSS lap time (no gate),60,100,0.00769419,1,0.724444
+0.98,Budapest,VDPM gated (calibrated weights),60,90,0,1,0.759301
+0.98,Budapest,VDPM gated (manuscript default weights),60,90,0.236548,1,0.150562
+0.98,Budapest,VDPM (calibrated weights) (no gate),60,100,0,1,0.800808
+0.98,Budapest,VDPM (manuscript default weights) (no gate),60,100,0.236548,1,0.268687
+0.98,Budapest,Drag only (no gate),60,100,2.26618,0,-0.612121
+0.98,Budapest,Downforce only (no gate),60,100,0,1,0.813333
+0.98,Budapest,Efficiency (C_DF/C_D) (no gate),60,100,0.0821778,1,0.700202
+0.98,Budapest,Point-mass QSS lap time (no gate),60,100,0,1,0.822626
+0.98,Sepang,VDPM gated (calibrated weights),60,91,0,1,0.745543
+0.98,Sepang,VDPM gated (manuscript default weights),60,91,0.451295,1,0.0739927
+0.98,Sepang,VDPM (calibrated weights) (no gate),60,100,0,1,0.778182
+0.98,Sepang,VDPM (manuscript default weights) (no gate),60,100,0.451295,1,0.136162
+0.98,Sepang,Drag only (no gate),60,100,2.0339,0,-0.544646
+0.98,Sepang,Downforce only (no gate),60,100,0,1,0.754747
+0.98,Sepang,Efficiency (C_DF/C_D) (no gate),60,100,0.0430258,1,0.721616
+0.98,Sepang,Point-mass QSS lap time (no gate),60,100,0.0430258,1,0.782626
+0.98,Shanghai,VDPM gated (calibrated weights),60,90,0.0304886,1,0.738327
+0.98,Shanghai,VDPM gated (manuscript default weights),60,90,0.507172,1,-0.156055
+0.98,Shanghai,VDPM (calibrated weights) (no gate),60,100,0.0304886,1,0.78101
+0.98,Shanghai,VDPM (manuscript default weights) (no gate),60,100,0.507172,1,-0.201616
+0.98,Shanghai,Drag only (no gate),60,100,2.03003,0,-0.536566
+0.98,Shanghai,Downforce only (no gate),60,100,0,1,0.756364
+0.98,Shanghai,Efficiency (C_DF/C_D) (no gate),60,100,0.0304886,1,0.742626
+0.98,Shanghai,Point-mass QSS lap time (no gate),60,100,0,1,0.799596
+0.98,Melbourne,VDPM gated (calibrated weights),60,89,0,1,0.737487
+0.98,Melbourne,VDPM gated (manuscript default weights),60,89,0.399281,1,0.0459653
+0.98,Melbourne,VDPM (calibrated weights) (no gate),60,100,0,1,0.780202
+0.98,Melbourne,VDPM (manuscript default weights) (no gate),60,100,0.399281,1,0.0836364
+0.98,Melbourne,Drag only (no gate),60,100,1.69411,0,-0.532929
+0.98,Melbourne,Downforce only (no gate),60,100,0,1,0.743838
+0.98,Melbourne,Efficiency (C_DF/C_D) (no gate),60,100,0.0396099,1,0.726869
+0.98,Melbourne,Point-mass QSS lap time (no gate),60,100,0,1,0.778586
+0.98,MexicoCity,VDPM gated (calibrated weights),60,90,0,1,0.841199
+0.98,MexicoCity,VDPM gated (manuscript default weights),60,90,0.595891,0,-0.201498
+0.98,MexicoCity,VDPM (calibrated weights) (no gate),60,100,0,1,0.881212
+0.98,MexicoCity,VDPM (manuscript default weights) (no gate),60,100,0.69472,0,-0.304242
+0.98,MexicoCity,Drag only (no gate),60,100,1.0532,0,-0.509899
+0.98,MexicoCity,Downforce only (no gate),60,100,0.00230002,1,0.77899
+0.98,MexicoCity,Efficiency (C_DF/C_D) (no gate),60,100,0,1,0.858182
+0.98,MexicoCity,Point-mass QSS lap time (no gate),60,100,0,1,0.908283
+0.98,Sakhir,VDPM gated (calibrated weights),60,90,0.00451551,1,0.854682
+0.98,Sakhir,VDPM gated (manuscript default weights),60,90,0.814881,0,-0.157054
+0.98,Sakhir,VDPM (calibrated weights) (no gate),60,100,0.00451551,1,0.876768
+0.98,Sakhir,VDPM (manuscript default weights) (no gate),60,100,0.814881,0,-0.233535
+0.98,Sakhir,Drag only (no gate),60,100,1.44389,0,-0.521212
+0.98,Sakhir,Downforce only (no gate),60,100,0,1,0.782222
+0.98,Sakhir,Efficiency (C_DF/C_D) (no gate),60,100,0.00451551,1,0.823434
+0.98,Sakhir,Point-mass QSS lap time (no gate),60,100,0.00451551,1,0.878788
+0.98,Spielberg,VDPM gated (calibrated weights),60,90,0,1,0.830712
+0.98,Spielberg,VDPM gated (manuscript default weights),60,90,0.500451,0,-0.135081
+0.98,Spielberg,VDPM (calibrated weights) (no gate),60,100,0,1,0.848889
+0.98,Spielberg,VDPM (manuscript default weights) (no gate),60,100,0.572998,0,-0.242828
+0.98,Spielberg,Drag only (no gate),60,100,0.927716,0,-0.45697
+0.98,Spielberg,Downforce only (no gate),60,100,0.011212,1,0.717172
+0.98,Spielberg,Efficiency (C_DF/C_D) (no gate),60,100,0,1,0.847273
+0.98,Spielberg,Point-mass QSS lap time (no gate),60,100,0,1,0.855354
+0.98,Monza,VDPM gated (calibrated weights),60,91,0.132803,1,0.504274
+0.98,Monza,VDPM gated (manuscript default weights),60,91,0.464424,0,0.0656899
+0.98,Monza,VDPM (calibrated weights) (no gate),60,100,0.132803,1,0.558384
+0.98,Monza,VDPM (manuscript default weights) (no gate),60,100,0.498997,0,-0.0622222
+0.98,Monza,Drag only (no gate),60,100,0.960566,0,-0.209293
+0.98,Monza,Downforce only (no gate),60,100,0.132803,1,0.440404
+0.98,Monza,Efficiency (C_DF/C_D) (no gate),60,100,0.0831358,1,0.63596
+0.98,Monza,Point-mass QSS lap time (no gate),60,100,0.0283276,1,0.664242
+1,Suzuka,VDPM gated (calibrated weights),24,0,nan,nan,nan
+1,Suzuka,VDPM gated (manuscript default weights),24,0,nan,nan,nan
+1,Suzuka,VDPM (calibrated weights) (no gate),24,100,-0.0207199,0,0.714343
+1,Suzuka,VDPM (manuscript default weights) (no gate),24,100,0.008936,1,0.649697
+1,Suzuka,Drag only (no gate),24,100,1.92039,0,-0.481212
+1,Suzuka,Downforce only (no gate),24,100,-0.0207199,0,0.679192
+1,Suzuka,Efficiency (C_DF/C_D) (no gate),24,100,0.008936,1,0.691313
+1,Suzuka,Point-mass QSS lap time (no gate),24,100,-0.0207199,0,0.724444
+1,Budapest,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Budapest,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Budapest,VDPM (calibrated weights) (no gate),40,100,0,1,0.800808
+1,Budapest,VDPM (manuscript default weights) (no gate),40,100,0.236548,1,0.268687
+1,Budapest,Drag only (no gate),40,100,2.26618,0,-0.612121
+1,Budapest,Downforce only (no gate),40,100,0,1,0.813333
+1,Budapest,Efficiency (C_DF/C_D) (no gate),40,100,0.0821778,1,0.700202
+1,Budapest,Point-mass QSS lap time (no gate),40,100,0,1,0.822626
+1,Sepang,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Sepang,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Sepang,VDPM (calibrated weights) (no gate),40,100,0,1,0.778182
+1,Sepang,VDPM (manuscript default weights) (no gate),40,100,0.451295,0,0.136162
+1,Sepang,Drag only (no gate),40,100,2.0339,0,-0.544646
+1,Sepang,Downforce only (no gate),40,100,0,1,0.754747
+1,Sepang,Efficiency (C_DF/C_D) (no gate),40,100,0.0430258,1,0.721616
+1,Sepang,Point-mass QSS lap time (no gate),40,100,0.0430258,1,0.782626
+1,Shanghai,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Shanghai,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Shanghai,VDPM (calibrated weights) (no gate),40,100,0.0304886,1,0.78101
+1,Shanghai,VDPM (manuscript default weights) (no gate),40,100,0.507172,0,-0.201616
+1,Shanghai,Drag only (no gate),40,100,2.03003,0,-0.536566
+1,Shanghai,Downforce only (no gate),40,100,0,1,0.756364
+1,Shanghai,Efficiency (C_DF/C_D) (no gate),40,100,0.0304886,1,0.742626
+1,Shanghai,Point-mass QSS lap time (no gate),40,100,0,1,0.799596
+1,Melbourne,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Melbourne,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Melbourne,VDPM (calibrated weights) (no gate),40,100,0,1,0.780202
+1,Melbourne,VDPM (manuscript default weights) (no gate),40,100,0.399281,0,0.0836364
+1,Melbourne,Drag only (no gate),40,100,1.69411,0,-0.532929
+1,Melbourne,Downforce only (no gate),40,100,0,1,0.743838
+1,Melbourne,Efficiency (C_DF/C_D) (no gate),40,100,0.0396099,1,0.726869
+1,Melbourne,Point-mass QSS lap time (no gate),40,100,0,1,0.778586
+1,MexicoCity,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,MexicoCity,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,MexicoCity,VDPM (calibrated weights) (no gate),40,100,0,1,0.881212
+1,MexicoCity,VDPM (manuscript default weights) (no gate),40,100,0.69472,0,-0.304242
+1,MexicoCity,Drag only (no gate),40,100,1.0532,0,-0.509899
+1,MexicoCity,Downforce only (no gate),40,100,0.00230002,1,0.77899
+1,MexicoCity,Efficiency (C_DF/C_D) (no gate),40,100,0,1,0.858182
+1,MexicoCity,Point-mass QSS lap time (no gate),40,100,0,1,0.908283
+1,Sakhir,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Sakhir,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Sakhir,VDPM (calibrated weights) (no gate),40,100,0.00451551,1,0.876768
+1,Sakhir,VDPM (manuscript default weights) (no gate),40,100,0.814881,0,-0.233535
+1,Sakhir,Drag only (no gate),40,100,1.44389,0,-0.521212
+1,Sakhir,Downforce only (no gate),40,100,0,1,0.782222
+1,Sakhir,Efficiency (C_DF/C_D) (no gate),40,100,0.00451551,1,0.823434
+1,Sakhir,Point-mass QSS lap time (no gate),40,100,0.00451551,1,0.878788
+1,Spielberg,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Spielberg,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Spielberg,VDPM (calibrated weights) (no gate),40,100,0,1,0.848889
+1,Spielberg,VDPM (manuscript default weights) (no gate),40,100,0.572998,0,-0.242828
+1,Spielberg,Drag only (no gate),40,100,0.927716,0,-0.45697
+1,Spielberg,Downforce only (no gate),40,100,0.011212,1,0.717172
+1,Spielberg,Efficiency (C_DF/C_D) (no gate),40,100,0,1,0.847273
+1,Spielberg,Point-mass QSS lap time (no gate),40,100,0,1,0.855354
+1,Monza,VDPM gated (calibrated weights),40,0,nan,nan,nan
+1,Monza,VDPM gated (manuscript default weights),40,0,nan,nan,nan
+1,Monza,VDPM (calibrated weights) (no gate),40,100,0.132803,1,0.558384
+1,Monza,VDPM (manuscript default weights) (no gate),40,100,0.498997,0,-0.0622222
+1,Monza,Drag only (no gate),40,100,0.960566,0,-0.209293
+1,Monza,Downforce only (no gate),40,100,0.132803,1,0.440404
+1,Monza,Efficiency (C_DF/C_D) (no gate),40,100,0.0831358,1,0.63596
+1,Monza,Point-mass QSS lap time (no gate),40,100,0.0283276,1,0.664242
+1.02,Suzuka,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Suzuka,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Suzuka,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.714343
+1.02,Suzuka,VDPM (manuscript default weights) (no gate),0,100,nan,nan,0.649697
+1.02,Suzuka,Drag only (no gate),0,100,nan,nan,-0.481212
+1.02,Suzuka,Downforce only (no gate),0,100,nan,nan,0.679192
+1.02,Suzuka,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.691313
+1.02,Suzuka,Point-mass QSS lap time (no gate),0,100,nan,nan,0.724444
+1.02,Budapest,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Budapest,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Budapest,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.800808
+1.02,Budapest,VDPM (manuscript default weights) (no gate),0,100,nan,nan,0.268687
+1.02,Budapest,Drag only (no gate),0,100,nan,nan,-0.612121
+1.02,Budapest,Downforce only (no gate),0,100,nan,nan,0.813333
+1.02,Budapest,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.700202
+1.02,Budapest,Point-mass QSS lap time (no gate),0,100,nan,nan,0.822626
+1.02,Sepang,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Sepang,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Sepang,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.778182
+1.02,Sepang,VDPM (manuscript default weights) (no gate),0,100,nan,nan,0.136162
+1.02,Sepang,Drag only (no gate),0,100,nan,nan,-0.544646
+1.02,Sepang,Downforce only (no gate),0,100,nan,nan,0.754747
+1.02,Sepang,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.721616
+1.02,Sepang,Point-mass QSS lap time (no gate),0,100,nan,nan,0.782626
+1.02,Shanghai,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Shanghai,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Shanghai,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.78101
+1.02,Shanghai,VDPM (manuscript default weights) (no gate),0,100,nan,nan,-0.201616
+1.02,Shanghai,Drag only (no gate),0,100,nan,nan,-0.536566
+1.02,Shanghai,Downforce only (no gate),0,100,nan,nan,0.756364
+1.02,Shanghai,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.742626
+1.02,Shanghai,Point-mass QSS lap time (no gate),0,100,nan,nan,0.799596
+1.02,Melbourne,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Melbourne,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Melbourne,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.780202
+1.02,Melbourne,VDPM (manuscript default weights) (no gate),0,100,nan,nan,0.0836364
+1.02,Melbourne,Drag only (no gate),0,100,nan,nan,-0.532929
+1.02,Melbourne,Downforce only (no gate),0,100,nan,nan,0.743838
+1.02,Melbourne,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.726869
+1.02,Melbourne,Point-mass QSS lap time (no gate),0,100,nan,nan,0.778586
+1.02,MexicoCity,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,MexicoCity,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,MexicoCity,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.881212
+1.02,MexicoCity,VDPM (manuscript default weights) (no gate),0,100,nan,nan,-0.304242
+1.02,MexicoCity,Drag only (no gate),0,100,nan,nan,-0.509899
+1.02,MexicoCity,Downforce only (no gate),0,100,nan,nan,0.77899
+1.02,MexicoCity,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.858182
+1.02,MexicoCity,Point-mass QSS lap time (no gate),0,100,nan,nan,0.908283
+1.02,Sakhir,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Sakhir,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Sakhir,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.876768
+1.02,Sakhir,VDPM (manuscript default weights) (no gate),0,100,nan,nan,-0.233535
+1.02,Sakhir,Drag only (no gate),0,100,nan,nan,-0.521212
+1.02,Sakhir,Downforce only (no gate),0,100,nan,nan,0.782222
+1.02,Sakhir,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.823434
+1.02,Sakhir,Point-mass QSS lap time (no gate),0,100,nan,nan,0.878788
+1.02,Spielberg,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Spielberg,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Spielberg,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.848889
+1.02,Spielberg,VDPM (manuscript default weights) (no gate),0,100,nan,nan,-0.242828
+1.02,Spielberg,Drag only (no gate),0,100,nan,nan,-0.45697
+1.02,Spielberg,Downforce only (no gate),0,100,nan,nan,0.717172
+1.02,Spielberg,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.847273
+1.02,Spielberg,Point-mass QSS lap time (no gate),0,100,nan,nan,0.855354
+1.02,Monza,VDPM gated (calibrated weights),0,0,nan,nan,nan
+1.02,Monza,VDPM gated (manuscript default weights),0,0,nan,nan,nan
+1.02,Monza,VDPM (calibrated weights) (no gate),0,100,nan,nan,0.558384
+1.02,Monza,VDPM (manuscript default weights) (no gate),0,100,nan,nan,-0.0622222
+1.02,Monza,Drag only (no gate),0,100,nan,nan,-0.209293
+1.02,Monza,Downforce only (no gate),0,100,nan,nan,0.440404
+1.02,Monza,Efficiency (C_DF/C_D) (no gate),0,100,nan,nan,0.63596
+1.02,Monza,Point-mass QSS lap time (no gate),0,100,nan,nan,0.664242

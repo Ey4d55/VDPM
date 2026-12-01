@@ -114,6 +114,7 @@ def write_case(spec: CaseSpec, root: Path) -> Path:
         scale=spec.mesh_scale,
         far_size=1.5 if ground else 4.0,
         te_fan=not spec.naca.startswith("file:"),
+        wake_band_size=float(spec.meta.get("wake_band", 0.0)),
     )
     stats = build_mesh(xy, mspec, case / "mesh.msh")
     meta = {

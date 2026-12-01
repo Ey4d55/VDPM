@@ -1,0 +1,65 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     simpleFoam;
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         3000;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      1;
+writeFormat     ascii;
+writePrecision  10;
+writeCompression off;
+timeFormat      general;
+timePrecision   8;
+runTimeModifiable false;
+
+functions
+{
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ("libforces.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (wing);
+        rho             rhoInf;
+        rhoInf          1.225;
+        log             false;
+        liftDir         (0 -1 0);
+        dragDir         (1 0 0);
+        CofR            (0.0625 0 0);
+        pitchAxis       (0 0 1);
+        magUInf         50.0;
+        lRef            0.25;
+        Aref            0.000625;
+    }
+    forcesWing
+    {
+        type            forces;
+        libs            ("libforces.so");
+        writeControl    timeStep;
+        writeInterval   50;
+        patches         (wing);
+        rho             rhoInf;
+        rhoInf          1.225;
+        log             false;
+        CofR            (0.0625 0 0);
+    }
+
+    residuals
+    {
+        type            solverInfo;
+        libs            ("libutilityFunctionObjects.so");
+        fields          (U p k omega);
+        writeResidualFields no;
+    }
+}

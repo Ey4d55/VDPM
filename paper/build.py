@@ -14,7 +14,8 @@ Steps:
    starts with ``Table {tbl:label}.``. Every ``{fig:label}`` and ``{tbl:label}``
    in the text is replaced by its number.
 3. Convert to ``.docx`` with pandoc (citations: ``references.bib`` and the numeric
-   CSL style; equations become native Word equations).
+   CSL style; equations become native Word equations), then apply the page, font and
+   table styling of ``paper/docx_style.py`` when ``python-docx`` is installed.
 """
 
 from __future__ import annotations
@@ -26,6 +27,11 @@ import sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parent
+sys.path.insert(0, str(PAPER))
+try:  # optional Word styling (python-docx)
+    import docx_style as style
+except ImportError:  # pragma: no cover - build still works with pandoc's defaults
+    style = None
 ROOT = PAPER.parent
 OUT = PAPER / "build"
 RESOURCES = [PAPER, ROOT / "results" / "revision", ROOT / "results" / "cfd", ROOT / "results"]
@@ -88,9 +94,13 @@ def pandoc(src: Path, dst: Path) -> None:
         str(dst),
     ]
     ref = PAPER / "reference.docx"
+    if style is not None and not ref.exists():
+        style.make_reference(ref)
     if ref.exists():
         cmd.insert(2, f"--reference-doc={ref}")
     subprocess.run(cmd, check=True)
+    if style is not None:
+        style.finish(dst)
 
 
 def main() -> None:
@@ -100,7 +110,9 @@ def main() -> None:
     (OUT / "manuscript.md").write_text(ms, encoding="utf8")
     resp_values = {**values, **{f"fig_{k}": str(v) for k, v in numbers["fig"].items()}}
     resp_values.update({f"tab_{k}": str(v) for k, v in numbers["tbl"].items()})
-    rs, _ = number(fill((PAPER / "response.md").read_text("utf8"), resp_values, "response"), numbers)
+    rs, _ = number(
+        fill((PAPER / "response.md").read_text("utf8"), resp_values, "response"), numbers
+    )
     (OUT / "response.md").write_text(rs, encoding="utf8")
     pandoc(OUT / "manuscript.md", OUT / "VDPM_revised_manuscript.docx")
     pandoc(OUT / "response.md", OUT / "VDPM_response_to_reviewer.docx")

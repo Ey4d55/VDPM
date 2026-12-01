@@ -56,6 +56,27 @@ def cases() -> list[CaseSpec]:
                 meta={"family": "V", "wake_stations": [1.01, 1.05, 1.2, 1.4, 1.8, 2.19, 3.0]},
             )
         )
+    # wake-resolution check: the fine validation mesh plus a thin wake band of 0.002 c
+    out.append(
+        CaseSpec(
+            name="W_dsma661_a0_fine_wakeband",
+            naca="file:geometry/dsma661_surface_tmr513.txt",
+            chord=1.0,
+            speed=1.2e6 * NU,
+            alpha_deg=0.0,
+            inverted=False,
+            h_over_c=None,
+            mesh_scale=F_FINE,
+            turb_intensity=8.8e-4,
+            visc_ratio=0.009,
+            iterations=4000,
+            meta={
+                "family": "W",
+                "wake_band": 0.002,
+                "wake_stations": [1.01, 1.05, 1.2, 1.4, 1.8, 2.19, 3.0],
+            },
+        )
+    )
     for a in ALPHAS:
         for h in HEIGHTS:
             out.append(

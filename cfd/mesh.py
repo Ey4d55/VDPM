@@ -42,6 +42,7 @@ class MeshSpec:
     span: float = 0.01  # extrusion depth, chord units
     scale: float = 1.0  # family factor f
     te_fan: bool = True  # boundary-layer fan at the trailing edge
+    wake_band_size: float = 0.0  # chord units; > 0 adds a thin refined band along the wake
 
 
 def build_mesh(
@@ -131,6 +132,20 @@ def build_mesh(
         fld.setNumber(fg, "YMax", ymin)
         fld.setNumber(fg, "Thickness", 1.0 * c)
         fld.setNumbers(fmin, "FieldsList", [ft, fpt_t, fb, fg, fgr])
+    if spec.wake_band_size > 0:
+        # thin band along the wake centre line, from the trailing edge to 2.2 c downstream
+        # (used only by the wake-resolution check of the validation case)
+        i_te = int(np.argmax(xy[:, 0]))
+        fw = fld.add("Box")
+        fld.setNumber(fw, "VIn", spec.wake_band_size * c * f)
+        fld.setNumber(fw, "VOut", spec.far_size * c * f)
+        fld.setNumber(fw, "XMin", xmax - 0.02 * c)
+        fld.setNumber(fw, "XMax", xmax + 2.2 * c)
+        fld.setNumber(fw, "YMin", float(xy[i_te, 1]) - 0.06 * c)
+        fld.setNumber(fw, "YMax", float(xy[i_te, 1]) + 0.06 * c)
+        fld.setNumber(fw, "Thickness", 0.05 * c)
+        current = list(fld.getNumbers(fmin, "FieldsList"))
+        fld.setNumbers(fmin, "FieldsList", [int(t) for t in current] + [fw])
     fld.setAsBackgroundMesh(fmin)
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
     gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 0)

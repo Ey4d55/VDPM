@@ -138,7 +138,7 @@ export function App() {
             <button className="btn btn-ghost" onClick={exportScenario} title="Save inputs and results as a scenario file">
               <IconDownload /> <span className="hide-sm">Save scenario</span>
             </button>
-            <button className="btn btn-ghost" onClick={() => dispatch({ type: "reset" })} title="Restore the inputs of Table 1">
+            <button className="btn btn-ghost" onClick={() => dispatch({ type: "reset" })} title="Restore the inputs of Setups A and B (manuscript Table 3)">
               <IconReset /> <span className="hide-sm">Paper values</span>
             </button>
             <button
@@ -190,7 +190,7 @@ export function App() {
               <div className="main-col">
                 <View key={active.id} />
                 <footer className="footer-note">
-                  VDPM-RaceTwin {APP_VERSION}. Equations from Section 4 of the VDPM manuscript; default inputs from its Table 1. Results are computed in your browser; nothing is uploaded.
+                  VDPM-RaceTwin {APP_VERSION}. Equations from Section 5.1 of the revised VDPM manuscript; default inputs from its Table 3. Results are computed in your browser; nothing is uploaded.
                 </footer>
               </div>
               {rail && (

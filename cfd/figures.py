@@ -78,8 +78,23 @@ def read_field(path: Path, patch: str | None = None) -> np.ndarray:
     k = t.index("boundaryField")
     m = re.compile(rf"\n\s*{patch}\s*\n\s*\{{").search(t, k)
     assert m is not None, patch
-    v = t.index("value", m.end())
-    return _list_block(t, v)[0]
+    end = t.index("}", m.end())
+    v = t.find("value", m.end(), end)
+    if v >= 0:
+        return _list_block(t, v)[0]
+    # zeroGradient patch: the face value equals the value of the adjacent cell
+    return read_field(path)[patch_owner_cells(path.parent.parent, patch)]
+
+
+def patch_owner_cells(case: Path, patch: str) -> np.ndarray:
+    """Indices of the cells adjacent to the faces of a boundary patch."""
+    poly = case / "constant" / "polyMesh"
+    btxt = (poly / "boundary").read_text()
+    m = re.search(rf"\n\s*{patch}\s*\{{[^}}]*nFaces\s+(\d+);\s*startFace\s+(\d+);", btxt)
+    assert m is not None, patch
+    n, start = int(m.group(1)), int(m.group(2))
+    owner = _list_block((poly / "owner").read_text(), 0)[0].astype(int)
+    return owner[start : start + n]
 
 
 def fields(case: Path) -> dict[str, np.ndarray]:
@@ -206,7 +221,7 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
         ax.set(xlabel="$N^{-1/2}$", ylabel=lab)
         ax.set_xlim(left=0)
         _clean(ax)
-        _label(ax, "(ab"[j + 1] + ")")
+        _label(ax, f"({'ab'[j]})")
     axes[0].legend(frameon=False, fontsize=7)
     # surface Cp
     ax = axes[2]
@@ -217,14 +232,24 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
     x = f["Cw"][:, 0]
     xc = (x - x.min()) / (x.max() - x.min())
     cp = f["pw"] / (0.5 * U * U)
-    ax.scatter(xc, cp, s=2, color=INK, label="OpenFOAM, fine mesh", zorder=3)
+    ax.scatter(
+        xc,
+        cp,
+        s=4,
+        facecolors="none",
+        edgecolors=INK,
+        linewidths=0.4,
+        label="OpenFOAM, fine mesh",
+        zorder=2,
+    )
     for name, col in (("CFL3D_cp.csv", BLUE), ("FUN3D_cp.csv", ORANGE)):
         rows = _read_csv(base / "surface_plots" / name)
         ax.plot(
             [float(r["x/c"]) for r in rows],
-            [float(r["cp"]) for r in rows],
+            [float(r["cp"]) if r["cp"] else np.nan for r in rows],  # gaps in the source file
             color=col,
-            lw=1,
+            lw=1.1,
+            zorder=3,
             label=name.split("_")[0],
         )
     ax.invert_yaxis()
@@ -241,7 +266,7 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
     wake_dir = sorted((case / "postProcessing" / "wake").iterdir(), key=lambda p: float(p.name))[-1]
     for k, xs in enumerate(shown):
         i = stations.index(xs) + 1
-        off = 0.06 * k
+        off = 0.2 * k
         ey = [float(r[f"Y_{i}"]) / 24 for r in exp if r[f"Y_{i}"]]
         eu = [float(r[f"X_{i}"]) for r in exp if r[f"X_{i}"]]
         cy = [float(r[f"Y_{i}"]) for r in cfl if r[f"Y_{i}"]]
@@ -255,7 +280,7 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
             w["y"],
             color=INK,
             lw=1.2,
-            label="OpenFOAM" if k == 0 else None,
+            label="OpenFOAM, fine mesh" if k == 0 else None,
         )
         ax.scatter(
             np.array(eu) + off,
@@ -265,8 +290,22 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
             color=ORANGE,
             label="Experiment" if k == 0 else None,
         )
-        ax.text(1.0 + off, 0.105, f"x/c = {xs}", fontsize=7, ha="center")
-    ax.set(ylim=(-0.12, 0.12), xlabel="$u/U_\\infty$ (offset 0.06 per station)", ylabel="y/c")
+        wcase = runs / "W_dsma661_a0_fine_wakeband"
+        if (wcase / "status.json").exists():
+            wdir = sorted(
+                (wcase / "postProcessing" / "wake").iterdir(), key=lambda p: float(p.name)
+            )
+            ww = np.genfromtxt(next(wdir[-1].glob(f"x{tag}_U*.csv")), delimiter=",", names=True)
+            ax.plot(
+                ww[ww.dtype.names[1]] / U + off,
+                ww["y"],
+                color=INK,
+                lw=1.0,
+                ls="--",
+                label="OpenFOAM, wake band" if k == 0 else None,
+            )
+        ax.text(0.96 + off, 0.105, f"x/c = {xs}", fontsize=7, ha="center")
+    ax.set(ylim=(-0.12, 0.12), xlabel="$u/U_\\infty$ (offset 0.2 per station)", ylabel="y/c")
     ax.legend(frameon=False, fontsize=7, loc="lower left")
     _clean(ax)
     _label(ax, "(d)")
@@ -277,37 +316,62 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
     )
 
 
+def _family_title(fam: str) -> str:
+    m = re.match(r"FW_a([\d.]+)_h([\d.]+)", fam)
+    if m:
+        return f"Front wing, {float(m.group(1)):g}°, h/c = {float(m.group(2)):g}"
+    m = re.match(r"RW_a([\d.]+)", fam)
+    if m:
+        return f"Rear wing, {float(m.group(1)):g}°"
+    return "DSMA661, 0°"
+
+
 def fig_gci(cfd: Path):  # type: ignore[no-untyped-def]
     rows = _read_csv(cfd / "gci.csv")
     fams = list(dict.fromkeys(r["family"] for r in rows))
-    fig, axes = plt.subplots(2, len(fams), figsize=(2.9 * len(fams), 5.2), squeeze=False)
+    fig, axes = plt.subplots(2, len(fams), figsize=(7.2, 3.9), squeeze=False)
     for j, fam in enumerate(fams):
         for i, q in enumerate(("cl", "cd")):
             r = next(x for x in rows if x["family"] == fam and x["quantity"] == q)
             ax = axes[i, j]
             n = [float(r["cells_fine"]), float(r["cells_medium"]), float(r["cells_coarse"])]
-            h = [1 / np.sqrt(v) for v in n]
+            h = [1e3 / np.sqrt(v) for v in n]
             phi = [float(r["phi1"]), float(r["phi2"]), float(r["phi3"])]
-            ax.plot(h, phi, marker="o", ms=4, color=BLUE)
-            if r["phi_ext"]:
-                ax.plot(0, float(r["phi_ext"]), marker="*", ms=8, color=ORANGE)
-                ax.plot([0, h[0]], [float(r["phi_ext"]), phi[0]], ls=":", color=ORANGE, lw=1)
-            g = r["gci_fine"]
-            txt = f"GCI$_{{fine}}$ = {100 * float(g):.2f}%" if g else "GCI n/a"
-            if r["p"]:
-                txt += f"\np = {float(r['p']):.2f}"
-            txt += f"\n{r['convergence']}"
-            ax.text(0.97, 0.05, txt, transform=ax.transAxes, ha="right", fontsize=7)
-            ax.set_xlim(left=-0.0002)
-            ax.set_xlabel("$N^{-1/2}$", fontsize=8)
-            ax.set_ylabel(("$C_l$" if q == "cl" else "$C_d$"), fontsize=8)
+            u = [float(r["u_fine"]) * abs(phi[0]), float(r["u_medium"]) * abs(phi[1])]
+            ax.plot(h, phi, marker="o", ms=3, color=BLUE, lw=1)
+            ax.errorbar(h[:2], phi[:2], yerr=u, fmt="none", ecolor=BLUE, elinewidth=0.8, capsize=2)
+            celik = r["u_method"].startswith("GCI, observed")
+            if celik and r["phi_ext"]:
+                ax.plot(0, float(r["phi_ext"]), marker="*", ms=6, color=ORANGE)
+                ax.plot([0, h[0]], [float(r["phi_ext"]), phi[0]], ls=":", color=ORANGE, lw=0.8)
+            p_txt = f"p = {float(r['p']):.2f}" if r["p"] else r["convergence"]
+            rule = "Celik" if celik else ("Roache" if "Roache" in r["u_method"] else "Stern")
+            txt = f"{p_txt}\n$U_{{med}}$ = {100 * float(r['u_medium']):.1f}% ({rule})"
+            ax.text(
+                0.03,
+                0.97,
+                txt,
+                transform=ax.transAxes,
+                ha="left",
+                va="top",
+                fontsize=5.5,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5, "alpha": 0.8},
+            )
+            ax.set_xlim(-0.3, 1.08 * max(h))
+            ax.tick_params(labelsize=5.5)
+            if i == 1:
+                ax.set_xlabel("$10^3\\,N^{-1/2}$", fontsize=6.5)
+            if j == 0:
+                ax.set_ylabel(("$C_l$" if q == "cl" else "$C_d$"), fontsize=7)
             if i == 0:
-                ax.set_title(fam.replace("_", " "), fontsize=8)
+                ax.set_title(_family_title(fam), fontsize=6.5)
             _clean(ax)
-    fig.tight_layout()
+    fig.tight_layout(w_pad=0.6, h_pad=0.6)
     return fig, (
-        "Grid convergence of every three-mesh family (coarse, medium, fine; refinement ratio sqrt 2). "
-        "Stars: Richardson extrapolation; GCI after Celik et al. (2008)."
+        "Grid convergence of the five three-mesh families (coarse, medium, fine; refinement ratio "
+        "about 1.36 in N^-1/2). Error bars: adopted discretisation uncertainty of the fine and the "
+        "medium (production) solution; stars: Richardson extrapolation where the observed order p "
+        "lies between 1 and 2."
     )
 
 
@@ -370,11 +434,13 @@ def _airfoil_path(case: Path) -> MPath:
 
 
 def fig_fields(runs: Path, cases: list[tuple[str, str]]):  # type: ignore[no-untyped-def]
+    from matplotlib.colors import TwoSlopeNorm
     from matplotlib.tri import Triangulation
     from scipy.interpolate import griddata
 
-    fig, axes = plt.subplots(1, len(cases), figsize=(5.2 * len(cases), 3.6), squeeze=False)
-    for ax, (c, title) in zip(axes[0], cases, strict=True):
+    fig, axes = plt.subplots(1, len(cases), figsize=(7.2, 2.5), squeeze=False)
+    norm = TwoSlopeNorm(vmin=-3.0, vcenter=0.0, vmax=1.0)
+    for k, (ax, (c, title)) in enumerate(zip(axes[0], cases, strict=True)):
         case = runs / c
         meta = json.loads((case / "case.json").read_text())
         U0, ch = meta["spec"]["speed"], meta["spec"]["chord"]
@@ -404,7 +470,7 @@ def fig_fields(runs: Path, cases: list[tuple[str, str]]):  # type: ignore[no-unt
         tri.set_mask(inside | (edge > 0.08))
         lev = np.linspace(-3.0, 1.0, 41)
         cs = ax.tricontourf(
-            tri, np.clip(cp, lev[0], lev[-1]), levels=lev, cmap="RdBu_r", extend="both"
+            tri, np.clip(cp, lev[0], lev[-1]), levels=lev, cmap="RdBu_r", norm=norm, extend="both"
         )
         gx, gy = np.meshgrid(np.linspace(-0.55, 1.35, 220), np.linspace(y.min(), 0.55, 160))
         gu = griddata((x, y), u, (gx, gy), method="linear")
@@ -412,15 +478,31 @@ def fig_fields(runs: Path, cases: list[tuple[str, str]]):  # type: ignore[no-unt
         mask = MPath(verts).contains_points(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
         gu[mask] = np.nan
         gv[mask] = np.nan
-        ax.streamplot(gx, gy, gu, gv, color="k", linewidth=0.4, density=1.4, arrowsize=0.5)
+        ax.streamplot(
+            gx,
+            gy,
+            gu,
+            gv,
+            color="k",
+            linewidth=0.3,
+            density=1.1,
+            arrowstyle="-",
+        )
         ax.fill(verts[:, 0], verts[:, 1], color="#444444", zorder=4)
         if meta["spec"]["h_over_c"] is not None:
             ax.axhspan(gy.min() - 1, y.min(), color="#666666", zorder=4)
         ax.set_aspect("equal")
         ax.set(xlim=(-0.55, 1.35), ylim=(max(y.min(), -0.5), 0.55), xlabel="x/c", ylabel="y/c")
-        ax.set_title(title, fontsize=8.5)
-        fig.colorbar(cs, ax=ax, shrink=0.8, label="$C_p$", ticks=[-3, -2, -1, 0, 1])
-    fig.tight_layout()
+        ax.set_title(f"({'abc'[k]}) {title}", fontsize=7, loc="left")
+        ax.grid(False)
+        ax.tick_params(labelsize=6)
+        ax.xaxis.label.set_size(7)
+        ax.yaxis.label.set_size(7)
+    fig.tight_layout(rect=(0, 0, 0.93, 1))
+    cax = fig.add_axes((0.94, 0.2, 0.012, 0.6))
+    cb = fig.colorbar(cs, cax=cax, ticks=[-3, -2, -1, 0, 1])
+    cb.set_label("$C_p$", fontsize=7)
+    cb.ax.tick_params(labelsize=6)
     return fig, (
         "Pressure coefficient and streamlines from the converged OpenFOAM fields (medium mesh). The "
         "dark band is the moving ground."
