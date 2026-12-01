@@ -1,0 +1,236 @@
+VDPM–RaceTwin
+Physics-constrained screening of aerodynamic setups
+Open scenario
+Save scenario
+Paper values
+CIRCUIT
+A
+high-speed
+B
+balanced
+C
+technical
+Corner demand
+aref
+m/s²
+Corner speed v = √(aref · r). Case study: 30²/60 = 15 m/s² (1.53 g now).
+VEHICLE
+Mass
+m
+kg
+Reference area
+A
+m²
+Tyre friction
+μ
+ENVIRONMENT
+Air density
+ρ
+kg/m³
+Gravity
+g
+m/s²
+SETUPS
+Add
+Drag
+CD
+Downforce
+CDF
+Drag
+CD
+Downforce
+CDF
+SCORE
+From circuit
+Manual
+Margin weight
+wM
+Now wD = 0.576, wG = 0.224.
+Normalisation
+Ratio
+Min–max
+Feasibility gate
+Strict
+Off
+Decision
+Circuit
+Safety
+Setups
+What-if
+Research
+Method
+Decision
+
+Which aerodynamic setup suits Circuit A? Setups that fail any corner are excluded first; the rest are ranked by a circuit-weighted score of drag, grip and safety margin. Lower scores are better.
+
+RECOMMENDED SETUP
+Setup A
+
+Low drag. Passes all 11 corners of Circuit A and ranks first of 2 eligible setups.
+
+VDPM score
+0.0721
+CD / CDF
+0.80 / 2.50
+Circuit
+Circuit A
+11 corners · 72 % straights
+Weights wD · wG · wM
+0.58 · 0.22 · 0.20
+From the straight fraction
+Binding corner
+T1
+r = 160 m · v = 49.0 m/s
+Minimum safety margin
+67.0 %
+8.04 kN of grip in reserve
+Ranking
+
+Ratio-to-best penalties; strict feasibility gate.
+
+#	Setup	Gate	Drag D	Grip G	Min margin	d	q	z	Score
+1	
+Setup A	
+passes	3,699.5 N	29.96 kN	67.0 %	0.000	0.195	0.142	0.0721
+2	
+Setup B	
+passes	5,086.8 N	37.24 kN	94.6 %	0.273	0.000	0.000	0.1571
+Score composition
+
+Each bar is wD·d + wG·q + wM·z. Shorter is better.
+
+0.00
+0.05
+0.10
+0.15
+VDPM score (lower is better)
+Setup A
+0.0721
+Setup B
+0.1571
+Drag
+Grip
+Margin
+Weight trade-off
+
+Score as the weight shifts between drag and grip, with wM = 0.20 fixed. From the straight fraction s = 0.72: wD = 0.80·s, wG = 0.80·(1 − s).
+
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+VDPM score
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Drag share of weight, wD / (wD + wG)
+now
+s* = 0.493
+Setup A
+Setup B
+Current weighting
+Why
+
+Every statement follows in closed form from the model equations.
+
+Setup A: the tightest point is T1 (r = 160 m, v = 49.0 m/s) with margin 67.0%; it stays feasible for friction ≥ 0.898, mass ≤ 29013 kg, CDF ≥ 0.069.
+Setup B: the tightest point is T1 (r = 160 m, v = 49.0 m/s) with margin 94.6%; it stays feasible for friction ≥ 0.771, mass ≤ 40618 kg, CDF ≥ 0.069.
+Setup A ranks first with VDPM score 0.0721 (drag 0.0000 + grip 0.0438 + margin 0.0283; weights 0.58 / 0.22 / 0.20).
+Setup B scores 0.1571; it would overtake Setup A if the drag share of weight, wD / (wD + wG), crossed 0.493 (currently 0.720).
+Against simpler rules
+
+What single-criterion rankings would choose here, and whether that choice survives every corner.
+
+Method	Recommends	Every corner	Same as VDPM
+
+VDPM
+Gate, then weighted score
+	
+Setup A	
+yes	–
+
+VDPM without gate
+Weighted score only
+	
+Setup A	
+yes	
+
+
+Drag only
+Lowest lap drag exposure
+	
+Setup A	
+yes	
+
+
+Downforce only
+Highest CDF
+	
+Setup B	
+yes	differs
+
+Efficiency only
+Highest CDF / CD
+	
+Setup B	
+yes	differs
+VDPM-RaceTwin 0.1.0. Equations from Section 4 of the VDPM manuscript; default inputs from its Table 1. Results are computed in your browser; nothing is uploaded.
+Track twin
+
+Circuit A · Setup A · rank 1
+
+A
+B
+Orbit
+Chase
+Plan
+S1
+straight
+253 km/h
+Passes all 11 corners
+Grip available
+Grip demanded
+Grip at the car
+Other setups
+T1
++67%
+BINDING
+T2
++136%
+T3
++205%
+T4
++122%
+T5
++191%
+T6
++108%
+T7
++177%
+T8
++95%
+T9
++163%
+T10
++81%
+T11
++150%
+Grip used at S1
+no lateral demand
+limit
+Demand Fc
+–
+Grip Fgrip
+28.8 kN
+Margin M
+–
+Downforce FDF
+11.3 kN
+Drag FD
+3.63 kN
+The ring under the car is the grip available at that speed, μ(mg + FDF), and grows with downforce. The arrow is the lateral force the corner demands, mv²/r. A corner is feasible when the arrow stays inside the ring. The columns show the same at every corner; labels give the safety margin M. Schematic layout: corner order and radii come from the circuit data; turn directions and angles are chosen as on real circuits, since the data hold no coordinates. Forces are the model's values at each segment's reference speed.

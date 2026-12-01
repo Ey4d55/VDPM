@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/user/vdpm-racetwin
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, hypothesis-6.170.17
+collected 85 items
+
+tests/test_cfd_io.py .......                                             [  8%]
+tests/test_circuits.py .......                                           [ 16%]
+tests/test_crosscircuit.py ......                                        [ 23%]
+tests/test_edge_cases.py ................                                [ 42%]
+tests/test_explain.py ...                                                [ 45%]
+tests/test_golden.py ..                                                  [ 48%]
+tests/test_physics.py ....................                               [ 71%]
+tests/test_reference.py .....                                            [ 77%]
+tests/test_research.py ........                                          [ 87%]
+tests/test_scoring.py ...........                                        [100%]
+
+============================== 85 passed in 6.85s ==============================
