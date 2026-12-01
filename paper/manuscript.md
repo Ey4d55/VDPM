@@ -34,7 +34,7 @@ RANS simulation with the k–ω SST model [@menter1994] is the standard industri
 
 ## 2.2 Tyre-force models
 
-The lateral force a tyre can supply depends on its normal load, slip angle, slip ratio, camber, temperature and wear. The Magic Formula [@pacejka2012] is the most widely used empirical model. The friction coefficient falls with increasing normal load (load sensitivity). As a result, the axle with more load transfer loses grip, and downforce raises grip less than in proportion [@milliken1995]. Combined longitudinal and lateral slip is commonly limited by a friction ellipse. A constant friction coefficient, as in VDPM, is the simplest possible model. Section 6.2 quantifies how much it costs.
+The lateral force a tyre can supply depends on its normal load, slip angle, slip ratio, camber, temperature and wear. The Magic Formula [@pacejka2012] is the most widely used empirical model. The friction coefficient falls with increasing normal load (load sensitivity). As a result, the axle with more load transfer loses grip, and downforce raises grip less than in proportion [@milliken1995]. Combined longitudinal and lateral slip is commonly limited by a friction ellipse. A constant friction coefficient, as in VDPM, is the simplest possible model. Sections 6.4 and 6.5 quantify how much it costs.
 
 ## 2.3 Lap-time simulation
 
@@ -46,9 +46,9 @@ Minimum-lap-time optimal control determines the trajectory and the control input
 
 ## 2.5 Position of VDPM
 
-Table 1 compares the methods. VDPM sits at the opposite end from optimal control. It needs no tyre model beyond one friction coefficient, no mass distribution, no power-unit model and no speed-profile solution, and its cost is negligible. What it gives up, and whether its rankings remain useful, is the subject of this paper.
+Table {tbl:methods} compares the methods. VDPM sits at the opposite end from optimal control. It needs no tyre model beyond one friction coefficient, no mass distribution, no power-unit model and no speed-profile solution, and its cost is negligible. What it gives up, and whether its rankings remain useful, is the subject of this paper.
 
-Table 1. Methods for relating aerodynamic setup to circuit performance.
+Table {tbl:methods}. Methods for relating aerodynamic setup to circuit performance.
 
 | Method | Example references | Vehicle model | Inputs required | Typical cost per candidate and circuit | Main limitation |
 |---|---|---|---|---|---|
@@ -78,9 +78,9 @@ The objectives are to:
 
 # 4. Materials, data and software
 
-Table 2 lists every tool, data set and input file used. All computations were run on one machine, a cloud virtual machine with four logical cores of an Intel Xeon processor at 2.30 GHz, 15 GB of memory and Ubuntu 24.04.5 LTS. No proprietary software was used.
+Table {tbl:software} lists every tool, data set and input file used. All computations were run on one machine, a cloud virtual machine with four logical cores of an Intel Xeon processor at 2.30 GHz, 15 GB of memory and Ubuntu 24.04.5 LTS. No proprietary software was used.
 
-Table 2. Software, data and inputs actually used.
+Table {tbl:software}. Software, data and inputs actually used.
 
 | Item | What was used | Version / source | Where in the archive |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Table 2. Software, data and inputs actually used.
 | Dashboard | RaceTwin: React/TypeScript browser application with its own VDPM engine | Node v22.23.5; see `docs/tech-stack` | `web/` |
 | Input files | Every numerical input as CSV/JSON: section aero map, candidates, circuits, reference laps, calibration | — | `results/cfd/`, `results/revision/` |
 
-The full-vehicle CAD model, the 24.8-million-cell mesh and the three-dimensional CFD results shown in Figures 2–4 of the original manuscript cannot be traced to solver files, logs or meshes. They are therefore withdrawn, together with every number derived from them. The setups called A and B in Table 3 are prescribed coefficient pairs used to illustrate the equations. They are not CFD results, and they are labelled as such throughout. All CFD results in this revision come from the study of Section 5.2, whose logs are archived.
+The full-vehicle CAD model, the 24.8-million-cell mesh and the three-dimensional CFD results shown in Figures 2–4 of the original manuscript cannot be traced to solver files, logs or meshes. They are therefore withdrawn, together with every number derived from them. The setups called A and B in Table {tbl:setups} are prescribed coefficient pairs used to illustrate the equations. They are not CFD results, and they are labelled as such throughout. All CFD results in this revision come from the study of Section 5.2, whose logs are archived.
 
 # 5. Methodology
 
@@ -181,21 +181,21 @@ Input: m, A, mu, rho, g; setups j with (C_D,j, C_DF,j); segments (L_i, v_i, r_i 
 
 ### 5.1.5 Worked example
 
-Circuit C of Section 7 has straight fraction $s = 0.28$. With the original weights, $w_D = 0.8 \times 0.28 = 0.224$, $w_G = 0.8 \times 0.72 = 0.576$ and $w_M = 0.2$. With the Table 3 inputs and the corner speeds of Section 7, Eqs. (4)–(6) give the following values. Setup A: $D_A = 1596.53$ N, $G_A = 18\,551.16$ N, $R_A = 1.23940$. Setup B: $D_B = 2195.23$ N, $G_B = 21\,262.82$ N, $R_B = 1.34276$. Both setups are eligible. By Eq. (7):
+Circuit C of Section 7 has straight fraction $s = 0.28$. With the original weights, $w_D = 0.8 \times 0.28 = 0.224$, $w_G = 0.8 \times 0.72 = 0.576$ and $w_M = 0.2$. With the Table {tbl:setups} inputs and the corner speeds of Section 7, Eqs. (4)–(6) give the following values. Setup A: $D_A = 1596.53$ N, $G_A = 18\,551.16$ N, $R_A = 1.23940$. Setup B: $D_B = 2195.23$ N, $G_B = 21\,262.82$ N, $R_B = 1.34276$. Both setups are eligible. By Eq. (7):
 
 - $d_A = 0$, $d_B = 1 - 1596.53/2195.23 = 0.27273$, which equals $1 - 0.80/1.10$ because both setups see the same speeds;
 - $q_A = 1 - 18\,551.16/21\,262.82 = 0.12753$, $q_B = 0$;
 - $z_A = 1 - 1.23940/1.34276 = 0.07698$, $z_B = 0$.
 
-By Eq. (8), $S_A = 0.576 \times 0.12753 + 0.2 \times 0.07698 = 0.08885$ and $S_B = 0.224 \times 0.27273 = 0.06109$. Setup B ranks first. These are the scores the RaceTwin dashboard displays for Circuit C (Table 12).
+By Eq. (8), $S_A = 0.576 \times 0.12753 + 0.2 \times 0.07698 = 0.08885$ and $S_B = 0.224 \times 0.27273 = 0.06109$. Setup B ranks first. These are the scores the RaceTwin dashboard displays for Circuit C (Table {tbl:racetwin}).
 
 ## 5.2 CFD of the wing sections
 
 ### 5.2.1 Cases
 
-Three case families were solved, with the settings of Table 4. The *front wing* is an inverted NACA 4412 section of chord $c = 0.25$ m in ground effect over a moving ground at $U_\infty = 50$ m/s ($Re = 8.6 \times 10^5$). Its angle of attack is $\alpha_f \in \{0, 3, 6, 9, 12\}^\circ$ and its height $h/c \in \{0.10, 0.15, 0.22, 0.35\}$, measured from the ground to the lowest point of the section. The *rear wing* is the same section in free stream at $\alpha_r \in \{0, 3, 6, 9, 12\}^\circ$. The *validation* case is the DSMA661 airfoil at $Re = 1.2 \times 10^6$ and $\alpha = 0^\circ$, the near-wake case 2DANW of the NASA Turbulence Modeling Resource [@tmr2dANW]. The solved flow is incompressible. Positive section lift coefficient $C_l$ denotes downforce for the inverted wings. Force coefficients use the chord and the unit-depth planform as reference.
+Three case families were solved, with the settings of Table {tbl:cfd}. The *front wing* is an inverted NACA 4412 section of chord $c = 0.25$ m in ground effect over a moving ground at $U_\infty = 50$ m/s ($Re = 8.6 \times 10^5$). Its angle of attack is $\alpha_f \in \{0, 3, 6, 9, 12\}^\circ$ and its height $h/c \in \{0.10, 0.15, 0.22, 0.35\}$, measured from the ground to the lowest point of the section. The *rear wing* is the same section in free stream at $\alpha_r \in \{0, 3, 6, 9, 12\}^\circ$. The *validation* case is the DSMA661 airfoil at $Re = 1.2 \times 10^6$ and $\alpha = 0^\circ$, the near-wake case 2DANW of the NASA Turbulence Modeling Resource [@tmr2dANW]. The solved flow is incompressible. Positive section lift coefficient $C_l$ denotes downforce for the inverted wings. Force coefficients use the chord and the unit-depth planform as reference.
 
-Table 4. CFD settings (identical for all cases unless stated).
+Table {tbl:cfd}. CFD settings (identical for all cases unless stated).
 
 | Setting | Value |
 |---|---|
@@ -213,7 +213,7 @@ Table 4. CFD settings (identical for all cases unless stated).
 | Convergence | stop when the initial residuals fall below $10^{-7}$ (p) and $10^{-8}$ (U, k, ω), or after 3000 iterations (wings) or 4000 iterations (DSMA661); forces are averaged over the last 500 iterations and the oscillation range over that window is reported |
 | Mesh families | geometrically similar coarse, medium and fine meshes, every length scale multiplied by $f = 2, \sqrt{2}, 1$ (refinement ratio $\sqrt{2}$); medium is the production mesh |
 
-The meshes are hybrid. Quadrilateral boundary-layer cells (growth ratio 1.2, 0.04$c$ thick) surround the section, and triangles fill the domain, refined at the leading and trailing edges, in a wake box $3c$ high and, for the front wing, in a band above the ground. Mesh quality, cell counts and $y^+$ statistics for every case are given in Table 5 and in `results/cfd/cases.csv`. Each case directory holds the gmsh, `checkMesh`, `potentialFoam`, `simpleFoam` and $y^+$ logs, the force-coefficient and residual histories, and the solver dictionaries.
+The meshes are hybrid. Quadrilateral boundary-layer cells (growth ratio 1.2, 0.04$c$ thick) surround the section, and triangles fill the domain, refined at the leading and trailing edges, in a wake box $3c$ high and, for the front wing, in a band above the ground. Mesh quality, cell counts and $y^+$ statistics for every case are given in Table {tbl:mesh} and in `results/cfd/cases.csv`. Each case directory holds the gmsh, `checkMesh`, `potentialFoam`, `simpleFoam` and $y^+$ logs, the force-coefficient and residual histories, and the solver dictionaries.
 
 ### 5.2.2 Verification and validation procedure
 
@@ -235,7 +235,7 @@ Here $\Delta$ is the difference from the central candidate. The planforms are re
 
 ## 5.4 Circuits
 
-*Real circuits.* The 18 Formula 1 racing lines of the TUM racetrack database [@heilmeier2020] are resampled every 5 m along their arc length with a periodic cubic spline. Monaco is not part of the database and could not be tested. Curvature is computed from the spline and smoothed with a 25 m centred moving average. A point belongs to a corner if $|\kappa| \ge 1/400$ m⁻¹. Corner runs shorter than 15 m are absorbed into the neighbouring straight, and corners separated by less than 15 m of straight are merged. Each corner is represented by its apex, the point of largest $|\kappa|$, with radius $r_i = 1/|\kappa_{apex}|$ and length equal to the run length. The straight fraction $s$ is the share of the lap length on straights. Segment-level curvature, radii, lengths and speeds for every circuit are archived (`results/revision/`), and Figure 6 shows the layouts.
+*Real circuits.* The 18 Formula 1 racing lines of the TUM racetrack database [@heilmeier2020] are resampled every 5 m along their arc length with a periodic cubic spline. Monaco is not part of the database and could not be tested. Curvature is computed from the spline and smoothed with a 25 m centred moving average. A point belongs to a corner if $|\kappa| \ge 1/400$ m⁻¹. Corner runs shorter than 15 m are absorbed into the neighbouring straight, and corners separated by less than 15 m of straight are merged. Each corner is represented by its apex, the point of largest $|\kappa|$, with radius $r_i = 1/|\kappa_{apex}|$ and length equal to the run length. The straight fraction $s$ is the share of the lap length on straights. Segment-level curvature, radii, lengths and speeds for every circuit are archived (`results/revision/`), and Figure {fig:tracks} shows the layouts.
 
 *Target speeds.* VDPM needs a target speed for every segment. Here the targets come from the speed trace of the baseline car, the central candidate, over the racing line, as computed by the reference model. In practice the same role is played by logged telemetry of the current setup. Straights carry the mean baseline speed over their length. Each corner carries the target $v_i = \lambda\, v_{base}(apex)$. With $\lambda = 1$, every candidate is asked to hold the baseline car's apex speeds; $\lambda > 1$ asks for faster cornering. The values $\lambda \in \{0.94, 0.96, 0.98, 1.00, 1.02\}$ are tested.
 
@@ -247,7 +247,7 @@ The reference model is a QSS lap simulation formulated after Heilmeier et al. [@
 
 $$F_{x,pot} = (\mu_x + \tfrac{d\mu_x}{dF_z}(F_z - F_{z0}))\,F_z, \qquad F_{y,pot} = (\mu_y + \tfrac{d\mu_y}{dF_z}(F_z - F_{z0}))\,F_z, \tag{12}$$
 
-per wheel. Wheel loads include static distribution, longitudinal and lateral load transfer, and front and rear downforce from the candidate's own aerodynamic balance. Combined slip is limited by a friction ellipse. Acceleration is limited by wheel power and rear-axle traction (rear-wheel drive), and braking by all four wheels. The solver computes the steady-state cornering limit at every point of the racing line. It then integrates forward under the traction limits and backward under the braking limits, starting at the slowest apex, and takes the point-wise minimum. Vehicle parameters are those of the open Formula 1 set: wheelbase 3.6 m, centre of gravity 1.968 m behind the front axle at 0.335 m height, track 1.6 m, $\mu_{x,f}/\mu_{y,f} = 1.65/1.85$, $\mu_{x,r}/\mu_{y,r} = 1.95/2.15$, $F_{z0} = 3$ kN, $d\mu/dF_z = -5 \times 10^{-5}$ N⁻¹, rolling resistance coefficient 0.03, and wheel power (575 + 120) kW × 0.96. Mass, reference area and air density are those of Table 3 (800 kg, 1.5 m², 1.225 kg/m³), so that VDPM and the reference share every common input. For each candidate on each circuit, the reference provides the lap time and the steady-state cornering limit at every apex.
+per wheel. Wheel loads include static distribution, longitudinal and lateral load transfer, and front and rear downforce from the candidate's own aerodynamic balance. Combined slip is limited by a friction ellipse. Acceleration is limited by wheel power and rear-axle traction (rear-wheel drive), and braking by all four wheels. The solver computes the steady-state cornering limit at every point of the racing line. It then integrates forward under the traction limits and backward under the braking limits, starting at the slowest apex, and takes the point-wise minimum. Vehicle parameters are those of the open Formula 1 set: wheelbase 3.6 m, centre of gravity 1.968 m behind the front axle at 0.335 m height, track 1.6 m, $\mu_{x,f}/\mu_{y,f} = 1.65/1.85$, $\mu_{x,r}/\mu_{y,r} = 1.95/2.15$, $F_{z0} = 3$ kN, $d\mu/dF_z = -5 \times 10^{-5}$ N⁻¹, rolling resistance coefficient 0.03, and wheel power (575 + 120) kW × 0.96. Mass, reference area and air density are those of Table {tbl:setups} (800 kg, 1.5 m², 1.225 kg/m³), so that VDPM and the reference share every common input. For each candidate on each circuit, the reference provides the lap time and the steady-state cornering limit at every apex.
 
 The reference is independent of VDPM in the sense that matters for H1 and H2. It uses a different, more complete vehicle model, and none of its outputs enter VDPM except the baseline speed trace that sets the targets. That trace is the same for every candidate. It is not a measurement, and its own accuracy is checked against measured lap times in Section 6.3.
 
@@ -273,9 +273,9 @@ The reference is independent of VDPM in the sense that matters for H1 and H2. It
 
 ## 6.1 Single-corner analysis with explicit operating points
 
-Table 3 gives the inputs of the two illustrative setups of the original manuscript. Table 6 gives their forces at every speed that appears in the original Figures 3–8. Every value follows from Eqs. (1)–(3) with the stated speed and radius.
+Table {tbl:setups} gives the inputs of the two illustrative setups of the original manuscript. Table {tbl:forces} gives their forces at every speed that appears in the original Figures 3–8. Every value follows from Eqs. (1)–(3) with the stated speed and radius.
 
-Table 3. Inputs of the illustrative Setups A and B (prescribed coefficient pairs, not CFD results).
+Table {tbl:setups}. Inputs of the illustrative Setups A and B (prescribed coefficient pairs, not CFD results).
 
 | Input | Setup A (low drag) | Setup B (high downforce) | Unit |
 |---|---|---|---|
@@ -287,27 +287,27 @@ Table 3. Inputs of the illustrative Setups A and B (prescribed coefficient pairs
 | Drag coefficient $C_D$ | 0.80 | 1.10 | – |
 | Downforce coefficient $C_{DF}$ | 2.50 | 3.50 | – |
 
-Table 6. Forces of Setups A and B at every speed used in the original manuscript (reference area 1.5 m², coefficients of Table 3).
+Table {tbl:forces}. Forces of Setups A and B at every speed used in the original manuscript (reference area 1.5 m², coefficients of Table {tbl:setups}).
 
 | Operating point | Speed | Drag A (N) | Drag B (N) | Downforce A (N) | Downforce B (N) |
 |---|---|---|---|---|---|
-| Table 2 case study | 30 m/s (108 km/h) | 661.5 | 909.6 | 2067.2 | 2894.1 |
+| Case study of the original Table 2 | 30 m/s (108 km/h) | 661.5 | 909.6 | 2067.2 | 2894.1 |
 | Speed that reproduces the 2.41 kN drag of the original Figs. 3 and 6 | 57.26 m/s (206.1 km/h) | 2410.0 | 3313.8 | 7531.3 | 10 543.8 |
 | Inlet speed of the original Fig. 4 | 70 m/s (252 km/h) | 3601.5 | 4952.1 | 11 254.7 | 15 756.6 |
 
-*Point 18.* The 2.41 and 3.31 kN drag values of the original Figures 3 and 6 are the Table 3 coefficients evaluated at 57.26 m/s, not at the 30 m/s of Table 2. The original Figure 4 used a third speed, 70 m/s. The original figures stated none of these speeds. With the reference area and the coefficient convention of Eq. (1) held fixed, all values in Table 6 are consistent. Figure 7(a, b) plots drag and downforce against speed and marks the three operating points.
+*Point 18.* The 2.41 and 3.31 kN drag values of the original Figures 3 and 6 are the Table {tbl:setups} coefficients evaluated at 57.26 m/s, not at the 30 m/s of the original Table 2. The original Figure 4 used a third speed, 70 m/s. The original figures stated none of these speeds. With the reference area and the coefficient convention of Eq. (1) held fixed, all values in Table {tbl:forces} are consistent. Figure {fig:op}(a, b) plots drag and downforce against speed and marks the three operating points.
 
-*Point 17.* The wing-angle curves of the original Figures 3 and 6 peaked at a downforce coefficient of about 1.5–1.7, while Setup A has $C_{DF} = 2.50$. These curves cannot be traced to solver data, so they are withdrawn together with the pressure contours and streamlines of those figures. They are replaced by the section coefficients of the logged CFD study (Figure 9) and by pressure and streamline plots generated from the solved fields (Figure 11). The car-level candidates composed from the section map span $C_{DF}$ = {{cdf_min}}–{{cdf_max}} on $A = 1.5$ m² (Figure 12c), a range that brackets both Setup A and Setup B.
+*Point 17.* The wing-angle curves of the original Figures 3 and 6 peaked at a downforce coefficient of about 1.5–1.7, while Setup A has $C_{DF} = 2.50$. These curves cannot be traced to solver data, so they are withdrawn together with the pressure contours and streamlines of those figures. They are replaced by the section coefficients of the logged CFD study (Figure {fig:aeromap}) and by pressure and streamline plots generated from the solved fields (Figure {fig:fields}). The car-level candidates composed from the section map span $C_{DF}$ = {{cdf_min}}–{{cdf_max}} on $A = 1.5$ m² (Figure {fig:aeromap}c), a range that brackets both Setup A and Setup B.
 
-*Point 19.* For an 800 kg car, lateral accelerations of 1.65 g and 2.46 g require 12.95 kN and 19.31 kN, not the 6.91 kN and 10.29 kN printed in the original Figure 7. The model gives a different acceleration at each operating point, so the operating point must be stated. At 30 m/s the maximum lateral accelerations are $a_{lat,max} = \mu(g + F_{DF}/m)$ = 1.895 g (A) and 2.053 g (B). At the cornering speeds printed in the original Figure 7 (215 and 262 km/h) they are 3.07 g and 4.76 g. Those speeds are the grip limit on radii of 118.6 m (A) and 113.5 m (B), not on the 150 m radius drawn in that figure. The grip-limited cornering speed from Eq. (3) is 124.2 km/h (A) and 133.9 km/h (B) at $r = 60$ m, and 104.6 and 110.2 km/h at $r = 46$ m. The critical radii are $r^* = 232.2$ m (A) and 165.9 m (B). Beyond them, the simplified model has no grip-limited speed (Figure 8b), and the speed is limited by power and drag, which VDPM does not model.
+*Point 19.* For an 800 kg car, lateral accelerations of 1.65 g and 2.46 g require 12.95 kN and 19.31 kN, not the 6.91 kN and 10.29 kN printed in the original Figure 7. The model gives a different acceleration at each operating point, so the operating point must be stated. At 30 m/s the maximum lateral accelerations are $a_{lat,max} = \mu(g + F_{DF}/m)$ = 1.895 g (A) and 2.053 g (B). At the cornering speeds printed in the original Figure 7 (215 and 262 km/h) they are 3.07 g and 4.76 g. Those speeds are the grip limit on radii of 118.6 m (A) and 113.5 m (B), not on the 150 m radius drawn in that figure. The grip-limited cornering speed from Eq. (3) is 124.2 km/h (A) and 133.9 km/h (B) at $r = 60$ m, and 104.6 and 110.2 km/h at $r = 46$ m. The critical radii are $r^* = 232.2$ m (A) and 165.9 m (B). Beyond them, the simplified model has no grip-limited speed (Figure {fig:curves}b), and the speed is limited by power and drag, which VDPM does not model.
 
-*Point 20.* At 30 m/s and $r = 60$ m, the margins are 23.9 % (A) and 34.3 % (B), as in Table 2. The margins of 63 % and 92 % in the original Figure 8 do not follow from Table 1 at any stated operating point and are withdrawn. The force reserves are $\Delta F$ = 2.873 kN (A) and 4.113 kN (B), equivalent to acceleration reserves of $\Delta F/(m g)$ = 0.366 g and 0.524 g. The printed pairs (2.36 kN, 0.65 g) and (4.78 kN, 1.45 g) are mutually inconsistent, since 2.36 kN and 4.78 kN correspond to 0.301 g and 0.609 g.
+*Point 20.* At 30 m/s and $r = 60$ m, the margins are 23.9 % (A) and 34.3 % (B), as in the original Table 2. The margins of 63 % and 92 % in the original Figure 8 do not follow from the original Table 1 at any stated operating point and are withdrawn. The force reserves are $\Delta F$ = 2.873 kN (A) and 4.113 kN (B), equivalent to acceleration reserves of $\Delta F/(m g)$ = 0.366 g and 0.524 g. The printed pairs (2.36 kN, 0.65 g) and (4.78 kN, 1.45 g) are mutually inconsistent, since 2.36 kN and 4.78 kN correspond to 0.301 g and 0.609 g.
 
-*Point 21.* At a fixed radius with constant $\mu$ and $C_{DF}$, $R = 1 + M = \mu r (g/v^2 + k/m)$ decreases monotonically with speed. The demand grows as $v^2$, while the grip grows only through the $v^2$ part of the downforce. The margin therefore falls with speed, contrary to the original Figure 8(b). Figure 8 regenerates the curves from Eqs. (1)–(3). At $r = 60$ m the margin falls from 244 % (A) and 254 % (B) at 60 km/h to −61 % (A) and −51 % (B) at 300 km/h, crossing zero at $v_{max}$.
+*Point 21.* At a fixed radius with constant $\mu$ and $C_{DF}$, $R = 1 + M = \mu r (g/v^2 + k/m)$ decreases monotonically with speed. The demand grows as $v^2$, while the grip grows only through the $v^2$ part of the downforce. The margin therefore falls with speed, contrary to the original Figure 8(b). Figure {fig:curves} regenerates the curves from Eqs. (1)–(3), and panel (c) shows the fall at $r = 150$ m. At $r = 60$ m the margin falls from 244 % (A) and 254 % (B) at 60 km/h to −61 % (A) and −51 % (B) at 300 km/h, crossing zero at $v_{max}$.
 
-*Point 22.* Table 7 adds the three gate cases at 30 m/s. At $r = 60$ m both setups are feasible. At $r = 46$ m the demand is 15.65 kN: Setup A fails with $M = -4.98$ % while Setup B passes with $M = +2.94$ %, so the gate removes Setup A even though its lower drag would win the unconstrained comparison. At $r = 40$ m neither setup is feasible, and VDPM reports no ranking. It lists both setups with their deficits, and Setup B comes closer ($M = -10.5$ % against −17.4 %).
+*Point 22.* Table {tbl:gate} adds the three gate cases at 30 m/s. At $r = 60$ m both setups are feasible. At $r = 46$ m the demand is 15.65 kN: Setup A fails with $M = -4.98$ % while Setup B passes with $M = +2.94$ %, so the gate removes Setup A even though its lower drag would win the unconstrained comparison. At $r = 40$ m neither setup is feasible, and VDPM reports no ranking. It lists both setups with their deficits, and Setup B comes closer ($M = -10.5$ % against −17.4 %).
 
-Table 7. Gate cases at $v$ = 30 m/s (Table 3 inputs).
+Table {tbl:gate}. Gate cases at $v$ = 30 m/s (Table {tbl:setups} inputs).
 
 | Radius | Demand $F_c$ (kN) | Grip A (kN) | Grip B (kN) | $M_A$ | $M_B$ | Gate outcome |
 |---|---|---|---|---|---|---|
@@ -315,9 +315,9 @@ Table 7. Gate cases at $v$ = 30 m/s (Table 3 inputs).
 | 46 m | 15.65 | 14.87 | 16.11 | −4.98 % | +2.94 % | only B eligible; the gate decides |
 | 40 m | 18.00 | 14.87 | 16.11 | −17.4 % | −10.5 % | none eligible; no ranking, deficits reported |
 
-![Forces at every operating point of the original manuscript and the three gate cases. (a, b) Drag and downforce of Setups A and B against speed; dashed lines mark 30 m/s (Table 2), 57.3 m/s (the speed implied by the original Figs. 3 and 6) and 70 m/s (the original Fig. 4 inlet). (c) Margin at 30 m/s against corner radius, with the cases of Table 7.](figures/fig_r_operating_points.png){#fig:op width=100%}
+![Forces at every operating point of the original manuscript and the three gate cases. (a, b) Drag and downforce of Setups A and B against speed; dashed lines mark 30 m/s (Table {tbl:software}), 57.3 m/s (the speed implied by the original Figs. 3 and 6) and 70 m/s (the original Fig. 4 inlet). (c) Margin at 30 m/s against corner radius, with the cases of Table {tbl:gate}.](figures/fig_r_operating_points.png){#fig:op width=100%}
 
-![Regenerated single-corner curves (Table 3 inputs). (a) Maximum lateral acceleration against speed. (b) Grip-limited cornering speed against radius, with the critical radii $r^*$. (c) Margin against speed at $r = 150$ m, which decreases with speed. (d) Lateral force reserve against radius at 30 m/s.](figures/fig_model_curves.png){#fig:curves width=90%}
+![Regenerated single-corner curves (Table {tbl:setups} inputs). (a) Maximum lateral acceleration against speed. (b) Grip-limited cornering speed against radius, with the critical radii $r^*$. (c) Margin against speed at $r = 150$ m, which decreases with speed. (d) Lateral force reserve against radius at 30 m/s.](figures/fig_model_curves.png){#fig:curves width=90%}
 
 # 7. RaceTwin: implementation and verification
 
@@ -329,11 +329,11 @@ RaceTwin works on the constructed Circuits A, B and C of Section 5.4 and on user
 
 ## 7.2 Identical inputs on Circuits A, B and C
 
-The dashboard screenshots of the original manuscript (its Figures 9–11) were captured with different inputs on each circuit. The screenshot of Circuit A, for example, used $C_D = 0.94$ and $C_{DF} = 1.55$ for Setup A instead of the Table 3 values. Its selection of Setup B on that circuit (scores 0.1406 for A and 0.0838 for B) therefore could not be attributed to circuit geometry. All three screenshots were recomputed from their own inputs, and each reproduced its printed scores to four decimals. Each was then rerun with the Table 3 inputs and with each changed input applied alone (`results/tables/screenshot_audit.csv`). On Circuit A, the change to Setup A's two coefficients together reverses the selection; neither change alone does.
+The dashboard screenshots of the original manuscript (its Figures 9–11) were captured with different inputs on each circuit. The screenshot of Circuit A, for example, used $C_D = 0.94$ and $C_{DF} = 1.55$ for Setup A instead of the Table {tbl:setups} values. Its selection of Setup B on that circuit (scores 0.1406 for A and 0.0838 for B) therefore could not be attributed to circuit geometry. All three screenshots were recomputed from their own inputs, and each reproduced its printed scores to four decimals. Each was then rerun with the Table {tbl:setups} inputs and with each changed input applied alone (`results/tables/screenshot_audit.csv`). On Circuit A, the change to Setup A's two coefficients together reverses the selection; neither change alone does.
 
-The experiment was repeated with one input set for all three circuits: the Table 3 vehicle, environment and setup coefficients, $a_{ref} = 15$ m/s², the original weights, ratio-to-best normalisation and the strict gate. The input file `results/inputs.json` and its SHA-256 hash are recorded on every row of the output, so it can be checked that only the circuit changes. Table 12 gives the result. The low-drag Setup A ranks first on the high-speed Circuit A ($s = 0.72$) and on the balanced Circuit B ($s = 0.48$). The high-downforce Setup B ranks first on the technical Circuit C ($s = 0.28$). Both setups are feasible at every corner of every circuit, so the gate does not act and the ungated ranks are the same. Figure 15 shows the dashboard for each circuit. Each screenshot was taken in a fresh browser with no stored state, the circuit selection being the only action, and the input fields read back from each page are identical (`results/screenshots/dashboard-inputs.json`).
+The experiment was repeated with one input set for all three circuits: the Table {tbl:setups} vehicle, environment and setup coefficients, $a_{ref} = 15$ m/s², the original weights, ratio-to-best normalisation and the strict gate. The input file `results/inputs.json` and its SHA-256 hash are recorded on every row of the output, so it can be checked that only the circuit changes. Table {tbl:racetwin} gives the result. The low-drag Setup A ranks first on the high-speed Circuit A ($s = 0.72$) and on the balanced Circuit B ($s = 0.48$). The high-downforce Setup B ranks first on the technical Circuit C ($s = 0.28$). Both setups are feasible at every corner of every circuit, so the gate does not act and the ungated ranks are the same. Figure {fig:racetwin} shows the dashboard for each circuit. Each screenshot was taken in a fresh browser with no stored state, the circuit selection being the only action, and the input fields read back from each page are identical (`results/screenshots/dashboard-inputs.json`).
 
-Table 12. Setups A and B on Circuits A–C with identical inputs (Table 3, $a_{ref} = 15$ m/s², original weights, strict gate).
+Table {tbl:racetwin}. Setups A and B on Circuits A–C with identical inputs (Table {tbl:setups}, $a_{ref} = 15$ m/s², original weights, strict gate).
 
 | Circuit | $s$ | $(w_D, w_G, w_M)$ | Setup | Minimum margin | Corners failed | $S$ | Rank |
 |---|---|---|---|---|---|---|---|
@@ -344,15 +344,15 @@ Table 12. Setups A and B on Circuits A–C with identical inputs (Table 3, $a_{r
 | C (technical) | 0.28 | (0.224, 0.576, 0.2) | A | +23.9 % | 0/18 | 0.0889 | 2 |
 | | | | B | +34.3 % | 0/18 | 0.0611 | 1 |
 
-![RaceTwin with identical inputs on (a) Circuit A, (b) Circuit B and (c) Circuit C. Only the circuit selection differs between the three captures. The scores are those of Table 12.](figures/fig_racetwin_identical.png){#fig:racetwin width=100%}
+![RaceTwin with identical inputs on (a) Circuit A, (b) Circuit B and (c) Circuit C. Only the circuit selection differs between the three captures. The scores are those of Table {tbl:racetwin}.](figures/fig_racetwin_identical.png){#fig:racetwin width=100%}
 
 ## 7.3 Software verification
 
 The two implementations are compared on a golden test set generated by the Python package (`golden/cases.json`). It holds 400 corner evaluations, covering four setups, a grid of speeds and radii, two vehicles and two environments, and 72 circuit rankings, covering three circuits, two corner demands, three weightings, two normalisations and two gate settings. Of the 29,080 values compared, 21,586 are numbers and 7,494 are labels, flags or ranks. The largest absolute and relative differences are both zero, against a tolerance of $10^{-12}$. Both test suites also cover the same edge cases: a single setup, exact ties, every setup failing, zero downforce, a margin of exactly zero, the critical-radius boundary, invalid inputs and circuits without corners. The values of the original Table 2 are reproduced within their printed resolution and agree with an independent hand calculation to $1.3 \times 10^{-16}$ in relative terms.
 
-Table 13 gives the measured run times on the machine of Section 4. Ranking 50 setups on the 18-corner Circuit C takes 3.6 ms in Python and 0.34 ms in the browser engine under Node.js. The code, inputs, test outputs and run-time records are archived with the version that produced them (Section 10).
+Table {tbl:runtime_rt} gives the measured run times on the machine of Section 4. Ranking 50 setups on the 18-corner Circuit C takes 3.6 ms in Python and 0.34 ms in the browser engine under Node.js. The code, inputs, test outputs and run-time records are archived with the version that produced them (Section 10).
 
-Table 13. Run time per call, median of 15 repeats (interquartile range).
+Table {tbl:runtime_rt}. Run time per call, median of 15 repeats (interquartile range).
 
 | Task | Python 3.13 (µs) | TypeScript, Node.js 22 (µs) |
 |---|---|---|
