@@ -16,7 +16,6 @@ a geometrically similar family for the grid-convergence study.
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -45,7 +44,9 @@ class MeshSpec:
     te_fan: bool = True  # boundary-layer fan at the trailing edge
 
 
-def build_mesh(xy: np.ndarray, spec: MeshSpec, out_msh: Path, out_geo_log: Path | None = None) -> dict:
+def build_mesh(
+    xy: np.ndarray, spec: MeshSpec, out_msh: Path, out_geo_log: Path | None = None
+) -> dict:
     """Mesh the region around the closed contour ``xy`` (metres) and write a .msh (v2.2)."""
     c = spec.chord
     f = spec.scale
@@ -56,11 +57,10 @@ def build_mesh(xy: np.ndarray, spec: MeshSpec, out_msh: Path, out_geo_log: Path 
     occ = gmsh.model.geo
 
     # section as a closed B-spline split at LE and TE for size control
-    n = len(xy)
     i_le = int(np.argmin(xy[:, 0]))
     pts = [occ.addPoint(float(x), float(y), 0.0) for x, y in xy]
     upper = occ.addSpline(pts[: i_le + 1])
-    lower = occ.addSpline(pts[i_le:] + [pts[0]])
+    lower = occ.addSpline([*pts[i_le:], pts[0]])
     loop_wing = occ.addCurveLoop([upper, lower])
 
     x0, x1 = -spec.upstream * c, spec.downstream * c
@@ -92,8 +92,10 @@ def build_mesh(xy: np.ndarray, spec: MeshSpec, out_msh: Path, out_geo_log: Path 
     xte = xy[0]
     xle = xy[i_le]
     fpt = fld.add("Distance")
-    p_le = gmsh.model.geo.addPoint(float(xle[0]), float(xle[1]), 0)
-    p_te = gmsh.model.geo.addPoint(float(xte[0]), float(xte[1]), 0)
+    # These two built-in-kernel points are not used, but they are kept so that a mesh
+    # regenerated from case.json is identical to the archived one (entity tags).
+    gmsh.model.geo.addPoint(float(xle[0]), float(xle[1]), 0)
+    gmsh.model.geo.addPoint(float(xte[0]), float(xte[1]), 0)
     occ.synchronize()
     fld.setNumbers(fpt, "PointsList", [pts[i_le], pts[0]])
     fpt_t = fld.add("Threshold")
@@ -176,7 +178,7 @@ def build_mesh(xy: np.ndarray, spec: MeshSpec, out_msh: Path, out_geo_log: Path 
     gmsh.option.setNumber("Mesh.SaveAll", 0)
     gmsh.write(str(out_msh))
     stats = {"nodes": len(gmsh.model.mesh.getNodes()[0])}
-    types, tags, _ = gmsh.model.mesh.getElements(3)
+    _, tags, _ = gmsh.model.mesh.getElements(3)
     stats["cells"] = int(sum(len(t) for t in tags))
     gmsh.finalize()
     return stats

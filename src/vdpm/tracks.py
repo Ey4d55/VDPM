@@ -39,9 +39,24 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "tracks" / "tumftm" / 
 
 #: Formula 1 circuits available in the dataset (Monaco is not included).
 F1_TRACKS = (
-    "Austin", "Budapest", "Catalunya", "Hockenheim", "Melbourne", "MexicoCity", "Montreal",
-    "Monza", "Sakhir", "SaoPaulo", "Sepang", "Shanghai", "Silverstone", "Sochi", "Spa",
-    "Spielberg", "Suzuka", "YasMarina",
+    "Austin",
+    "Budapest",
+    "Catalunya",
+    "Hockenheim",
+    "Melbourne",
+    "MexicoCity",
+    "Montreal",
+    "Monza",
+    "Sakhir",
+    "SaoPaulo",
+    "Sepang",
+    "Shanghai",
+    "Silverstone",
+    "Sochi",
+    "Spa",
+    "Spielberg",
+    "Suzuka",
+    "YasMarina",
 )
 
 R_CORNER = 400.0
@@ -67,8 +82,9 @@ def _periodic_spline(t: np.ndarray, v: np.ndarray):  # type: ignore[no-untyped-d
     return CubicSpline(t, v, bc_type="periodic")
 
 
-def load_racing_line(name: str, ds: float = 5.0, smooth_m: float = 25.0,
-                     path: Path | None = None) -> RacingLine:
+def load_racing_line(
+    name: str, ds: float = 5.0, smooth_m: float = 25.0, path: Path | None = None
+) -> RacingLine:
     """Load, resample and compute the curvature of a closed racing line."""
     file = path or DATA_DIR / f"{name}.csv"
     pts: list[tuple[float, float]] = []
@@ -89,21 +105,22 @@ def load_racing_line(name: str, ds: float = 5.0, smooth_m: float = 25.0,
         dx, dy = sx(tt, 1), sy(tt, 1)
         sp = np.hypot(dx, dy)
         arc = np.r_[0.0, np.cumsum(0.5 * (sp[1:] + sp[:-1]) * np.diff(tt))]
-        n = int(round(arc[-1] / ds))
+        n = round(arc[-1] / ds)
         s_new = np.linspace(0.0, arc[-1], n, endpoint=False)
         t_new = np.interp(s_new, arc, tt)
         total_len = arc[-1]
     x1, y1, x2, y2 = sx(t_new, 1), sy(t_new, 1), sx(t_new, 2), sy(t_new, 2)
     kappa = (x1 * y2 - y1 * x2) / np.power(x1 * x1 + y1 * y1, 1.5)
-    w = max(1, int(round(smooth_m / ds)))
+    w = max(1, round(smooth_m / ds))
     if w > 1:
         kern = np.ones(w) / w
         kappa = np.convolve(np.r_[kappa[-w:], kappa, kappa[:w]], kern, mode="same")[w:-w]
     return RacingLine(name=name, ds=total_len / n, kappa=kappa, x=sx(t_new), y=sy(t_new))
 
 
-def corner_runs(line: RacingLine, r_corner: float = R_CORNER,
-                min_run: float = MIN_RUN) -> list[tuple[int, int]]:
+def corner_runs(
+    line: RacingLine, r_corner: float = R_CORNER, min_run: float = MIN_RUN
+) -> list[tuple[int, int]]:
     """Index ranges ``[i0, i1)`` (on the unwrapped lap) of corner runs."""
     n = len(line.kappa)
     is_c = np.abs(line.kappa) >= 1.0 / r_corner

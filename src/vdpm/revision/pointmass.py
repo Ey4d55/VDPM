@@ -17,8 +17,18 @@ import numpy as np
 __all__ = ["pointmass_lap"]
 
 
-def pointmass_lap(kappa: np.ndarray, ds: float, mass: float, mu: float, cw_a: float, cz_a: float,
-                  power: float, rho: float = 1.225, g: float = 9.81, f_roll: float = 0.03) -> float:
+def pointmass_lap(
+    kappa: np.ndarray,
+    ds: float,
+    mass: float,
+    mu: float,
+    cw_a: float,
+    cz_a: float,
+    power: float,
+    rho: float = 1.225,
+    g: float = 9.81,
+    f_roll: float = 0.03,
+) -> float:
     """Closed-lap time, s."""
     kappa = np.abs(np.asarray(kappa, dtype=float))
     k = 0.5 * rho * cz_a

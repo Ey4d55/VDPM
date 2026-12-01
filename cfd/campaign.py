@@ -28,7 +28,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from case import NU, CaseSpec, _latest_time, run_case, write_case  # noqa: E402
+from case import NU, CaseSpec, _latest_time, run_case, write_case
 
 F_COARSE, F_MED, F_FINE = 2.0, math.sqrt(2.0), 1.0
 ALPHAS = (0.0, 3.0, 6.0, 9.0, 12.0)
@@ -40,22 +40,57 @@ TAG = {F_COARSE: "coarse", F_MED: "medium", F_FINE: "fine"}
 def cases() -> list[CaseSpec]:
     out: list[CaseSpec] = []
     for f in (F_COARSE, F_MED, F_FINE):
-        out.append(CaseSpec(
-            name=f"V_dsma661_a0_{TAG[f]}", naca="file:geometry/dsma661_surface_tmr513.txt",
-            chord=1.0, speed=1.2e6 * NU, alpha_deg=0.0, inverted=False, h_over_c=None,
-            mesh_scale=f, turb_intensity=8.8e-4, visc_ratio=0.009, iterations=4000,
-            meta={"family": "V", "wake_stations": [1.01, 1.05, 1.2, 1.4, 1.8, 2.19, 3.0]}))
+        out.append(
+            CaseSpec(
+                name=f"V_dsma661_a0_{TAG[f]}",
+                naca="file:geometry/dsma661_surface_tmr513.txt",
+                chord=1.0,
+                speed=1.2e6 * NU,
+                alpha_deg=0.0,
+                inverted=False,
+                h_over_c=None,
+                mesh_scale=f,
+                turb_intensity=8.8e-4,
+                visc_ratio=0.009,
+                iterations=4000,
+                meta={"family": "V", "wake_stations": [1.01, 1.05, 1.2, 1.4, 1.8, 2.19, 3.0]},
+            )
+        )
     for a in ALPHAS:
         for h in HEIGHTS:
-            out.append(CaseSpec(name=f"FW_a{a:04.1f}_h{h:.2f}_medium", alpha_deg=a, h_over_c=h,
-                                mesh_scale=F_MED, meta={"family": "FW"}, **WING))
-        out.append(CaseSpec(name=f"RW_a{a:04.1f}_medium", alpha_deg=a, h_over_c=None,
-                            mesh_scale=F_MED, meta={"family": "RW"}, **WING))
-    for (a, h, fam) in ((3.0, 0.22, "FW"), (9.0, 0.15, "FW"), (3.0, None, "RW"), (9.0, None, "RW")):
+            out.append(
+                CaseSpec(
+                    name=f"FW_a{a:04.1f}_h{h:.2f}_medium",
+                    alpha_deg=a,
+                    h_over_c=h,
+                    mesh_scale=F_MED,
+                    meta={"family": "FW"},
+                    **WING,
+                )
+            )
+        out.append(
+            CaseSpec(
+                name=f"RW_a{a:04.1f}_medium",
+                alpha_deg=a,
+                h_over_c=None,
+                mesh_scale=F_MED,
+                meta={"family": "RW"},
+                **WING,
+            )
+        )
+    for a, h, fam in ((3.0, 0.22, "FW"), (9.0, 0.15, "FW"), (3.0, None, "RW"), (9.0, None, "RW")):
         for f in (F_COARSE, F_FINE):
             base = f"FW_a{a:04.1f}_h{h:.2f}" if fam == "FW" else f"RW_a{a:04.1f}"
-            out.append(CaseSpec(name=f"{base}_{TAG[f]}", alpha_deg=a, h_over_c=h, mesh_scale=f,
-                                meta={"family": "G", "of": fam}, **WING))
+            out.append(
+                CaseSpec(
+                    name=f"{base}_{TAG[f]}",
+                    alpha_deg=a,
+                    h_over_c=h,
+                    mesh_scale=f,
+                    meta={"family": "G", "of": fam},
+                    **WING,
+                )
+            )
     return out
 
 
@@ -84,8 +119,11 @@ def main() -> None:
     Path(args.root).mkdir(parents=True, exist_ok=True)
     log = Path(args.root) / "campaign.jsonl"
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(_one, c, args.root): c.name for c in todo
-                if not (Path(args.root) / c.name / "status.json").exists()}
+        futs = {
+            ex.submit(_one, c, args.root): c.name
+            for c in todo
+            if not (Path(args.root) / c.name / "status.json").exists()
+        }
         for fu in as_completed(futs):
             name, st, dt = fu.result()
             with open(log, "a") as fh:

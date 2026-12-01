@@ -18,7 +18,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
-
 from geometry import naca4, place_section, write_selig, write_stl
 from mesh import MeshSpec, build_mesh
 
@@ -63,7 +62,7 @@ class CaseSpec:
 
 
 def first_cell_height(speed: float, chord: float, yplus: float) -> float:
-    """Flat-plate estimate (Schlichting skin-friction power law) of the wall distance for a target y+."""
+    """Wall distance for a target y+ (flat-plate Schlichting skin-friction power law)."""
     re = speed * chord / NU
     cf = 0.026 / re ** (1.0 / 7.0)
     utau = speed * math.sqrt(cf / 2.0)
@@ -93,22 +92,39 @@ def write_case(spec: CaseSpec, root: Path) -> Path:
         pts = naca4(spec.naca)
     clearance = None if spec.h_over_c is None else spec.h_over_c * c
     xy = place_section(pts, c, spec.alpha_deg, spec.inverted, clearance)
-    write_selig(case / "section.dat", f"NACA {spec.naca} chord {c} m alpha {spec.alpha_deg} deg "
-                f"{'inverted' if spec.inverted else 'upright'} h/c {spec.h_over_c}", xy)
+    write_selig(
+        case / "section.dat",
+        f"NACA {spec.naca} chord {c} m alpha {spec.alpha_deg} deg "
+        f"{'inverted' if spec.inverted else 'upright'} h/c {spec.h_over_c}",
+        xy,
+    )
     span = spec.span_m or 0.01 * c
     write_stl(case / "section.stl", f"naca{spec.naca}", xy, span)
 
     fc = spec.first_cell or first_cell_height(spec.speed, c, spec.target_yplus)
     ground = spec.h_over_c is not None
     mspec = MeshSpec(
-        chord=c, first_cell=fc, domain="ground" if ground else "free",
-        upstream=10.0 if ground else 50.0, downstream=20.0 if ground else 100.0,
-        half_height=10.0 if ground else 50.0, span=span / c, scale=spec.mesh_scale,
-        far_size=1.5 if ground else 4.0, te_fan=not spec.naca.startswith("file:"),
+        chord=c,
+        first_cell=fc,
+        domain="ground" if ground else "free",
+        upstream=10.0 if ground else 50.0,
+        downstream=20.0 if ground else 100.0,
+        half_height=10.0 if ground else 50.0,
+        span=span / c,
+        scale=spec.mesh_scale,
+        far_size=1.5 if ground else 4.0,
+        te_fan=not spec.naca.startswith("file:"),
     )
     stats = build_mesh(xy, mspec, case / "mesh.msh")
-    meta = {"spec": asdict(spec), "mesh": asdict(mspec), "gmsh": stats, "first_cell_m": fc,
-            "reynolds": spec.reynolds, "nu": NU, "rho": RHO}
+    meta = {
+        "spec": asdict(spec),
+        "mesh": asdict(mspec),
+        "gmsh": stats,
+        "first_cell_m": fc,
+        "reynolds": spec.reynolds,
+        "nu": NU,
+        "rho": RHO,
+    }
     _w(case / "case.json", json.dumps(meta, indent=2))
 
     U = spec.speed
@@ -123,7 +139,8 @@ def write_case(spec: CaseSpec, root: Path) -> Path:
         lines = "\n".join(
             f"            x{str(xs).replace('.', 'p')} {{ type uniform; axis y; start ({(xs - 0.25) * c} {-0.12 * c} {0.5 * span}); "
             f"end ({(xs - 0.25) * c} {0.12 * c} {0.5 * span}); nPoints 241; }}"
-            for xs in spec.meta["wake_stations"])
+            for xs in spec.meta["wake_stations"]
+        )
         sample_block = f"""    wake
     {{
         type            sets;
@@ -137,7 +154,10 @@ def write_case(spec: CaseSpec, root: Path) -> Path:
 {lines}
         }}
     }}"""
-    _w(case / "system" / "controlDict", HEADER.format(cls="dictionary", obj="controlDict") + f"""
+    _w(
+        case / "system" / "controlDict",
+        HEADER.format(cls="dictionary", obj="controlDict")
+        + f"""
 application     simpleFoam;
 startFrom       latestTime;
 startTime       0;
@@ -195,8 +215,12 @@ functions
         writeResidualFields no;
     }}
 }}
-""")
-    _w(case / "system" / "fvSchemes", HEADER.format(cls="dictionary", obj="fvSchemes") + """
+""",
+    )
+    _w(
+        case / "system" / "fvSchemes",
+        HEADER.format(cls="dictionary", obj="fvSchemes")
+        + """
 ddtSchemes      { default steadyState; }
 gradSchemes
 {
@@ -218,8 +242,12 @@ laplacianSchemes { default Gauss linear limited corrected 0.5; }
 interpolationSchemes { default linear; }
 snGradSchemes   { default limited corrected 0.5; }
 wallDist        { method meshWave; }
-""")
-    _w(case / "system" / "fvSolution", HEADER.format(cls="dictionary", obj="fvSolution") + """
+""",
+    )
+    _w(
+        case / "system" / "fvSolution",
+        HEADER.format(cls="dictionary", obj="fvSolution")
+        + """
 solvers
 {
     p
@@ -259,13 +287,19 @@ relaxationFactors
     equations { U 0.6; k 0.5; omega 0.5; }
     fields    { p 1.0; }
 }
-""")
-    _w(case / "constant" / "transportProperties", HEADER.format(cls="dictionary", obj="transportProperties")
-       + f"\ntransportModel  Newtonian;\nnu              {NU:.8e};\n")
-    _w(case / "constant" / "turbulenceProperties", HEADER.format(cls="dictionary", obj="turbulenceProperties")
-       + "\nsimulationType RAS;\nRAS\n{\n    RASModel kOmegaSST;\n    turbulence on;\n    printCoeffs on;\n}\n")
+""",
+    )
+    _w(
+        case / "constant" / "transportProperties",
+        HEADER.format(cls="dictionary", obj="transportProperties")
+        + f"\ntransportModel  Newtonian;\nnu              {NU:.8e};\n",
+    )
+    _w(
+        case / "constant" / "turbulenceProperties",
+        HEADER.format(cls="dictionary", obj="turbulenceProperties")
+        + "\nsimulationType RAS;\nRAS\n{\n    RASModel kOmegaSST;\n    turbulence on;\n    printCoeffs on;\n}\n",
+    )
 
-    far = "inletOutlet" if False else None
     if ground:
         bU = f"""    inlet  {{ type fixedValue; value uniform ({U} 0 0); }}
     outlet {{ type inletOutlet; inletValue uniform (0 0 0); value uniform ({U} 0 0); }}
@@ -279,6 +313,7 @@ relaxationFactors
     ground { type zeroGradient; }
     wing   { type zeroGradient; }
     frontAndBack { type empty; }"""
+
         def bturb(name: str, val: float, wall_wing: str, wall_ground: str) -> str:
             return f"""    inlet  {{ type fixedValue; value uniform {val}; }}
     outlet {{ type inletOutlet; inletValue uniform {val}; value uniform {val}; }}
@@ -286,15 +321,25 @@ relaxationFactors
     ground {{ {wall_ground} }}
     wing   {{ {wall_wing} }}
     frontAndBack {{ type empty; }}"""
+
         bnut = """    inlet  { type calculated; value uniform 0; }
     outlet { type calculated; value uniform 0; }
     top    { type slip; }
     ground { type nutkWallFunction; value uniform 0; }
     wing   { type nutLowReWallFunction; value uniform 0; }
     frontAndBack { type empty; }"""
-        bk = bturb("k", k, "type fixedValue; value uniform 1e-14;", f"type kqRWallFunction; value uniform {k};")
-        bo = bturb("omega", omega, f"type omegaWallFunction; value uniform {omega};",
-                   f"type omegaWallFunction; value uniform {omega};")
+        bk = bturb(
+            "k",
+            k,
+            "type fixedValue; value uniform 1e-14;",
+            f"type kqRWallFunction; value uniform {k};",
+        )
+        bo = bturb(
+            "omega",
+            omega,
+            f"type omegaWallFunction; value uniform {omega};",
+            f"type omegaWallFunction; value uniform {omega};",
+        )
     else:
         bU = f"""    inlet  {{ type fixedValue; value uniform ({U} 0 0); }}
     outlet {{ type inletOutlet; inletValue uniform (0 0 0); value uniform ({U} 0 0); }}
@@ -323,8 +368,11 @@ relaxationFactors
     frontAndBack { type empty; }"""
 
     def field(name: str, cls: str, dims: str, internal: str, bf: str) -> None:
-        _w(case / "0" / name, HEADER.format(cls=cls, obj=name)
-           + f"\ndimensions      {dims};\ninternalField   {internal};\nboundaryField\n{{\n{bf}\n}}\n")
+        _w(
+            case / "0" / name,
+            HEADER.format(cls=cls, obj=name)
+            + f"\ndimensions      {dims};\ninternalField   {internal};\nboundaryField\n{{\n{bf}\n}}\n",
+        )
 
     field("U", "volVectorField", "[0 1 -1 0 0 0 0]", f"uniform ({U} 0 0)", bU)
     field("p", "volScalarField", "[0 2 -2 0 0 0 0]", "uniform 0", bp)
@@ -336,17 +384,24 @@ relaxationFactors
 
 def _foam(case: Path, cmd: str, log: str) -> int:
     full = f"source {FOAM_BASHRC} >/dev/null 2>&1; export PATH={Path(FOAM_BASHRC).parents[1]}/bin:$PATH; cd '{case}' && {cmd} > {log} 2>&1"
-    return subprocess.run(["bash", "-c", full], env={**os.environ, "OMP_NUM_THREADS": "1"}).returncode
+    return subprocess.run(
+        ["bash", "-c", full], env={**os.environ, "OMP_NUM_THREADS": "1"}
+    ).returncode
 
 
 def _fix_boundary(case: Path) -> None:
     """gmshToFoam writes every patch as 'patch'; set wall and empty types."""
     bfile = case / "constant" / "polyMesh" / "boundary"
     txt = bfile.read_text()
+
     def settype(name: str, typ: str, extra: str = "") -> None:
         nonlocal txt
-        txt = re.sub(rf"(\n\s*{name}\s*\n\s*\{{\s*\n\s*type\s+)\w+;(\s*\n\s*physicalType\s+\w+;)?",
-                     rf"\g<1>{typ};{extra}", txt)
+        txt = re.sub(
+            rf"(\n\s*{name}\s*\n\s*\{{\s*\n\s*type\s+)\w+;(\s*\n\s*physicalType\s+\w+;)?",
+            rf"\g<1>{typ};{extra}",
+            txt,
+        )
+
     settype("frontAndBack", "empty")
     settype("wing", "wall")
     if "ground" in txt:
@@ -355,7 +410,9 @@ def _fix_boundary(case: Path) -> None:
 
 
 def _latest_time(case: Path) -> float:
-    times = [float(d.name) for d in case.iterdir() if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name)]
+    times = [
+        float(d.name) for d in case.iterdir() if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name)
+    ]
     return max(times, default=0.0)
 
 
@@ -369,7 +426,11 @@ def run_case(case: Path, resume: bool = False) -> dict:
     """
     status: dict = {}
     if resume:
-        prev = json.loads((case / "restarts.json").read_text()) if (case / "restarts.json").exists() else []
+        prev = (
+            json.loads((case / "restarts.json").read_text())
+            if (case / "restarts.json").exists()
+            else []
+        )
         prev.append(_latest_time(case))
         _w(case / "restarts.json", json.dumps(prev))
         status["restarted_from"] = prev

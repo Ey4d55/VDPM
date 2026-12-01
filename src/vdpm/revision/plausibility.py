@@ -27,7 +27,9 @@ MASS_2018 = 733.0
 RHO = 1.18
 
 
-def measured(season: int = 2018, fallback: int = 2017, path: Path = DATA) -> dict[str, tuple[int, float]]:
+def measured(
+    season: int = 2018, fallback: int = 2017, path: Path = DATA
+) -> dict[str, tuple[int, float]]:
     with open(path, newline="", encoding="utf8") as fh:
         rows = list(csv.DictReader(fh))
     out: dict[str, tuple[int, float]] = {}
@@ -46,13 +48,26 @@ def plausibility() -> tuple[list[dict[str, object]], dict[str, float]]:
         line = load_racing_line(t)
         sim = simulate_lap(veh, line.kappa, line.ds).lap_time
         yr, m = meas[t]
-        rows.append({"track": t, "season": yr, "measured_s": m, "simulated_s": sim,
-                     "error_s": sim - m, "error_pct": 100 * (sim - m) / m})
+        rows.append(
+            {
+                "track": t,
+                "season": yr,
+                "measured_s": m,
+                "simulated_s": sim,
+                "error_s": sim - m,
+                "error_pct": 100 * (sim - m) / m,
+            }
+        )
     err = np.array([r["error_pct"] for r in rows], dtype=float)
     sim = np.array([r["simulated_s"] for r in rows], dtype=float)
     mea = np.array([r["measured_s"] for r in rows], dtype=float)
-    stats = {"tracks": len(rows), "mean_error_pct": float(err.mean()),
-             "mean_abs_error_pct": float(np.abs(err).mean()), "max_abs_error_pct": float(np.abs(err).max()),
-             "pearson_r": float(np.corrcoef(sim, mea)[0, 1]),
-             "mass_kg": MASS_2018, "air_density": RHO}
+    stats = {
+        "tracks": len(rows),
+        "mean_error_pct": float(err.mean()),
+        "mean_abs_error_pct": float(np.abs(err).mean()),
+        "max_abs_error_pct": float(np.abs(err).max()),
+        "pearson_r": float(np.corrcoef(sim, mea)[0, 1]),
+        "mass_kg": MASS_2018,
+        "air_density": RHO,
+    }
     return rows, stats

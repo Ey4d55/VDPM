@@ -34,8 +34,10 @@ def _time_dirs(d: Path) -> list[Path]:
 
 def _coeffs(case: Path) -> np.ndarray:
     """Force-coefficient history; restarts are joined, later runs overriding repeated iterations."""
-    parts = [np.atleast_2d(np.loadtxt(t / "coefficient.dat", comments="#"))
-             for t in _time_dirs(case / "postProcessing" / "forceCoeffs")]
+    parts = [
+        np.atleast_2d(np.loadtxt(t / "coefficient.dat", comments="#"))
+        for t in _time_dirs(case / "postProcessing" / "forceCoeffs")
+    ]
     data: dict[float, np.ndarray] = {}
     for arr in parts:
         for row in arr:
@@ -57,7 +59,7 @@ def _forces(case: Path) -> tuple[float, float] | None:
     f = _time_dirs(root)[-1] / "force.dat"
     if not f.exists():
         return None
-    rows = [l for l in f.read_text().splitlines() if l and not l.startswith("#")]
+    rows = [ln for ln in f.read_text().splitlines() if ln and not ln.startswith("#")]
     last = rows[-1].replace("(", " ").replace(")", " ").split()
     vals = [float(v) for v in last[1:]]
     # total(3) pressure(3) viscous(3)
@@ -66,13 +68,17 @@ def _forces(case: Path) -> tuple[float, float] | None:
 
 def _checkmesh(case: Path) -> dict:
     t = (case / "log.checkMesh").read_text()
+
     def grab(pat: str, cast=float):
         m = re.search(pat, t)
         return cast(m.group(1)) if m else None
+
     return {
         "cells": grab(r"cells:\s+(\d+)", int),
         "max_non_orthogonality_deg": grab(r"non-orthogonality Max:\s+([\d.eE+-]+)"),
-        "avg_non_orthogonality_deg": grab(r"non-orthogonality Max:\s+[\d.eE+-]+\s+average:\s+([\d.eE+-]+)"),
+        "avg_non_orthogonality_deg": grab(
+            r"non-orthogonality Max:\s+[\d.eE+-]+\s+average:\s+([\d.eE+-]+)"
+        ),
         "max_skewness": grab(r"Max skewness =\s+([\d.eE+-]+)"),
         "max_aspect_ratio": grab(r"Max aspect ratio =\s+([\d.eE+-]+)"),
         "failed_checks": grab(r"Failed (\d+) mesh checks", int) or 0,
@@ -83,7 +89,7 @@ def _yplus(case: Path) -> dict:
     files = list((case / "postProcessing" / "yPlus").glob("*/yPlus.dat"))
     if not files:
         return {}
-    rows = [l.split() for l in files[0].read_text().splitlines() if l and not l.startswith("#")]
+    rows = [ln.split() for ln in files[0].read_text().splitlines() if ln and not ln.startswith("#")]
     for r in rows:
         if r[1] == "wing":
             return {"yplus_min": float(r[2]), "yplus_max": float(r[3]), "yplus_avg": float(r[4])}
@@ -94,8 +100,10 @@ def _residuals(case: Path) -> dict:
     logs = _solver_logs(case)
     t = logs[-1].read_text()
     iters = re.findall(r"^Time = (\d+)", t, re.M)
-    out = {"iterations": int(iters[-1]) if iters else 0,
-           "converged_by_residual": "SIMPLE solution converged" in t}
+    out = {
+        "iterations": int(iters[-1]) if iters else 0,
+        "converged_by_residual": "SIMPLE solution converged" in t,
+    }
     for fld in ("Ux", "Uy", "p", "k", "omega"):
         m = re.findall(rf"Solving for {fld}, Initial residual = ([\d.eE+-]+)", t)
         if m:
@@ -115,12 +123,21 @@ def summarise(case: Path) -> dict:
     c = _coeffs(case)
     w = c[-AVG_WINDOW:]
     row = {
-        "case": case.name, "family": spec["meta"].get("family"), "of": spec["meta"].get("of", ""),
-        "section": spec["naca"], "alpha_deg": spec["alpha_deg"], "h_over_c": spec["h_over_c"],
-        "mesh_scale": spec["mesh_scale"], "reynolds": meta["reynolds"], "speed_mps": spec["speed"],
-        "chord_m": spec["chord"], "first_cell_m": meta["first_cell_m"] * spec["mesh_scale"],
-        "cl": float(w[:, 4].mean()), "cd": float(w[:, 1].mean()),
-        "cl_osc": float(w[:, 4].max() - w[:, 4].min()), "cd_osc": float(w[:, 1].max() - w[:, 1].min()),
+        "case": case.name,
+        "family": spec["meta"].get("family"),
+        "of": spec["meta"].get("of", ""),
+        "section": spec["naca"],
+        "alpha_deg": spec["alpha_deg"],
+        "h_over_c": spec["h_over_c"],
+        "mesh_scale": spec["mesh_scale"],
+        "reynolds": meta["reynolds"],
+        "speed_mps": spec["speed"],
+        "chord_m": spec["chord"],
+        "first_cell_m": meta["first_cell_m"] * spec["mesh_scale"],
+        "cl": float(w[:, 4].mean()),
+        "cd": float(w[:, 1].mean()),
+        "cl_osc": float(w[:, 4].max() - w[:, 4].min()),
+        "cd_osc": float(w[:, 1].max() - w[:, 1].min()),
         "cm": float(w[:, 7].mean()),
     }
     row.update(_checkmesh(case))
@@ -128,7 +145,13 @@ def summarise(case: Path) -> dict:
     row.update(_yplus(case))
     fv = _forces(case)
     if fv is not None:
-        q = 0.5 * meta["rho"] * spec["speed"] ** 2 * spec["chord"] * (spec["span_m"] or 0.01 * spec["chord"])
+        q = (
+            0.5
+            * meta["rho"]
+            * spec["speed"] ** 2
+            * spec["chord"]
+            * (spec["span_m"] or 0.01 * spec["chord"])
+        )
         row["cd_pressure"], row["cd_viscous"] = fv[0] / q, fv[1] / q
     # representative cell size for 2D GCI: h = sqrt(domain area / N)
     return row
@@ -141,9 +164,15 @@ def gci(f1: float, f2: float, f3: float, h1: float, h2: float, h3: float) -> dic
     out = {"r21": r21, "r32": r32, "phi1": f1, "phi2": f2, "phi3": f3}
     if e21 == 0 or e32 == 0 or e32 / e21 < 0:
         oscillatory = bool(e21 and e32 and e32 / e21 < 0)
-        out.update({"convergence": "oscillatory" if oscillatory else "exact",
-                    "p": None, "phi_ext": None, "e_a21": abs(e21 / f1) if f1 else None,
-                    "gci_fine": None})
+        out.update(
+            {
+                "convergence": "oscillatory" if oscillatory else "exact",
+                "p": None,
+                "phi_ext": None,
+                "e_a21": abs(e21 / f1) if f1 else None,
+                "gci_fine": None,
+            }
+        )
         if oscillatory:
             # Oscillatory convergence: numerical uncertainty U = (max - min) / 2 over the
             # three meshes (Stern et al. 2001, J. Fluids Eng. 123:793), relative to phi1.
@@ -160,8 +189,16 @@ def gci(f1: float, f2: float, f3: float, h1: float, h2: float, h3: float) -> dic
     phi_ext = (r21**p * f1 - f2) / (r21**p - 1.0)
     e_a = abs((f1 - f2) / f1)
     gci_fine = 1.25 * e_a / (r21**p - 1.0)
-    out.update({"convergence": "monotonic", "p": p, "phi_ext": phi_ext, "e_a21": e_a,
-                "e_ext21": abs((phi_ext - f1) / phi_ext), "gci_fine": gci_fine})
+    out.update(
+        {
+            "convergence": "monotonic",
+            "p": p,
+            "phi_ext": phi_ext,
+            "e_a21": e_a,
+            "e_ext21": abs((phi_ext - f1) / phi_ext),
+            "gci_fine": gci_fine,
+        }
+    )
     return out
 
 
@@ -173,9 +210,14 @@ def main() -> None:
     a = ap.parse_args()
     runs, out = Path(a.runs), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = [summarise(c) for c in sorted(runs.iterdir())
-            if (c / "status.json").exists() and (c / "postProcessing").exists()]
-    keys = sorted({k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 999)
+    rows = [
+        summarise(c)
+        for c in sorted(runs.iterdir())
+        if (c / "status.json").exists() and (c / "postProcessing").exists()
+    ]
+    keys = sorted(
+        {k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 999
+    )
     with open(out / "cases.csv", "w", newline="") as fh:
         wr = csv.DictWriter(fh, fieldnames=keys)
         wr.writeheader()
@@ -184,12 +226,23 @@ def main() -> None:
     # production aero map
     with open(out / "aeromap_2d.csv", "w", newline="") as fh:
         wr = csv.writer(fh)
-        wr.writerow(["element", "alpha_deg", "h_over_c", "cl_downforce", "cd", "cl_osc", "cd_osc", "case"])
+        wr.writerow(
+            ["element", "alpha_deg", "h_over_c", "cl_downforce", "cd", "cl_osc", "cd_osc", "case"]
+        )
         for r in rows:
             if r["family"] in ("FW", "RW") and abs(r["mesh_scale"] - math.sqrt(2)) < 1e-9:
-                wr.writerow(["front" if r["family"] == "FW" else "rear", r["alpha_deg"],
-                             r["h_over_c"] if r["h_over_c"] is not None else "", r["cl"], r["cd"],
-                             r["cl_osc"], r["cd_osc"], r["case"]])
+                wr.writerow(
+                    [
+                        "front" if r["family"] == "FW" else "rear",
+                        r["alpha_deg"],
+                        r["h_over_c"] if r["h_over_c"] is not None else "",
+                        r["cl"],
+                        r["cd"],
+                        r["cl_osc"],
+                        r["cd_osc"],
+                        r["case"],
+                    ]
+                )
     # GCI families
     fams = {}
     for r in rows:
@@ -203,13 +256,23 @@ def main() -> None:
             for qty in ("cl", "cd"):
                 h = [1.0 / math.sqrt(f[k]["cells"]) for k in ("fine", "medium", "coarse")]
                 res = gci(f["fine"][qty], f["medium"][qty], f["coarse"][qty], *h)
-                res.update({"family": base, "quantity": qty,
-                            "cells_fine": f["fine"]["cells"], "cells_medium": f["medium"]["cells"],
-                            "cells_coarse": f["coarse"]["cells"],
-                            "gci_medium_est": None})
+                res.update(
+                    {
+                        "family": base,
+                        "quantity": qty,
+                        "cells_fine": f["fine"]["cells"],
+                        "cells_medium": f["medium"]["cells"],
+                        "cells_coarse": f["coarse"]["cells"],
+                        "gci_medium_est": None,
+                    }
+                )
                 # GCI of the medium (production) mesh: 1.25 |e32| / (r32^p - 1)
                 if res.get("p"):
-                    res["gci_medium_est"] = 1.25 * abs((f["coarse"][qty] - f["medium"][qty]) / f["medium"][qty]) / (res["r32"] ** res["p"] - 1)
+                    res["gci_medium_est"] = (
+                        1.25
+                        * abs((f["coarse"][qty] - f["medium"][qty]) / f["medium"][qty])
+                        / (res["r32"] ** res["p"] - 1)
+                    )
                 if wr is None:
                     wr = csv.DictWriter(fh, fieldnames=list(res))
                     wr.writeheader()
@@ -221,31 +284,67 @@ def main() -> None:
             wr = csv.writer(fh)
             wr.writerow(["source", "mesh", "cells", "cl", "cd", "cd_pressure", "cd_viscous"])
             for code in ("cfl3d", "fun3d"):
-                for line in list(csv.DictReader(open(ref / f"{code}_forces.csv"))):
-                    wr.writerow([code.upper(), line["Mesh"], line["N"], line["Cl"], line["Cd"], line["Cdp"], line["Cdv"]])
+                with open(ref / f"{code}_forces.csv", newline="") as fr:
+                    ref_rows = list(csv.DictReader(fr))
+                for line in ref_rows:
+                    wr.writerow(
+                        [
+                            code.upper(),
+                            line["Mesh"],
+                            line["N"],
+                            line["Cl"],
+                            line["Cd"],
+                            line["Cdp"],
+                            line["Cdv"],
+                        ]
+                    )
             for k in ("coarse", "medium", "fine"):
                 r = by.get(f"V_dsma661_a0_{k}")
                 if r:
-                    wr.writerow(["OpenFOAM v2412 (this study)", k, r["cells"], r["cl"], r["cd"],
-                                 r.get("cd_pressure"), r.get("cd_viscous")])
+                    wr.writerow(
+                        [
+                            "OpenFOAM v2412 (this study)",
+                            k,
+                            r["cells"],
+                            r["cl"],
+                            r["cd"],
+                            r.get("cd_pressure"),
+                            r.get("cd_viscous"),
+                        ]
+                    )
     # copy logs
     for r in rows:
         src = runs / r["case"]
         dst = out / "logs" / r["case"]
         dst.mkdir(parents=True, exist_ok=True)
-        for f in ("log.gmshToFoam", "log.checkMesh", "log.potentialFoam", "log.yPlus",
-                  "case.json", "status.json", "restarts.json", "section.dat", "section.stl"):
+        for f in (
+            "log.gmshToFoam",
+            "log.checkMesh",
+            "log.potentialFoam",
+            "log.yPlus",
+            "case.json",
+            "status.json",
+            "restarts.json",
+            "section.dat",
+            "section.stl",
+        ):
             if (src / f).exists():
                 shutil.copy2(src / f, dst / f)
         for lg in _solver_logs(src):
             shutil.copy2(lg, dst / lg.name)
         for sub in ("forceCoeffs", "forcesWing", "residuals", "yPlus", "wake"):
             if (src / "postProcessing" / sub).exists():
-                shutil.copytree(src / "postProcessing" / sub, dst / "postProcessing" / sub, dirs_exist_ok=True)
+                shutil.copytree(
+                    src / "postProcessing" / sub, dst / "postProcessing" / sub, dirs_exist_ok=True
+                )
         for d in ("system", "constant", "0"):
             if (src / d).exists():
-                shutil.copytree(src / d, dst / "case" / d, dirs_exist_ok=True,
-                                ignore=shutil.ignore_patterns("polyMesh"))
+                shutil.copytree(
+                    src / d,
+                    dst / "case" / d,
+                    dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("polyMesh"),
+                )
     print(f"{len(rows)} cases summarised")
 
 
