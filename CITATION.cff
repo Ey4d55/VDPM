@@ -6,6 +6,7 @@ message: "If you use this software or data, please cite the archive and the acco
 type: software
 title: "VDPM-RaceTwin: software, CFD logs and data for the evaluation and selection of Formula 1 aerodynamic setups with a feasibility-gated, circuit-aware Vehicle Dynamics Performance Metric"
 version: 0.2.0
+license: MIT
 authors:
   - name: "AUTHOR LIST TO BE COMPLETED BEFORE UPLOAD"
 repository-code: "https://github.com/Ey4d55/VDPM"

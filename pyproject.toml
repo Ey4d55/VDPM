@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Vehicle Dynamics Performance Metric: physics-constrained, circuit-aware screening of Formula 1 aerodynamic setups"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
 dependencies = []
 classifiers = [
     "Programming Language :: Python :: 3",
