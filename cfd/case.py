@@ -145,9 +145,9 @@ stopAt          endTime;
 endTime         {spec.iterations};
 deltaT          1;
 writeControl    timeStep;
-writeInterval   {spec.iterations};
+writeInterval   {min(500, spec.iterations)};
 purgeWrite      1;
-writeFormat     binary;
+writeFormat     ascii;
 writePrecision  10;
 writeCompression off;
 timeFormat      general;
@@ -212,6 +212,7 @@ divSchemes
     div(phi,k)      bounded Gauss linearUpwind grad(k);
     div(phi,omega)  bounded Gauss linearUpwind grad(omega);
     div((nuEff*dev2(T(grad(U))))) Gauss linear;
+    div(div(phi,U)) Gauss linear;
 }
 laplacianSchemes { default Gauss linear limited corrected 0.5; }
 interpolationSchemes { default linear; }
@@ -228,6 +229,13 @@ solvers
         tolerance       1e-9;
         relTol          0.05;
     }
+    Phi
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-8;
+        relTol          0.01;
+    }
     "(U|k|omega)"
     {
         solver          smoothSolver;
@@ -235,6 +243,10 @@ solvers
         tolerance       1e-10;
         relTol          0.1;
     }
+}
+potentialFlow
+{
+    nNonOrthogonalCorrectors 6;
 }
 SIMPLE
 {
@@ -244,7 +256,7 @@ SIMPLE
 }
 relaxationFactors
 {
-    equations { U 0.7; k 0.6; omega 0.6; }
+    equations { U 0.6; k 0.5; omega 0.5; }
     fields    { p 1.0; }
 }
 """)
@@ -284,19 +296,29 @@ relaxationFactors
         bo = bturb("omega", omega, f"type omegaWallFunction; value uniform {omega};",
                    f"type omegaWallFunction; value uniform {omega};")
     else:
-        bU = f"""    "(inlet|outlet|top|lower)" {{ type freestreamVelocity; freestreamValue uniform ({U} 0 0); value uniform ({U} 0 0); }}
+        bU = f"""    inlet  {{ type fixedValue; value uniform ({U} 0 0); }}
+    outlet {{ type inletOutlet; inletValue uniform (0 0 0); value uniform ({U} 0 0); }}
+    "(top|lower)" {{ type slip; }}
     wing   {{ type noSlip; }}
     frontAndBack {{ type empty; }}"""
-        bp = """    "(inlet|outlet|top|lower)" { type freestreamPressure; freestreamValue uniform 0; value uniform 0; }
+        bp = """    inlet  { type zeroGradient; }
+    outlet { type fixedValue; value uniform 0; }
+    "(top|lower)" { type slip; }
     wing   { type zeroGradient; }
     frontAndBack { type empty; }"""
-        bk = f"""    "(inlet|outlet|top|lower)" {{ type inletOutlet; inletValue uniform {k}; value uniform {k}; }}
+        bk = f"""    inlet  {{ type fixedValue; value uniform {k}; }}
+    outlet {{ type inletOutlet; inletValue uniform {k}; value uniform {k}; }}
+    "(top|lower)" {{ type slip; }}
     wing   {{ type fixedValue; value uniform 1e-14; }}
     frontAndBack {{ type empty; }}"""
-        bo = f"""    "(inlet|outlet|top|lower)" {{ type inletOutlet; inletValue uniform {omega}; value uniform {omega}; }}
+        bo = f"""    inlet  {{ type fixedValue; value uniform {omega}; }}
+    outlet {{ type inletOutlet; inletValue uniform {omega}; value uniform {omega}; }}
+    "(top|lower)" {{ type slip; }}
     wing   {{ type omegaWallFunction; value uniform {omega}; }}
     frontAndBack {{ type empty; }}"""
-        bnut = """    "(inlet|outlet|top|lower)" { type calculated; value uniform 0; }
+        bnut = """    inlet  { type calculated; value uniform 0; }
+    outlet { type calculated; value uniform 0; }
+    "(top|lower)" { type slip; }
     wing   { type nutLowReWallFunction; value uniform 0; }
     frontAndBack { type empty; }"""
 
@@ -332,12 +354,32 @@ def _fix_boundary(case: Path) -> None:
     bfile.write_text(txt)
 
 
-def run_case(case: Path) -> dict:
-    status = {}
-    status["gmshToFoam"] = _foam(case, "gmshToFoam mesh.msh", "log.gmshToFoam")
-    _fix_boundary(case)
-    status["checkMesh"] = _foam(case, "checkMesh -allGeometry -allTopology", "log.checkMesh")
-    status["simpleFoam"] = _foam(case, "simpleFoam", "log.simpleFoam")
+def _latest_time(case: Path) -> float:
+    times = [float(d.name) for d in case.iterdir() if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name)]
+    return max(times, default=0.0)
+
+
+def run_case(case: Path, resume: bool = False) -> dict:
+    """Mesh, initialise and solve one case.
+
+    The solver writes every 500 iterations and starts from the latest written
+    time, so an interrupted case is resumed with ``resume=True``: the mesh and
+    initialisation are kept and simpleFoam continues, logging to
+    ``log.simpleFoam.<n>``.
+    """
+    status: dict = {}
+    if resume:
+        prev = json.loads((case / "restarts.json").read_text()) if (case / "restarts.json").exists() else []
+        prev.append(_latest_time(case))
+        _w(case / "restarts.json", json.dumps(prev))
+        status["restarted_from"] = prev
+        status["simpleFoam"] = _foam(case, "simpleFoam", f"log.simpleFoam.{len(prev)}")
+    else:
+        status["gmshToFoam"] = _foam(case, "gmshToFoam mesh.msh", "log.gmshToFoam")
+        _fix_boundary(case)
+        status["checkMesh"] = _foam(case, "checkMesh -allGeometry -allTopology", "log.checkMesh")
+        status["potentialFoam"] = _foam(case, "potentialFoam -writephi", "log.potentialFoam")
+        status["simpleFoam"] = _foam(case, "simpleFoam", "log.simpleFoam")
     status["yPlus"] = _foam(case, "simpleFoam -postProcess -func yPlus -latestTime", "log.yPlus")
     (case / "mesh.msh").unlink(missing_ok=True)  # regenerated deterministically from case.json
     _w(case / "status.json", json.dumps(status))
