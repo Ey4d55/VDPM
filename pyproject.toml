@@ -59,3 +59,8 @@ python_version = "3.12"
 strict = true
 mypy_path = "src"
 packages = ["vdpm"]
+
+[[tool.mypy.overrides]]
+# SciPy ships without complete type information.
+module = ["scipy", "scipy.*"]
+ignore_missing_imports = true

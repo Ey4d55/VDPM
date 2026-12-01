@@ -11,7 +11,8 @@ from typing import Any
 
 from ..models import AeroSetup, Environment, Vehicle
 from ..physics import max_cornering_speed
-from ..reference import SETUP_A, SETUP_B
+from ..reference import SETUP_A as SETUP_A
+from ..reference import SETUP_B as SETUP_B
 from ..reference import VEHICLE as TABLE1_VEHICLE
 
 G = 9.81

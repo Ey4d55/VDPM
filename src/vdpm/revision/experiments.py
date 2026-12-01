@@ -16,6 +16,7 @@ import csv
 import json
 import math
 import time
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -41,12 +42,12 @@ N_MC = 500
 DEFAULT_W = {"theta0": 0.0, "theta1": 1.0, "w_M": 0.2}  # manuscript: w_D = 0.8 s, w_G = 0.8 (1 - s)
 
 
-def _mean(xs: list[float]) -> float:
+def _mean(xs: Sequence[Any]) -> float:
     v = [x for x in xs if x is not None and math.isfinite(x)]
     return float(np.mean(v)) if v else float("nan")
 
 
-def _sd(xs: list[float]) -> float:
+def _sd(xs: Sequence[Any]) -> float:
     v = [x for x in xs if x is not None and math.isfinite(x)]
     return float(np.std(v, ddof=1)) if len(v) > 1 else float("nan")
 
@@ -113,7 +114,7 @@ class Runner:
                 for t in st.tracks
             ],
         )
-        rows = []
+        rows: list[dict[str, Any]] = []
         for t in st.tracks:
             for n in st.names:
                 rows.append({"track": t, "candidate": n, "reference_lap_s": st.td[t].lap[n]})
@@ -259,7 +260,7 @@ class Runner:
         pens_u = st.penalty_table(st.tracks, p, 1.0, gated=False)
         self.w = st.grid_search(pens_u, st.train)
         self.summary["weights"] = self.w
-        rows = []
+        rows: list[dict[str, Any]] = []
         for t in st.tracks:
             sc = self.method_scores(t, self.w, None, pens_u[t][0])  # type: ignore[arg-type]
             for m, s in sc.items():
@@ -294,7 +295,7 @@ class Runner:
         write_csv(self.out / "h2_ranking.csv", summ)
         self.summary["h2"] = [s for s in summ if s["split"] == "test"]
         # gated decision at every lambda: pick must hold the corner targets
-        grows = []
+        grows: list[dict[str, Any]] = []
         for lam in LAMBDAS:
             pens_g = st.penalty_table(st.tracks, p, lam, gated=True)
             for t in st.test:
@@ -356,7 +357,7 @@ class Runner:
         variants["No drag term (w_D = 0)"] = st.grid_search(
             pens_u, st.train, theta0s=(0.0,), theta1s=(0.0,)
         )
-        rows = []
+        rows: list[dict[str, Any]] = []
         lam = 1.0
         pens_g = st.penalty_table(st.test, p, lam, gated=True)
         for name, w in variants.items():
@@ -395,7 +396,7 @@ class Runner:
     # ----------------------------------------------------------------- LOOCV
     def loocv(self) -> None:
         st = self.st
-        rows = []
+        rows: list[dict[str, Any]] = []
         for t in st.tracks:
             others = [x for x in st.tracks if x != t]
             mu, _ = st.calibrate_mu(others)
@@ -448,7 +449,10 @@ class Runner:
             "default_regret_mean_s": _mean([r["default_weights_regret_s"] for r in rows]),
             "pointmass_kendall_tau_mean": _mean([r["pointmass_kendall_tau"] for r in rows]),
             "pointmass_regret_mean_s": _mean([r["pointmass_regret_s"] for r in rows]),
-            "mu_eff_range": [min(r["mu_eff"] for r in rows), max(r["mu_eff"] for r in rows)],
+            "mu_eff_range": [
+                min(float(r["mu_eff"]) for r in rows),
+                max(float(r["mu_eff"]) for r in rows),
+            ],
         }
 
     # ----------------------------------------------------------- uncertainty
@@ -605,7 +609,7 @@ class Runner:
         from .realcircuits import vdpm_circuit
         from .study import weights
 
-        rows = []
+        rows: list[dict[str, Any]] = []
         for t in ("Monza", "Budapest", "Spa"):
             td = st.td[t]
             line = td.line
@@ -672,7 +676,7 @@ class Runner:
         from ..physics import critical_radius, downforce_factor, max_cornering_speed
 
         st = self.st
-        rows = []
+        rows: list[dict[str, Any]] = []
         for c, cd, cdf in zip(st.cands, st.cd, st.cdf, strict=True):
             k = downforce_factor(st.rho, cdf, st.area)
             for v in (30.0, 50.0, 70.0):
