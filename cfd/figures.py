@@ -96,6 +96,73 @@ def fields(case: Path) -> dict[str, np.ndarray]:
     }
 
 
+def mesh_faces_2d(case: Path) -> list[np.ndarray]:
+    """Polygons (x, y) of the 2D cells: the faces of the ``frontAndBack`` patch at the lower z."""
+    poly = case / "constant" / "polyMesh"
+    pts = _list_block((poly / "points").read_text(), 0)[0]
+    btxt = (poly / "boundary").read_text()
+    m = re.search(r"frontAndBack\s*\{[^}]*nFaces\s+(\d+);\s*startFace\s+(\d+);", btxt)
+    assert m is not None
+    n_faces, start = int(m.group(1)), int(m.group(2))
+    ftxt = (poly / "faces").read_text()
+    body = ftxt[re.compile(r"\n(\d+)\s*\n\(").search(ftxt).end() :]  # type: ignore[union-attr]
+    faces = re.findall(r"\d+\(([\d ]+)\)", body)[start : start + n_faces]
+    z0 = pts[:, 2].min()
+    out = []
+    for f in faces:
+        idx = np.array(f.split(), dtype=int)
+        xyz = pts[idx]
+        if np.allclose(xyz[:, 2], z0):
+            out.append(xyz[:, :2])
+    return out
+
+
+def fig_mesh(runs: Path, case: str):  # type: ignore[no-untyped-def]
+    from matplotlib.collections import PolyCollection
+
+    polys = mesh_faces_2d(runs / case)
+    spec = json.loads((runs / case / "case.json").read_text())
+    c = spec["spec"]["chord"]
+    sec = np.loadtxt(runs / case / "section.dat", skiprows=1)
+    xc = sec[:, 0].mean()
+    fig = plt.figure(figsize=(7.2, 5.4))
+    mosaic = fig.subplot_mosaic([["a", "a"], ["b", "c"]], height_ratios=[1.0, 1.4])
+    axes = [mosaic["a"], mosaic["b"], mosaic["c"]]
+    views = (
+        (None, "(a) Domain"),
+        ((xc - 0.9 * c, xc + 1.6 * c, -0.02 * c, None), "(b) Section and ground"),
+        ((sec[:, 0].max() - 0.06 * c, sec[:, 0].max() + 0.04 * c, None, None), "(c) Trailing edge"),
+    )
+    for ax, (win, title) in zip(axes, views, strict=True):
+        ax.add_collection(PolyCollection(polys, facecolors="none", edgecolors=INK, linewidths=0.08))
+        ax.fill(sec[:, 0], sec[:, 1], color="0.75", zorder=3)
+        allp = np.vstack(polys)
+        if win is None:
+            ax.set_xlim(allp[:, 0].min(), allp[:, 0].max())
+            ax.set_ylim(allp[:, 1].min(), allp[:, 1].max())
+        else:
+            x0, x1, y0, _ = win
+            yte = sec[np.argmax(sec[:, 0]), 1]
+            h = (x1 - x0) * 0.75
+            ylo = y0 if y0 is not None else yte - 0.5 * h
+            if title.startswith("(b)"):
+                ylo = allp[:, 1].min() - 0.02 * c
+            ax.set_xlim(x0, x1)
+            ax.set_ylim(ylo, ylo + h)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(title, fontsize=8, loc="left")
+    n = len(polys)
+    cap = (
+        f"Production (medium) mesh of the front wing at 6 deg and h/c = 0.22 ({n:,} cells): "
+        "quadrilateral boundary-layer cells around the section, triangles elsewhere, refined "
+        "at the leading and trailing edges, in the wake and above the moving ground."
+    )
+    fig.tight_layout()
+    return fig, cap
+
+
 # --------------------------------------------------------------------------- #
 # Figures
 # --------------------------------------------------------------------------- #
@@ -373,6 +440,7 @@ def main() -> None:
     for stem, (fig, cap) in (
         ("fig_cfd_validation", fig_validation(a.runs, a.cfd, a.reference)),
         ("fig_cfd_gci", fig_gci(a.cfd)),
+        ("fig_cfd_mesh", fig_mesh(a.runs, "FW_a06.0_h0.22_medium")),
         (
             "fig_cfd_convergence",
             fig_convergence(
