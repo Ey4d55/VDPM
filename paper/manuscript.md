@@ -78,7 +78,7 @@ The objectives are to:
 
 # 4. Materials, data and software
 
-Table 2 lists every tool, data set and input file used. All computations were run on one machine, a cloud virtual machine with four logical cores of an Intel Xeon processor at 2.10 GHz, 15 GB of memory and Ubuntu 24.04. No proprietary software was used.
+Table 2 lists every tool, data set and input file used. All computations were run on one machine, a cloud virtual machine with four logical cores of an Intel Xeon processor at 2.30 GHz, 15 GB of memory and Ubuntu 24.04.5 LTS. No proprietary software was used.
 
 Table 2. Software, data and inputs actually used.
 
@@ -318,3 +318,63 @@ Table 7. Gate cases at $v$ = 30 m/s (Table 3 inputs).
 ![Forces at every operating point of the original manuscript and the three gate cases. (a, b) Drag and downforce of Setups A and B against speed; dashed lines mark 30 m/s (Table 2), 57.3 m/s (the speed implied by the original Figs. 3 and 6) and 70 m/s (the original Fig. 4 inlet). (c) Margin at 30 m/s against corner radius, with the cases of Table 7.](figures/fig_r_operating_points.png){#fig:op width=100%}
 
 ![Regenerated single-corner curves (Table 3 inputs). (a) Maximum lateral acceleration against speed. (b) Grip-limited cornering speed against radius, with the critical radii $r^*$. (c) Margin against speed at $r = 150$ m, which decreases with speed. (d) Lateral force reserve against radius at 30 m/s.](figures/fig_model_curves.png){#fig:curves width=90%}
+
+# 7. RaceTwin: implementation and verification
+
+## 7.1 Two independent implementations
+
+VDPM is implemented twice. The Python package `vdpm` is the reference implementation. Its model, gate and score (Section 5.1) have no dependencies beyond the Python standard library, and NumPy, SciPy and matplotlib are used only by the experiments and figures. RaceTwin is a static browser application written in TypeScript with React. It contains its own implementation of Algorithm 1 (`web/src/engine`), written to the same specification with the same order of floating-point operations and correctly rounded summation. Every calculation runs in the reader's browser, and nothing is sent to a server. The dashboard has seven views: the recommendation for the selected circuit, the circuit layout, the forces at a single corner, the setup inputs, what-if analysis, the verification evidence and the method. A three-dimensional track view drives the selected setup around the lap and shows, at every corner, the available grip against the grip the corner demands.
+
+RaceTwin works on the constructed Circuits A, B and C of Section 5.4 and on user-supplied segment files. It sets the corner target speeds from a single lateral demand $a_{ref}$, so that $v_i = \sqrt{a_{ref}\, r_i}$ at every corner. The default $a_{ref} = 15$ m/s² is the demand of the 30 m/s, 60 m case-study corner, which is also the tightest corner of Circuit C. The straight speed is the circuit length divided by the stated lap time. The weights are the original ones ($\theta_0 = 0$, $\theta_1 = 1$, $w_M = 0.2$) unless the user changes $w_M$. RaceTwin is a demonstration and inspection tool for the equations of Section 5.1. The held-out evaluation of Section 6 uses the Python implementation on the real circuits.
+
+## 7.2 Identical inputs on Circuits A, B and C
+
+The dashboard screenshots of the original manuscript (its Figures 9–11) were captured with different inputs on each circuit. The screenshot of Circuit A, for example, used $C_D = 0.94$ and $C_{DF} = 1.55$ for Setup A instead of the Table 3 values. Its selection of Setup B on that circuit (scores 0.1406 for A and 0.0838 for B) therefore could not be attributed to circuit geometry. All three screenshots were recomputed from their own inputs, and each reproduced its printed scores to four decimals. Each was then rerun with the Table 3 inputs and with each changed input applied alone (`results/tables/screenshot_audit.csv`). On Circuit A, the change to Setup A's two coefficients together reverses the selection; neither change alone does.
+
+The experiment was repeated with one input set for all three circuits: the Table 3 vehicle, environment and setup coefficients, $a_{ref} = 15$ m/s², the original weights, ratio-to-best normalisation and the strict gate. The input file `results/inputs.json` and its SHA-256 hash are recorded on every row of the output, so it can be checked that only the circuit changes. Table 12 gives the result. The low-drag Setup A ranks first on the high-speed Circuit A ($s = 0.72$) and on the balanced Circuit B ($s = 0.48$). The high-downforce Setup B ranks first on the technical Circuit C ($s = 0.28$). Both setups are feasible at every corner of every circuit, so the gate does not act and the ungated ranks are the same. Figure 15 shows the dashboard for each circuit. Each screenshot was taken in a fresh browser with no stored state, the circuit selection being the only action, and the input fields read back from each page are identical (`results/screenshots/dashboard-inputs.json`).
+
+Table 12. Setups A and B on Circuits A–C with identical inputs (Table 3, $a_{ref} = 15$ m/s², original weights, strict gate).
+
+| Circuit | $s$ | $(w_D, w_G, w_M)$ | Setup | Minimum margin | Corners failed | $S$ | Rank |
+|---|---|---|---|---|---|---|---|
+| A (high-speed) | 0.72 | (0.576, 0.224, 0.2) | A | +67.0 % | 0/11 | 0.0721 | 1 |
+| | | | B | +94.6 % | 0/11 | 0.1571 | 2 |
+| B (balanced) | 0.48 | (0.384, 0.416, 0.2) | A | +43.3 % | 0/14 | 0.0920 | 1 |
+| | | | B | +61.4 % | 0/14 | 0.1047 | 2 |
+| C (technical) | 0.28 | (0.224, 0.576, 0.2) | A | +23.9 % | 0/18 | 0.0889 | 2 |
+| | | | B | +34.3 % | 0/18 | 0.0611 | 1 |
+
+![RaceTwin with identical inputs on (a) Circuit A, (b) Circuit B and (c) Circuit C. Only the circuit selection differs between the three captures. The scores are those of Table 12.](figures/fig_racetwin_identical.png){#fig:racetwin width=100%}
+
+## 7.3 Software verification
+
+The two implementations are compared on a golden test set generated by the Python package (`golden/cases.json`). It holds 400 corner evaluations, covering four setups, a grid of speeds and radii, two vehicles and two environments, and 72 circuit rankings, covering three circuits, two corner demands, three weightings, two normalisations and two gate settings. Of the 29,080 values compared, 21,586 are numbers and 7,494 are labels, flags or ranks. The largest absolute and relative differences are both zero, against a tolerance of $10^{-12}$. Both test suites also cover the same edge cases: a single setup, exact ties, every setup failing, zero downforce, a margin of exactly zero, the critical-radius boundary, invalid inputs and circuits without corners. The values of the original Table 2 are reproduced within their printed resolution and agree with an independent hand calculation to $1.3 \times 10^{-16}$ in relative terms.
+
+Table 13 gives the measured run times on the machine of Section 4. Ranking 50 setups on the 18-corner Circuit C takes 3.6 ms in Python and 0.34 ms in the browser engine under Node.js. The code, inputs, test outputs and run-time records are archived with the version that produced them (Section 10).
+
+Table 13. Run time per call, median of 15 repeats (interquartile range).
+
+| Task | Python 3.13 (µs) | TypeScript, Node.js 22 (µs) |
+|---|---|---|
+| One setup, one corner | 3.1 (3.1–3.1) | 0.1 (0.1–0.5) |
+| Rank 2 setups on Circuit C | 162.0 (160.8–164.5) | 23.5 (22.2–29.4) |
+| Rank 10 setups on Circuit C | 754.6 (751.5–772.6) | 70.5 (67.9–74.0) |
+| Rank 50 setups on Circuit C | 3573.6 (3530.1–3647.5) | 341.9 (330.0–360.8) |
+
+Agreement between the two implementations shows that both compute the equations of Section 5.1 identically. It says nothing about whether those equations predict vehicle performance. That question is the subject of Section 6.
+
+# 8. Discussion
+
+{{discussion}}
+
+# 9. Conclusion
+
+{{conclusion}}
+
+# 10. Data and code availability
+
+All code, input data, CFD case files and results are openly available. The repository https://github.com/Ey4d55/VDPM holds the Python package, the RaceTwin dashboard, the CFD case generator and campaign driver (`cfd/`), the experiment pipeline (`src/vdpm/revision/`) and the tests. The version that produced every number in this paper (0.2.0) is archived on Zenodo with the DOI {{zenodo_doi}}. The archive also contains, for every one of the 36 CFD cases, the solver dictionaries, the gmsh, `checkMesh`, `potentialFoam`, `simpleFoam` and $y^+$ logs, and the force-coefficient and residual histories (`results/cfd/logs/`). It further contains the CFD summary tables (`results/cfd/`), every input and output table of the experiments (`results/revision/`), the RaceTwin verification bundle (`results/verification/`) and the scripts that regenerate the figures. Meshes are not archived, because each is regenerated deterministically from its `case.json`. The live dashboard is available at https://ey4d55.github.io/VDPM/.
+
+Third-party data are redistributed under their own licences: the racing lines of the TUM racetrack database [@heilmeier2020] (LGPL-3.0), the qualifying lap times of the TUM f1-timing database (CC BY-NC-SA 3.0) and the DSMA661 reference solutions and experimental data of the NASA Turbulence Modeling Resource [@tmr2dANW] as distributed in the SU2 verification and validation repository [@economon2016].
+
+The complete study is regenerated with three commands, given with run times and versions in `docs/reproducibility.md`: `python cfd/campaign.py` (the CFD), `python cfd/analyze.py` (the CFD summary, GCI and validation) and `python -m vdpm.revision.experiments` (the experiments). The random seeds are fixed.
