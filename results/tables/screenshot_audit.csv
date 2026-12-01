@@ -1,0 +1,15 @@
+screenshot,variant,circuit,a_ref_mps2,air_density_kgm3,setup_a_cd,setup_a_cdf,setup_b_cd,setup_b_cdf,score_setup_a,score_setup_b,recommended,printed_setup_a,printed_setup_b,matches_printed
+pic 1 (Circuit B),as published,Circuit B,18.5,1.075,0.82,3.0,1.1,3.5,0.047699900207989365,0.09774545454545457,Setup A,0.0477,0.0977,True
+pic 1 (Circuit B),Table 1 inputs,Circuit B,15.0,1.225,0.8,2.5,1.1,3.5,0.09204910656195063,0.10472727272727271,Setup A,,,
+pic 1 (Circuit B),only a_ref -> 18.5,Circuit B,18.5,1.225,0.8,2.5,1.1,3.5,0.10088059774890355,0.10472727272727275,Setup A,,,
+pic 1 (Circuit B),only air_density -> 1.075,Circuit B,15.0,1.075,0.8,2.5,1.1,3.5,0.08649292398160012,0.10472727272727275,Setup A,,,
+pic 1 (Circuit B),only setup_a C_D -> 0.82,Circuit B,15.0,1.225,0.82,2.5,1.1,3.5,0.09204910656195063,0.09774545454545461,Setup A,,,
+pic 1 (Circuit B),only setup_a C_DF -> 3.0,Circuit B,15.0,1.225,0.8,3.0,1.1,3.5,0.046024553280975336,0.10472727272727271,Setup A,,,
+pic 1 (Circuit B),only setup_a -> 0.82/3.0,Circuit B,15.0,1.225,0.82,3.0,1.1,3.5,0.046024553280975336,0.09774545454545461,Setup A,,,
+pic 2 (Circuit A),as published,Circuit A,15.0,1.225,0.94,1.55,1.1,3.5,0.1405961752847502,0.08378181818181835,Setup B,0.1406,0.0838,True
+pic 2 (Circuit A),Table 1 inputs,Circuit A,15.0,1.225,0.8,2.5,1.1,3.5,0.07210060271012832,0.15709090909090917,Setup A,,,
+pic 2 (Circuit A),only setup_a C_D -> 0.94,Circuit A,15.0,1.225,0.94,2.5,1.1,3.5,0.07210060271012832,0.08378181818181835,Setup A,,,
+pic 2 (Circuit A),only setup_a C_DF -> 1.55,Circuit A,15.0,1.225,0.8,1.55,1.1,3.5,0.1405961752847502,0.15709090909090917,Setup A,,,
+pic 2 (Circuit A),only setup_a -> 0.94/1.55,Circuit A,15.0,1.225,0.94,1.55,1.1,3.5,0.1405961752847502,0.08378181818181835,Setup B,,,
+pic 3 (Circuit C),as published,Circuit C,15.0,1.225,0.8,2.5,1.1,3.5,0.0888527972087578,0.06109090909090906,Setup B,0.0889,0.0611,True
+pic 3 (Circuit C),Table 1 inputs,Circuit C,15.0,1.225,0.8,2.5,1.1,3.5,0.0888527972087578,0.06109090909090906,Setup B,,,

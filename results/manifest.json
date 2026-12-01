@@ -1,0 +1,13 @@
+{
+  "vdpm_version": "0.1.0",
+  "git_commit": "03a89286b9a448e1b4f126b428187db42f716c78",
+  "code_differs_from_commit": false,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "seed": 20261122,
+  "monte_carlo_samples_per_circuit": 5000,
+  "inputs_sha256": "4d0d1ac4e04368abc1c8b3ac4d79f2635029875d9d6a0e1f610f1df2fae578da",
+  "command": "vdpm research --seed 20261122 --samples 5000"
+}

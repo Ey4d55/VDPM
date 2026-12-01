@@ -1,0 +1,5 @@
+task,median_us,q1_us,q3_us,repeats,calls_per_repeat
+"one setup, one corner (evaluate_corner)",3.078,3.062,3.131,15,2000
+rank 2 setups on Circuit C (18 corners),161.958,160.834,164.477,15,200
+rank 10 setups on Circuit C (18 corners),754.647,751.531,772.560,15,40
+rank 50 setups on Circuit C (18 corners),3573.615,3530.055,3647.507,15,8

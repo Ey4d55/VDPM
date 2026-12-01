@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux 6.18.44-fc-v1045",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 4
+  },
+  "results": [
+    {
+      "task": "one setup, one corner (evaluate_corner)",
+      "median_us": 0.1399015,
+      "q1_us": 0.1117015,
+      "q3_us": 0.5327255,
+      "repeats": 15,
+      "calls_per_repeat": 2000
+    },
+    {
+      "task": "rank 2 setups on Circuit C (18 corners)",
+      "median_us": 23.485185,
+      "q1_us": 22.18384,
+      "q3_us": 29.428825,
+      "repeats": 15,
+      "calls_per_repeat": 200
+    },
+    {
+      "task": "rank 10 setups on Circuit C (18 corners)",
+      "median_us": 70.4603,
+      "q1_us": 67.8918,
+      "q3_us": 74.039175,
+      "repeats": 15,
+      "calls_per_repeat": 40
+    },
+    {
+      "task": "rank 50 setups on Circuit C (18 corners)",
+      "median_us": 341.854625,
+      "q1_us": 329.997125,
+      "q3_us": 360.81075,
+      "repeats": 15,
+      "calls_per_repeat": 8
+    }
+  ]
+}
