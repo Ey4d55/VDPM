@@ -16,6 +16,7 @@ from .. import __version__
 from ..circuits import REFERENCE_SUMMARIES, circuit_to_csv, reference_circuit
 from ..golden import build_golden_cases
 from . import figures
+from .crosscircuit import cross_circuit, run_manifest, screenshot_audit, shared_inputs
 from .montecarlo import DEFAULT_UNCERTAINTY, demand_sweep, run_monte_carlo
 from .sensitivity import margin_tornado, ranking_robustness
 from .timing import environment_description, run_timings
@@ -59,7 +60,7 @@ def run_all(
             print(msg, flush=True)
 
     # 1. Verification ---------------------------------------------------------
-    say("[1/6] Verification against Table 2 and an independent hand calculation")
+    say("[1/7] Verification against Table 2 and an independent hand calculation")
     ver = verify_table_2()
     _write_csv(
         tables / "verification_table2.csv",
@@ -106,7 +107,7 @@ def run_all(
         summary["verification"]["browser_engine"] = asdict(cmp) | {"passed": cmp.passed}
 
     # 2. Timing -----------------------------------------------------------------
-    say("[2/6] Processing time")
+    say("[2/7] Processing time")
     timings = run_timings()
     _write_csv(
         tables / "timing.csv",
@@ -129,7 +130,7 @@ def run_all(
     }
 
     # 3. One-at-a-time sensitivity ----------------------------------------------
-    say("[3/6] One-at-a-time sensitivity")
+    say("[3/7] One-at-a-time sensitivity")
     tornado = margin_tornado(0.10)
     _write_csv(
         tables / "sensitivity_margin_oat.csv",
@@ -234,7 +235,7 @@ def run_all(
     }
 
     # 5. Demand sweep (H1) -------------------------------------------------------
-    say("[5/6] Corner-demand sweep and baseline comparison")
+    say("[5/7] Corner-demand sweep and baseline comparison")
     sweep = demand_sweep()
     setups = list(sweep[0].min_margin)
     methods = list(sweep[0].baseline_top_infeasible)
@@ -277,7 +278,7 @@ def run_all(
     }
 
     # 6. Model-consistent figures and circuit data --------------------------------
-    say("[6/6] Model-consistent figures and circuit data")
+    say("[6/7] Model-consistent figures and circuit data")
     fig, cap = figures.fig_model_curves()
     figures.save(fig, figs, "fig_model_curves")
     summary["figures"]["fig_model_curves"] = cap
@@ -286,6 +287,32 @@ def run_all(
         path = out / "circuits" / f"circuit_{key}_synthetic.csv"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(circuit_to_csv(circuit), encoding="utf-8")
+
+    # 7. Identical inputs across circuits, and the run manifest ----------------
+    say("[7/7] Cross-circuit comparison on identical inputs; run manifest")
+    inputs = shared_inputs()
+    (out / "inputs.json").write_text(
+        json.dumps(inputs, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    cross = cross_circuit(inputs)
+    cross_fields = list(asdict(cross[0]))
+    _write_csv(
+        tables / "cross_circuit.csv", cross_fields, [tuple(asdict(r).values()) for r in cross]
+    )
+    summary["cross_circuit"] = {
+        "inputs_sha256": cross[0].inputs_sha256,
+        "rows": [asdict(r) for r in cross],
+    }
+    audit = screenshot_audit()
+    _write_csv(
+        tables / "screenshot_audit.csv",
+        list(asdict(audit[0])),
+        [tuple(asdict(r).values()) for r in audit],
+    )
+    summary["screenshot_audit"] = [asdict(r) for r in audit]
+    manifest = run_manifest(seed, samples, inputs)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    summary["manifest"] = manifest
 
     summary["runtime_s"] = time.perf_counter() - t_start
     (out / "summary.json").write_text(
@@ -414,6 +441,50 @@ def _report(s: dict[str, Any]) -> str:
     lines.append(
         f"- Scenarios with no eligible setup (VDPM makes no recommendation): {_pct(d['share_no_setup_eligible'])}"
     )
+    cc = s["cross_circuit"]
+    lines += [
+        "",
+        "## 7. Identical inputs across circuits",
+        "",
+        "Every circuit uses the same vehicle, environment, setup coefficients, corner demand, gate "
+        "and normalisation (`inputs.json`, SHA-256 "
+        f"`{cc['inputs_sha256'][:16]}…`); only the circuit changes. Full table: "
+        "`tables/cross_circuit.csv`.",
+        "",
+        "| Circuit | Setup | Min margin | Corners failed | Score | Rank | Ungated rank |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for r in cc["rows"]:
+        score = "–" if r["score"] is None else f"{r['score']:.4f}"
+        rank = "excluded" if r["rank"] is None else str(r["rank"])
+        lines.append(
+            f"| {r['circuit']} | {r['setup']} | {r['min_margin'] * 100:+.1f}% | "
+            f"{r['corners_failed']}/{r['corners_total']} | {score} | {rank} | {r['ungated_rank']} |"
+        )
+    lines += [
+        "",
+        "Earlier dashboard screenshots, recomputed (`tables/screenshot_audit.csv`). Each is "
+        "reproduced from its own inputs, then rerun with Table 1 inputs and with each changed "
+        "input applied alone:",
+        "",
+        "| Screenshot | Variant | Score A | Score B | Recommended | Matches printed |",
+        "| --- | --- | ---: | ---: | --- | --- |",
+    ]
+    for r in s["screenshot_audit"]:
+        sa = "–" if r["score_setup_a"] is None else f"{r['score_setup_a']:.4f}"
+        sb = "–" if r["score_setup_b"] is None else f"{r['score_setup_b']:.4f}"
+        match = "" if r["matches_printed"] is None else ("yes" if r["matches_printed"] else "NO")
+        lines.append(
+            f"| {r['screenshot']} | {r['variant']} | {sa} | {sb} | {r['recommended']} | {match} |"
+        )
+    m = s["manifest"]
+    lines += [
+        "",
+        "## Reproducibility",
+        "",
+        f"`{m['command']}` at commit `{m['git_commit'] or 'unknown'}`, Python {m['python']}, "
+        f"NumPy {m['numpy']}, Matplotlib {m['matplotlib']}. Details: `manifest.json`.",
+    ]
     lines += ["", "## Figures", ""]
     for stem, cap in s["figures"].items():
         lines.append(f"- `figures/{stem}.png`: {cap}")

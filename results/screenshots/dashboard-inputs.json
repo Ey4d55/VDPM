@@ -1,0 +1,296 @@
+{
+  "A": {
+    "inputs": [
+      {
+        "label": "Corner demandaref",
+        "value": "15"
+      },
+      {
+        "label": "Corner demand",
+        "value": "15"
+      },
+      {
+        "label": "Massm",
+        "value": "800"
+      },
+      {
+        "label": "Mass",
+        "value": "800"
+      },
+      {
+        "label": "Reference areaA",
+        "value": "1.5"
+      },
+      {
+        "label": "Reference area",
+        "value": "1.5"
+      },
+      {
+        "label": "Tyre frictionμ",
+        "value": "1.5"
+      },
+      {
+        "label": "Tyre friction",
+        "value": "1.5"
+      },
+      {
+        "label": "Air densityρ",
+        "value": "1.225"
+      },
+      {
+        "label": "Air density",
+        "value": "1.225"
+      },
+      {
+        "label": "Gravityg",
+        "value": "9.81"
+      },
+      {
+        "label": "Name of setup 1",
+        "value": "Setup A"
+      },
+      {
+        "label": "DragCD",
+        "value": "0.8"
+      },
+      {
+        "label": "Drag",
+        "value": "0.8"
+      },
+      {
+        "label": "DownforceCDF",
+        "value": "2.5"
+      },
+      {
+        "label": "Downforce",
+        "value": "2.5"
+      },
+      {
+        "label": "Name of setup 2",
+        "value": "Setup B"
+      },
+      {
+        "label": "DragCD",
+        "value": "1.1"
+      },
+      {
+        "label": "Drag",
+        "value": "1.1"
+      },
+      {
+        "label": "DownforceCDF",
+        "value": "3.5"
+      },
+      {
+        "label": "Downforce",
+        "value": "3.5"
+      },
+      {
+        "label": "Margin weightwM",
+        "value": "0.2"
+      },
+      {
+        "label": "Margin weight",
+        "value": "0.2"
+      }
+    ],
+    "errors": [],
+    "url": "http://localhost:4173/"
+  },
+  "B": {
+    "inputs": [
+      {
+        "label": "Corner demandaref",
+        "value": "15"
+      },
+      {
+        "label": "Corner demand",
+        "value": "15"
+      },
+      {
+        "label": "Massm",
+        "value": "800"
+      },
+      {
+        "label": "Mass",
+        "value": "800"
+      },
+      {
+        "label": "Reference areaA",
+        "value": "1.5"
+      },
+      {
+        "label": "Reference area",
+        "value": "1.5"
+      },
+      {
+        "label": "Tyre frictionμ",
+        "value": "1.5"
+      },
+      {
+        "label": "Tyre friction",
+        "value": "1.5"
+      },
+      {
+        "label": "Air densityρ",
+        "value": "1.225"
+      },
+      {
+        "label": "Air density",
+        "value": "1.225"
+      },
+      {
+        "label": "Gravityg",
+        "value": "9.81"
+      },
+      {
+        "label": "Name of setup 1",
+        "value": "Setup A"
+      },
+      {
+        "label": "DragCD",
+        "value": "0.8"
+      },
+      {
+        "label": "Drag",
+        "value": "0.8"
+      },
+      {
+        "label": "DownforceCDF",
+        "value": "2.5"
+      },
+      {
+        "label": "Downforce",
+        "value": "2.5"
+      },
+      {
+        "label": "Name of setup 2",
+        "value": "Setup B"
+      },
+      {
+        "label": "DragCD",
+        "value": "1.1"
+      },
+      {
+        "label": "Drag",
+        "value": "1.1"
+      },
+      {
+        "label": "DownforceCDF",
+        "value": "3.5"
+      },
+      {
+        "label": "Downforce",
+        "value": "3.5"
+      },
+      {
+        "label": "Margin weightwM",
+        "value": "0.2"
+      },
+      {
+        "label": "Margin weight",
+        "value": "0.2"
+      }
+    ],
+    "errors": [],
+    "url": "http://localhost:4173/"
+  },
+  "C": {
+    "inputs": [
+      {
+        "label": "Corner demandaref",
+        "value": "15"
+      },
+      {
+        "label": "Corner demand",
+        "value": "15"
+      },
+      {
+        "label": "Massm",
+        "value": "800"
+      },
+      {
+        "label": "Mass",
+        "value": "800"
+      },
+      {
+        "label": "Reference areaA",
+        "value": "1.5"
+      },
+      {
+        "label": "Reference area",
+        "value": "1.5"
+      },
+      {
+        "label": "Tyre frictionμ",
+        "value": "1.5"
+      },
+      {
+        "label": "Tyre friction",
+        "value": "1.5"
+      },
+      {
+        "label": "Air densityρ",
+        "value": "1.225"
+      },
+      {
+        "label": "Air density",
+        "value": "1.225"
+      },
+      {
+        "label": "Gravityg",
+        "value": "9.81"
+      },
+      {
+        "label": "Name of setup 1",
+        "value": "Setup A"
+      },
+      {
+        "label": "DragCD",
+        "value": "0.8"
+      },
+      {
+        "label": "Drag",
+        "value": "0.8"
+      },
+      {
+        "label": "DownforceCDF",
+        "value": "2.5"
+      },
+      {
+        "label": "Downforce",
+        "value": "2.5"
+      },
+      {
+        "label": "Name of setup 2",
+        "value": "Setup B"
+      },
+      {
+        "label": "DragCD",
+        "value": "1.1"
+      },
+      {
+        "label": "Drag",
+        "value": "1.1"
+      },
+      {
+        "label": "DownforceCDF",
+        "value": "3.5"
+      },
+      {
+        "label": "Downforce",
+        "value": "3.5"
+      },
+      {
+        "label": "Margin weightwM",
+        "value": "0.2"
+      },
+      {
+        "label": "Margin weight",
+        "value": "0.2"
+      }
+    ],
+    "errors": [],
+    "url": "http://localhost:4173/"
+  }
+}

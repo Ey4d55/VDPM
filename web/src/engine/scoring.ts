@@ -6,7 +6,18 @@
  */
 import { fsum } from "./fsum";
 import { circuitLength, straightFraction } from "./circuits";
-import { corners, DEFAULT_ENVIRONMENT, type AeroSetup, type Circuit, type Environment, type Vehicle } from "./models";
+import {
+  corners,
+  DEFAULT_ENVIRONMENT,
+  validateCircuit,
+  validateEnvironment,
+  validateSetup,
+  validateVehicle,
+  type AeroSetup,
+  type Circuit,
+  type Environment,
+  type Vehicle,
+} from "./models";
 import { drag, evaluateCorner, type CornerResult } from "./physics";
 
 export type Normalisation = "ratio" | "minmax";
@@ -142,6 +153,11 @@ export function rankSetups(
   normalisation: Normalisation = "ratio",
   gate: Gate = "strict",
 ): Ranking {
+  // Validate here as well: plain objects carry no constructor checks, unlike the Python dataclasses.
+  validateVehicle(vehicle);
+  validateEnvironment(env);
+  validateCircuit(circuit);
+  setups.forEach(validateSetup);
   if (setups.length === 0) throw new RangeError("at least one setup is required");
   if (new Set(setups.map((s) => s.name)).size !== setups.length) throw new RangeError("setup names must be unique");
   const w = validateWeights(weights ?? weightsForCircuit(circuit));

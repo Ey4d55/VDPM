@@ -1,0 +1,14 @@
+{
+  "values_compared": 29080,
+  "numeric_values": 21586,
+  "non_numeric_values": 7494,
+  "corner_cases": 400,
+  "circuit_cases": 72,
+  "max_abs_difference": 0.0,
+  "max_rel_difference": 0.0,
+  "worst_value": "",
+  "relative_tolerance": 1e-12,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "browser_output": "golden/browser-engine-output.json"
+}

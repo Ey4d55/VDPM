@@ -96,6 +96,8 @@ The full definition, the derived quantities and the assumptions are in [docs/met
 
 `results/REPORT.md` summarises the research suite: verification, processing time, one-at-a-time ranking robustness, Monte Carlo ranking stability with Wilson intervals, the comparison with single-criterion baselines (hypothesis H1) and a corner-demand sweep. Figures are written as PNG (300 dpi), SVG and PDF. All results use seed 20261122 and are regenerated with one command.
 
+`results/tables/cross_circuit.csv` ranks both setups on Circuits A, B and C with one identical input set (Table 1), so only the circuit changes; `results/screenshots/` shows the dashboard with those inputs. `results/verification/` is the verification bundle (Python against TypeScript on 29,080 values, the Table 2 diff, runtimes, edge-case test output and a manifest); regenerate it with `scripts/verification_bundle.sh`. Implementation agreement is not physical validation. See `CHANGELOG.md`.
+
 ## Reference circuits
 
 Circuits A, B and C are synthetic layouts that reproduce the summary statistics of Fig. 5b of the manuscript exactly (length, number of turns, straight fraction, mean corner radius). Segment radii, lengths and speeds are modelling assumptions, not measured track data; see [docs/method.md](docs/method.md#reference-circuits). Real circuits can be supplied as segment CSV files ([docs/data-formats.md](docs/data-formats.md)).
