@@ -121,12 +121,22 @@ class SectionMap:
     def rear_alphas(self) -> list[float]:
         return sorted(self.rear)
 
-    def perturbed(self, dcl_front: float = 0.0, dcd_front: float = 0.0,
-                  dcl_rear: float = 0.0, dcd_rear: float = 0.0) -> SectionMap:
+    def perturbed(
+        self,
+        dcl_front: float = 0.0,
+        dcd_front: float = 0.0,
+        dcl_rear: float = 0.0,
+        dcd_rear: float = 0.0,
+    ) -> SectionMap:
         """Relative perturbation of every coefficient (for the sensitivity study)."""
         return SectionMap(
-            front={k: (cl * (1 + dcl_front), cd * (1 + dcd_front)) for k, (cl, cd) in self.front.items()},
-            rear={k: (cl * (1 + dcl_rear), cd * (1 + dcd_rear)) for k, (cl, cd) in self.rear.items()},
+            front={
+                k: (cl * (1 + dcl_front), cd * (1 + dcd_front))
+                for k, (cl, cd) in self.front.items()
+            },
+            rear={
+                k: (cl * (1 + dcl_rear), cd * (1 + dcd_rear)) for k, (cl, cd) in self.rear.items()
+            },
             source=self.source + " (perturbed)",
         )
 
@@ -171,9 +181,14 @@ class Candidate:
     def setup(self, area: float) -> AeroSetup:
         """The candidate as a VDPM setup on reference area ``area``."""
         return AeroSetup(
-            self.name, self.cw_a / area, self.cz_a / area,
-            description=f"FW {self.front_alpha:g} deg at h/c {self.h_over_c:g}, RW {self.rear_alpha:g} deg",
-            front_wing_angle_deg=self.front_alpha, rear_wing_angle_deg=self.rear_alpha,
+            self.name,
+            self.cw_a / area,
+            self.cz_a / area,
+            description=(
+                f"FW {self.front_alpha:g} deg at h/c {self.h_over_c:g}, RW {self.rear_alpha:g} deg"
+            ),
+            front_wing_angle_deg=self.front_alpha,
+            rear_wing_angle_deg=self.rear_alpha,
             source="2D CFD aero map, composed (revision.aeromap)",
         )
 
@@ -208,7 +223,16 @@ def build_candidates(
                 cw = base["cw_A"] + front.area * (cdf - cdf_c) + rear.area * (cdr - cdr_c)
                 if min(czf, czr, cw) <= 0:
                     raise ValueError(f"non-physical composed coefficients for {(fa, h, ra)}")
-                out.append(Candidate(candidate_name(fa, ra, h), fa, ra, h, cw, czf, czr,
-                                     meta={"cl3_front": clf, "cd3_front": cdf,
-                                           "cl3_rear": clr, "cd3_rear": cdr}))
+                out.append(
+                    Candidate(
+                        candidate_name(fa, ra, h),
+                        fa,
+                        ra,
+                        h,
+                        cw,
+                        czf,
+                        czr,
+                        meta={"cl3_front": clf, "cd3_front": cdf, "cl3_rear": clr, "cd3_rear": cdr},
+                    )
+                )
     return out

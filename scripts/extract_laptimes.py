@@ -24,17 +24,26 @@ def main(db: str, out: str) -> None:
     con = sqlite3.connect(db)
     rows = []
     for race_id, season, location, date in con.execute(
-            "select id, season, location, date from races order by date"):
-        q = con.execute("select position, q1laptime, q2laptime, q3laptime from qualifyings "
-                        "where race_id = ?", (race_id,)).fetchall()
+        "select id, season, location, date from races order by date"
+    ):
+        q = con.execute(
+            "select position, q1laptime, q2laptime, q3laptime from qualifyings where race_id = ?",
+            (race_id,),
+        ).fetchall()
         laps = [t for r in q for t in r[1:] if t is not None and t > 0]
         pole = [t for r in q if r[0] == 1 for t in r[1:] if t is not None and t > 0]
         if not laps:
             continue
-        rows.append({"season": season, "date": date, "location": location,
-                     "track": TRACK.get(location, location),
-                     "fastest_qualifying_lap_s": f"{min(laps):.3f}",
-                     "pole_sitter_best_lap_s": f"{min(pole):.3f}" if pole else ""})
+        rows.append(
+            {
+                "season": season,
+                "date": date,
+                "location": location,
+                "track": TRACK.get(location, location),
+                "fastest_qualifying_lap_s": f"{min(laps):.3f}",
+                "pole_sitter_best_lap_s": f"{min(pole):.3f}" if pole else "",
+            }
+        )
     with open(out, "w", newline="", encoding="utf8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()

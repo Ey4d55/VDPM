@@ -97,13 +97,20 @@ def apexes(line: RacingLine, lay: TrackLayout, baseline_speed: np.ndarray) -> li
     for ix in lay.corners:
         k = np.abs(line.kappa[ix])
         apex = int(ix[int(np.argmax(k))])
-        out.append(CornerApex(apex, 1.0 / float(np.abs(line.kappa[apex])), len(ix) * line.ds,
-                              float(baseline_speed[apex])))
+        out.append(
+            CornerApex(
+                apex,
+                1.0 / float(np.abs(line.kappa[apex])),
+                len(ix) * line.ds,
+                float(baseline_speed[apex]),
+            )
+        )
     return out
 
 
-def vdpm_circuit(line: RacingLine, baseline_speed: np.ndarray, lam: float = 1.0,
-                 lay: TrackLayout | None = None) -> Circuit:
+def vdpm_circuit(
+    line: RacingLine, baseline_speed: np.ndarray, lam: float = 1.0, lay: TrackLayout | None = None
+) -> Circuit:
     """The VDPM circuit of a racing line at corner-speed factor ``lam``."""
     lay = lay or layout(line)
     segs: list[Segment] = []
@@ -116,8 +123,19 @@ def vdpm_circuit(line: RacingLine, baseline_speed: np.ndarray, lam: float = 1.0,
             k = np.abs(line.kappa[ix])
             apex = int(ix[int(np.argmax(k))])
             c += 1
-            segs.append(Segment(SegmentKind.CORNER, length, lam * float(baseline_speed[apex]),
-                                radius=1.0 / float(np.abs(line.kappa[apex])), name=f"C{c}"))
-    return Circuit(line.name, tuple(segs), description=f"{line.name}, lambda = {lam:g}",
-                   provenance="TUMFTM racetrack-database racing line (e59595d); speeds from the "
-                              "baseline-car lap of the reference model")
+            segs.append(
+                Segment(
+                    SegmentKind.CORNER,
+                    length,
+                    lam * float(baseline_speed[apex]),
+                    radius=1.0 / float(np.abs(line.kappa[apex])),
+                    name=f"C{c}",
+                )
+            )
+    return Circuit(
+        line.name,
+        tuple(segs),
+        description=f"{line.name}, lambda = {lam:g}",
+        provenance="TUMFTM racetrack-database racing line (e59595d); speeds from the "
+        "baseline-car lap of the reference model",
+    )

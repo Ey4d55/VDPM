@@ -93,11 +93,28 @@ def nominal_f1_vehicle(mass: float = 800.0, area: float = 1.5, rho: float = 1.22
     Wheel power: (575 kW engine + 120 kW electric) x 0.96 gearbox efficiency.
     """
     return QSSVehicle(
-        mass=mass, lf=1.968, lr=1.632, h_cog=0.335, track_f=1.6, track_r=1.6,
-        area=area, cd=1.56 / area, cz_f=2.20 / area, cz_r=2.68 / area, rho=rho, g=9.81,
-        power=(575e3 + 120e3) * 0.96, f_roll=0.03,
-        mux_f=1.65, muy_f=1.85, mux_r=1.95, muy_r=2.15, fz0=3000.0,
-        dmux_dfz=-5.0e-5, dmuy_dfz=-5.0e-5, ellipse_n=2.0,
+        mass=mass,
+        lf=1.968,
+        lr=1.632,
+        h_cog=0.335,
+        track_f=1.6,
+        track_r=1.6,
+        area=area,
+        cd=1.56 / area,
+        cz_f=2.20 / area,
+        cz_r=2.68 / area,
+        rho=rho,
+        g=9.81,
+        power=(575e3 + 120e3) * 0.96,
+        f_roll=0.03,
+        mux_f=1.65,
+        muy_f=1.85,
+        mux_r=1.95,
+        muy_r=2.15,
+        fz0=3000.0,
+        dmux_dfz=-5.0e-5,
+        dmuy_dfz=-5.0e-5,
+        ellipse_n=2.0,
     )
 
 
@@ -106,7 +123,9 @@ def nominal_f1_vehicle(mass: float = 800.0, area: float = 1.5, rho: float = 1.22
 # --------------------------------------------------------------------------- #
 
 
-def _loads(veh: QSSVehicle, v: np.ndarray, ax: np.ndarray, ay: np.ndarray) -> tuple[np.ndarray, ...]:
+def _loads(
+    veh: QSSVehicle, v: np.ndarray, ax: np.ndarray, ay: np.ndarray
+) -> tuple[np.ndarray, ...]:
     m, g, L, h = veh.mass, veh.g, veh.wheelbase, veh.h_cog
     q = 0.5 * veh.rho * v * v * veh.area
     stat_f = 0.5 * m * g * veh.lr / L
@@ -171,8 +190,13 @@ def top_speed(veh: QSSVehicle) -> float:
     return lo
 
 
-def steady_state_vmax(veh: QSSVehicle, kappa: np.ndarray, v_cap: float | None = None,
-                      n_scan: int = 160, n_bisect: int = 40) -> np.ndarray:
+def steady_state_vmax(
+    veh: QSSVehicle,
+    kappa: np.ndarray,
+    v_cap: float | None = None,
+    n_scan: int = 160,
+    n_bisect: int = 40,
+) -> np.ndarray:
     """Largest speed reachable from rest with steady cornering possible all the way.
 
     For every curvature the speed is scanned upward from 2 m/s; the first
@@ -207,7 +231,7 @@ def _ax_accel(veh: QSSVehicle, v: float, kappa: float, ax_guess: float) -> float
     va = np.array([v])
     for _ in range(3):
         ay = v * v * kappa
-        fl, fr, rl, rr = _loads(veh, va, np.array([ax]), np.array([ay]))
+        _, _, rl, rr = _loads(veh, va, np.array([ax]), np.array([ay]))
         fx_rl, fy_rl = _pots(veh, rl, False)
         fx_rr, fy_rr = _pots(veh, rr, False)
         need_r = veh.mass * abs(ay) * veh.lf / veh.wheelbase

@@ -17,7 +17,9 @@ classifiers = [
 
 [project.optional-dependencies]
 research = ["numpy>=1.24", "matplotlib>=3.7"]
-dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.5", "mypy>=1.10", "numpy>=1.24", "matplotlib>=3.7"]
+# Revised-manuscript study: CFD meshing (gmsh), rank statistics (SciPy), figures
+revision = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "gmsh>=4.11"]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.5", "mypy>=1.10", "numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
 
 [project.scripts]
 vdpm = "vdpm.cli:main"
@@ -41,6 +43,16 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.ruff.lint.per-file-ignores]
 # Markdown report template: long table rows are kept on one line for readability.
 "src/vdpm/research/run.py" = ["E501"]
+# Physics code of the revision: single-letter upper-case names follow the manuscript's
+# notation (D, G, R for Eqs. 4-6, U for the free-stream speed, L for wheelbase).
+"src/vdpm/revision/*.py" = ["N803", "N806"]
+"src/vdpm/reference_model/*.py" = ["N806"]
+"cfd/*.py" = ["N806"]
+# Figure captions and OpenFOAM dictionary templates are kept on one line per sentence or entry.
+"src/vdpm/revision/figures.py" = ["N803", "N806", "E501"]
+"cfd/figures.py" = ["N806", "E501"]
+"cfd/case.py" = ["N806", "E501"]
+"tests/test_revision.py" = ["N806"]
 
 [tool.mypy]
 python_version = "3.12"
