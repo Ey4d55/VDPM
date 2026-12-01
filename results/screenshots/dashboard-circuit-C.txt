@@ -1,0 +1,251 @@
+VDPM–RaceTwin
+Physics-constrained screening of aerodynamic setups
+Open scenario
+Save scenario
+Paper values
+CIRCUIT
+A
+high-speed
+B
+balanced
+C
+technical
+Corner demand
+aref
+m/s²
+Corner speed v = √(aref · r). Case study: 30²/60 = 15 m/s² (1.53 g now).
+VEHICLE
+Mass
+m
+kg
+Reference area
+A
+m²
+Tyre friction
+μ
+ENVIRONMENT
+Air density
+ρ
+kg/m³
+Gravity
+g
+m/s²
+SETUPS
+Add
+Drag
+CD
+Downforce
+CDF
+Drag
+CD
+Downforce
+CDF
+SCORE
+From circuit
+Manual
+Margin weight
+wM
+Now wD = 0.224, wG = 0.576.
+Normalisation
+Ratio
+Min–max
+Feasibility gate
+Strict
+Off
+Decision
+Circuit
+Safety
+Setups
+What-if
+Research
+Method
+Decision
+
+Which aerodynamic setup suits Circuit C? Setups that fail any corner are excluded first; the rest are ranked by a circuit-weighted score of drag, grip and safety margin. Lower scores are better.
+
+RECOMMENDED SETUP
+Setup B
+
+High downforce. Passes all 18 corners of Circuit C and ranks first of 2 eligible setups.
+
+VDPM score
+0.0611
+CD / CDF
+1.10 / 3.50
+Circuit
+Circuit C
+18 corners · 28 % straights
+Weights wD · wG · wM
+0.22 · 0.58 · 0.20
+From the straight fraction
+Binding corner
+T1
+r = 60 m · v = 30.0 m/s
+Minimum safety margin
+34.3 %
+4.11 kN of grip in reserve
+Ranking
+
+Ratio-to-best penalties; strict feasibility gate.
+
+#	Setup	Gate	Drag D	Grip G	Min margin	d	q	z	Score
+1	
+Setup B	
+passes	2,195.2 N	21.26 kN	34.3 %	0.273	0.000	0.000	0.0611
+2	
+Setup A	
+passes	1,596.5 N	18.55 kN	23.9 %	0.000	0.128	0.077	0.0889
+Score composition
+
+Each bar is wD·d + wG·q + wM·z. Shorter is better.
+
+0.00
+0.02
+0.04
+0.06
+0.08
+VDPM score (lower is better)
+Setup B
+0.0611
+Setup A
+0.0889
+Drag
+Grip
+Margin
+Weight trade-off
+
+Score as the weight shifts between drag and grip, with wM = 0.20 fixed. From the straight fraction s = 0.28: wD = 0.80·s, wG = 0.80·(1 − s).
+
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+VDPM score
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Drag share of weight, wD / (wD + wG)
+now
+s* = 0.367
+Setup B
+Setup A
+Current weighting
+Why
+
+Every statement follows in closed form from the model equations.
+
+Setup A: the tightest point is T1 (r = 60 m, v = 30.0 m/s) with margin 23.9%; it stays feasible for friction ≥ 1.210, mass ≤ 10880 kg, CDF ≥ 0.184.
+Setup B: the tightest point is T1 (r = 60 m, v = 30.0 m/s) with margin 34.3%; it stays feasible for friction ≥ 1.117, mass ≤ 15232 kg, CDF ≥ 0.184.
+Setup B ranks first with VDPM score 0.0611 (drag 0.0611 + grip 0.0000 + margin 0.0000; weights 0.22 / 0.58 / 0.20).
+Setup A scores 0.0889; it would overtake Setup B if the drag share of weight, wD / (wD + wG), crossed 0.367 (currently 0.280).
+Against simpler rules
+
+What single-criterion rankings would choose here, and whether that choice survives every corner.
+
+Method	Recommends	Every corner	Same as VDPM
+
+VDPM
+Gate, then weighted score
+	
+Setup B	
+yes	–
+
+VDPM without gate
+Weighted score only
+	
+Setup B	
+yes	
+
+
+Drag only
+Lowest lap drag exposure
+	
+Setup A	
+yes	differs
+
+Downforce only
+Highest CDF
+	
+Setup B	
+yes	
+
+
+Efficiency only
+Highest CDF / CD
+	
+Setup B	
+yes	
+VDPM-RaceTwin 0.1.0. Equations from Section 4 of the VDPM manuscript; default inputs from its Table 1. Results are computed in your browser; nothing is uploaded.
+Track twin
+
+Circuit C · Setup B · rank 1
+
+A
+B
+Orbit
+Chase
+Plan
+T1
+r = 60 m
+108 km/h
+Passes all 18 corners
+Grip available
+Grip demanded
+Grip at the car
+Other setups
+T1
++34%
+BINDING
+T2
++56%
+T3
++77%
+T4
++98%
+T5
++43%
+T6
++64%
+T7
++85%
+T8
++107%
+T9
++51%
+T10
++73%
+T11
++94%
+T12
++39%
+T13
++60%
+T14
++81%
+T15
++102%
+T16
++47%
+T17
++68%
+T18
++90%
+Grip used at T1
+74 %
+limit
+Demand Fc
+12.0 kN
+Grip Fgrip
+16.1 kN
+Margin M
++34.3 %
+Downforce FDF
+2.9 kN
+Drag FD
+0.91 kN
+The ring under the car is the grip available at that speed, μ(mg + FDF), and grows with downforce. The arrow is the lateral force the corner demands, mv²/r. A corner is feasible when the arrow stays inside the ring. The columns show the same at every corner; labels give the safety margin M. Schematic layout: corner order and radii come from the circuit data; turn directions and angles are chosen as on real circuits, since the data hold no coordinates. Forces are the model's values at each segment's reference speed.

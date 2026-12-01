@@ -1,0 +1,36 @@
+
+ RUN  v5.1.1 /home/user/vdpm-racetwin/web
+
+stdout | src/engine/golden.test.ts > golden cases (Python reference vs browser engine) > reports agreement and optionally exports outputs
+golden: 20304 values compared, max relative error 0.00e+0
+
+ ✓ src/engine/golden.test.ts > golden cases (Python reference vs browser engine) > reproduces all 400 corner cases 16ms
+ ✓ src/engine/golden.test.ts > golden cases (Python reference vs browser engine) > reproduces all 72 circuit rankings 52ms
+ ✓ src/engine/golden.test.ts > golden cases (Python reference vs browser engine) > reports agreement and optionally exports outputs 6ms
+ ✓ src/engine/engine.test.ts > engine > reproduces Table 2 1ms
+ ✓ src/engine/engine.test.ts > engine > fsum is correctly rounded 0ms
+ ✓ src/engine/engine.test.ts > engine > round-trips circuits through CSV 2ms
+ ✓ src/engine/engine.test.ts > engine > parses OpenFOAM and Fluent output 1ms
+ ✓ src/engine/engine.test.ts > engine > interpolates wing sweeps without extrapolating 0ms
+ ✓ src/engine/engine.test.ts > engine > Wilson interval matches reference values 0ms
+ ✓ src/engine/engine.test.ts > engine > Monte Carlo is seeded and counts every sample 55ms
+ ✓ src/engine/engine.test.ts > in-browser golden runner > finds no mismatches in the shipped golden cases 30ms
+ ✓ src/twin/layout.test.ts > track twin layout > lays out Circuit A as a closed, non-crossing lap that keeps every radius 94ms
+ ✓ src/twin/layout.test.ts > track twin layout > lays out Circuit B as a closed, non-crossing lap that keeps every radius 45ms
+ ✓ src/twin/layout.test.ts > track twin layout > lays out Circuit C as a closed, non-crossing lap that keeps every radius 27ms
+ ✓ src/twin/layout.test.ts > track twin layout > moves continuously around the lap and uses segment speeds away from boundaries 3ms
+ ✓ src/engine/edge.test.ts > edge cases > every setup fails: nothing is eligible and nothing is recommended 2ms
+ ✓ src/engine/edge.test.ts > edge cases > exact ties share the rank 1ms
+ ✓ src/engine/edge.test.ts > edge cases > a single setup ranks first with zero penalties 0ms
+ ✓ src/engine/edge.test.ts > edge cases > zero downforce: grip is mu m g and the critical radius is infinite 0ms
+ ✓ src/engine/edge.test.ts > edge cases > a margin of exactly zero is feasible 0ms
+ ✓ src/engine/edge.test.ts > edge cases > r* boundary: grip limited below r*, not at or above it 0ms
+ ✓ src/engine/edge.test.ts > edge cases > an empty circuit, or one with no corner, is rejected 1ms
+ ✓ src/engine/edge.test.ts > edge cases > invalid inputs are rejected 0ms
+ ✓ src/engine/timing.test.ts > timing export > times the engine and writes the result 193ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  18:27:44
+   Duration  499ms (tests 83%, import 10%, transform 5%, worker 2%)
+
