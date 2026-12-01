@@ -5,6 +5,7 @@ Commands:
     rank     Rank the manuscript's setups (or setups from a CSV) on a circuit.
     research Run every experiment; write tables, figures and a report.
     golden   Write the cross-implementation golden test cases.
+    verify   Write the verification bundle (golden report, Table 2 diff, runtimes, manifest).
 """
 
 from __future__ import annotations
@@ -112,6 +113,22 @@ def _cmd_golden(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_verify(args: argparse.Namespace) -> int:
+    try:
+        from .research.bundle import write_bundle
+    except ImportError as exc:  # pragma: no cover - depends on optional extras
+        print(f"The verification bundle needs NumPy: pip install 'vdpm[research]' ({exc})")
+        return 2
+    s = write_bundle(args.out, args.browser_output, seed=args.seed, samples=args.samples)
+    g = s["golden"]
+    print(
+        f"{g['values_compared']} values compared, max abs {g['max_abs_difference']:.3e}, "
+        f"max rel {g['max_rel_difference']:.3e}, mismatches {g['mismatches']}. "
+        f"Bundle in {args.out}"
+    )
+    return 0 if g["mismatches"] == 0 and s["table2"]["all_within_printed_resolution"] else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="vdpm", description=__doc__.splitlines()[0])
     parser.add_argument("--version", action="version", version=f"vdpm {__version__}")
@@ -136,6 +153,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_res.add_argument("--seed", type=int, default=20261122)
     p_res.add_argument("--browser-output", help="browser-engine golden output to compare against")
     p_res.set_defaults(func=_cmd_research)
+
+    p_ver = sub.add_parser("verify", help="write the verification bundle")
+    p_ver.add_argument("--out", default="results/verification")
+    p_ver.add_argument("--browser-output", default="golden/browser-engine-output.json")
+    p_ver.add_argument("--seed", type=int, default=20261122)
+    p_ver.add_argument("--samples", type=int, default=5000)
+    p_ver.set_defaults(func=_cmd_verify)
 
     p_golden = sub.add_parser("golden", help="write golden test cases")
     p_golden.add_argument("--out", default="golden/cases.json")
