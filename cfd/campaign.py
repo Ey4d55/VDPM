@@ -28,7 +28,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from case import NU, CaseSpec, run_case, write_case  # noqa: E402
+from case import NU, CaseSpec, _latest_time, run_case, write_case  # noqa: E402
 
 F_COARSE, F_MED, F_FINE = 2.0, math.sqrt(2.0), 1.0
 ALPHAS = (0.0, 3.0, 6.0, 9.0, 12.0)
@@ -60,9 +60,15 @@ def cases() -> list[CaseSpec]:
 
 
 def _one(spec: CaseSpec, root: str) -> tuple[str, dict, float]:
+    """Run a case, resuming it if an earlier run was interrupted after a solver write."""
     t0 = time.time()
-    case = write_case(spec, Path(root))
-    st = run_case(case)
+    case = Path(root) / spec.name
+    resumable = (case / "constant" / "polyMesh" / "faces").exists() and _latest_time(case) > 0
+    if resumable:
+        st = run_case(case, resume=True)
+    else:
+        case = write_case(spec, Path(root))
+        st = run_case(case)
     return spec.name, st, time.time() - t0
 
 
