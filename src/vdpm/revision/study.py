@@ -46,10 +46,11 @@ import math
 import os
 import platform
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -98,7 +99,9 @@ def _ref_vehicle(c: Candidate, base: QSSVehicle) -> QSSVehicle:
     return base.with_aero(c.cw_a / base.area, c.cz_a / base.area, c.balance_front)
 
 
-def _sim_track(args: tuple[str, list[Candidate], QSSVehicle]) -> tuple[str, dict, dict, np.ndarray]:
+def _sim_track(
+    args: tuple[str, list[Candidate], QSSVehicle],
+) -> tuple[str, dict[str, Any], dict[str, Any], np.ndarray]:
     name, cands, base = args
     line = load_racing_line(name)
     laps, vl, speed = {}, {}, None
@@ -178,7 +181,7 @@ def implied_mu(td: TrackData, cand: Candidate, base: QSSVehicle, vtop: float) ->
     k = 0.5 * base.rho * cand.cz_a
     m, g = base.mass, base.g
     mu = m * v * v / td.apex_radius / (m * g + k * v * v)
-    return mu[v < GRIP_LIMITED * vtop]
+    return np.asarray(mu[v < GRIP_LIMITED * vtop])
 
 
 # --------------------------------------------------------------------------- #
@@ -347,7 +350,7 @@ class Study:
         cdf: np.ndarray | None = None,
         speed_scale: float = 1.0,
         radius_scale: float = 1.0,
-    ):  # type: ignore[no-untyped-def]
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         return vdpm_terms(
             self.td[t],
             self.cd if cd is None else cd,
@@ -434,7 +437,7 @@ class Study:
 
     def score(self, t: str, pen: np.ndarray, w: dict[str, float]) -> np.ndarray:
         ww = weights(self.td[t].straight_fraction, w["theta0"], w["theta1"], w["w_M"])
-        return pen @ ww
+        return np.asarray(pen @ ww)
 
 
 def _kendall_grid(sc: np.ndarray, laps: np.ndarray, lap_rank: np.ndarray) -> np.ndarray:
@@ -472,7 +475,7 @@ def machine_info() -> dict[str, str]:
     }
 
 
-def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
+def write_csv(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
     keys: list[str] = []
     for r in rows:
         for k in r:

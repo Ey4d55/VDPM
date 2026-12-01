@@ -59,14 +59,14 @@ def plausibility() -> tuple[list[dict[str, object]], dict[str, float]]:
             }
         )
     err = np.array([r["error_pct"] for r in rows], dtype=float)
-    sim = np.array([r["simulated_s"] for r in rows], dtype=float)
+    sim_all = np.array([r["simulated_s"] for r in rows], dtype=float)
     mea = np.array([r["measured_s"] for r in rows], dtype=float)
     stats = {
         "tracks": len(rows),
         "mean_error_pct": float(err.mean()),
         "mean_abs_error_pct": float(np.abs(err).mean()),
         "max_abs_error_pct": float(np.abs(err).max()),
-        "pearson_r": float(np.corrcoef(sim, mea)[0, 1]),
+        "pearson_r": float(np.corrcoef(sim_all, mea)[0, 1]),
         "mass_kg": MASS_2018,
         "air_density": RHO,
     }

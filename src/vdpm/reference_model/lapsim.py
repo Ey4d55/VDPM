@@ -151,7 +151,7 @@ def _pots(veh: QSSVehicle, fz: np.ndarray, front: bool) -> tuple[np.ndarray, np.
 
 
 def _resist(veh: QSSVehicle, v: np.ndarray) -> np.ndarray:
-    return 0.5 * veh.rho * v * v * veh.area * veh.cd + veh.f_roll * veh.mass * veh.g
+    return np.asarray(0.5 * veh.rho * v * v * veh.area * veh.cd + veh.f_roll * veh.mass * veh.g)
 
 
 def _steady_feasible(veh: QSSVehicle, v: np.ndarray, kappa: np.ndarray) -> np.ndarray:
@@ -175,7 +175,7 @@ def _steady_feasible(veh: QSSVehicle, v: np.ndarray, kappa: np.ndarray) -> np.nd
         use_r = (need_x / cap_fx_r) ** n + (need_r / cap_fy_r) ** n
     ok_r = use_r <= 1.0
     ok_p = need_x * v <= veh.power
-    return ok_f & ok_r & ok_p
+    return np.asarray(ok_f & ok_r & ok_p)
 
 
 def top_speed(veh: QSSVehicle) -> float:
