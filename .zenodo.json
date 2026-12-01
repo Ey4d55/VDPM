@@ -1,0 +1,15 @@
+{
+  "upload_type": "software",
+  "title": "VDPM-RaceTwin: software, CFD logs and data for the evaluation and selection of Formula 1 aerodynamic setups with a feasibility-gated, circuit-aware Vehicle Dynamics Performance Metric",
+  "version": "0.2.0",
+  "creators": [
+    {"name": "AUTHOR LIST TO BE COMPLETED BEFORE UPLOAD"}
+  ],
+  "description": "<p>Software and data behind the revised manuscript on the Vehicle Dynamics Performance Metric (VDPM). The archive contains the Python reference implementation (<code>vdpm</code>), the RaceTwin browser dashboard (TypeScript), the OpenFOAM v2412 case set of the two-dimensional wing-section study (solver dictionaries, mesh, solver and y+ logs, force and residual histories for every case), the DSMA661 validation comparison, the independent quasi-steady-state reference lap-time model, the experiment pipeline and every result table and figure of the paper.</p><p>Third-party data keep their own licences: TUMFTM racetrack-database racing lines (LGPL-3.0), TUMFTM f1-timing-database lap times (CC BY-NC-SA 3.0) and the DSMA661 reference solutions of the NASA Turbulence Modeling Resource as distributed by su2code/VandV.</p>",
+  "keywords": ["Formula 1", "aerodynamic setup selection", "vehicle dynamics", "lap-time simulation", "computational fluid dynamics", "OpenFOAM", "grid convergence", "validation"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/Ey4d55/VDPM", "relation": "isSupplementTo", "scheme": "url"}
+  ],
+  "access_right": "open",
+  "language": "eng"
+}
