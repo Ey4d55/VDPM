@@ -1,0 +1,7 @@
+variant,theta0,theta1,w_M,test_kendall_tau,test_regret_unconstrained_s,test_regret_gated_lambda1_s,test_infeasible_pick_rate_lambda1
+Full VDPM,0.15,0.2,0.3,0.779978,0.0195002,nan,nan
+No feasibility gate,0.15,0.2,0.3,0.779978,0.0195002,0.0163431,0.111111
+No circuit-dependent weights,0.3,0,0.4,0.773154,0.0334117,nan,nan
+No grip term (w_G = 0),1,0,0.4,-0.444893,1.59538,nan,nan
+No margin term (w_M = 0),0.1,0.2,0,0.779035,0.0207459,nan,nan
+No drag term (w_D = 0),0,0,0,0.718474,0.0171122,nan,nan

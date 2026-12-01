@@ -216,8 +216,8 @@ export function Research() {
 
       <div className="grid grid-2">
         <Card
-          title="Table 2, recomputed"
-          subtitle="The manuscript's printed values against Eqs. 4.1 to 4.5 evaluated with the Table 1 inputs (fixed, independent of the sidebar)."
+          title="Original Table 2, recomputed"
+          subtitle="The original manuscript's printed values against Eqs. (1) and (2) of the revised manuscript, evaluated with the Setup A and B inputs (fixed, independent of the sidebar)."
           actions={allWithin ? <Badge tone="good">all 10 within printed resolution</Badge> : <Badge tone="bad">mismatch</Badge>}
         >
           <div className="table-wrap">

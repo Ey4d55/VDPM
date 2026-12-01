@@ -33,7 +33,7 @@ export function Method() {
       />
 
       <div className="grid grid-2">
-        <Card title="Governing equations" subtitle="Section 4 of the manuscript. SI units throughout.">
+        <Card title="Governing equations" subtitle="Section 5.1 of the revised manuscript. SI units throughout.">
           <table className="data eq-table">
             <tbody>
               {EQS.map(([n, label, tex]) => (
@@ -47,7 +47,7 @@ export function Method() {
           </table>
         </Card>
 
-        <Card title="Derived quantities" subtitle="Closed-form consequences of Eqs. 4.1 to 4.5, used for the explanations and limits.">
+        <Card title="Derived quantities" subtitle="Closed-form consequences of Eqs. (1) and (2), used for the explanations and limits.">
           <table className="data eq-table">
             <tbody>
               {DERIVED.map(([label, tex]) => (
@@ -116,7 +116,7 @@ export function Method() {
           </div>
         </Card>
 
-        <Card title="Reference circuits" subtitle="How circuits A, B and C are built from the summary statistics of Fig. 5b.">
+        <Card title="Reference circuits" subtitle="How circuits A, B and C are built from the summary statistics of Fig. 5b of the original manuscript.">
           <div className="prose">
             <table className="data compact" style={{ marginBottom: 12 }}>
               <thead>
@@ -174,7 +174,7 @@ export function Method() {
               composition, and the sensitivity of the recommendation to its inputs.
             </p>
             <p>
-              The default inputs are those of Table 1 of the manuscript. When citing results obtained with this platform, please cite the manuscript and state the software version above and
+              The default inputs are those of Table 3 of the revised manuscript (Setups A and B). When citing results obtained with this platform, please cite the manuscript and state the software version above and
               the scenario file used.
             </p>
           </div>

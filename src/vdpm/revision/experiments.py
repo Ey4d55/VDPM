@@ -480,14 +480,10 @@ class Runner:
             with open(path, newline="") as fh:
                 rows = [r for r in csv.DictReader(fh) if not r["family"].startswith("V_")]
             for q in ("cl", "cd"):
-                vals = [float(r["gci_fine"]) for r in rows if r["quantity"] == q and r["gci_fine"]]
-                med = [
-                    float(r["gci_medium_est"])
-                    for r in rows
-                    if r["quantity"] == q and r.get("gci_medium_est")
-                ]
-                if vals or med:
-                    out[q] = max(vals + med)
+                # adopted uncertainty of the production (medium) mesh, cfd/analyze.py
+                med = [float(r["u_medium"]) for r in rows if r["quantity"] == q and r["u_medium"]]
+                if med:
+                    out[q] = max(med)
             self.summary["gci_bounds_used"] = out
         else:
             self.summary["gci_bounds_used"] = {"note": "gci.csv missing; defaults used", **out}
@@ -735,6 +731,11 @@ class Runner:
         write_csv(self.out / "plausibility.csv", rows)
         self.summary["plausibility"] = stats
 
+    def figures(self) -> None:
+        from .figures import write_all
+
+        write_all(self.out.parent, study=self.st)
+
     def run(self) -> None:
         for step in (
             self.plausibility,
@@ -747,6 +748,7 @@ class Runner:
             self.loocv,
             self.uncertainty,
             self.runtime,
+            self.figures,
         ):
             t0 = time.perf_counter()
             step()

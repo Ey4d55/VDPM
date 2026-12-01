@@ -2,14 +2,36 @@
 
 All notable changes to VDPM–RaceTwin. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] – proposed, not tagged yet
+## [0.2.0] – 2026-12-01
 
-Proposed tag: `v0.2.0` on the merge commit of the `racetwin-review` branch. The tag is to be
-created only after the authors approve the revised manuscript.
-
-Changes made in response to reviewer points 28 and 29.
+Revision in response to the full reviewer report (points 1–30). The tag `v0.2.0` and the
+Zenodo archive are to be created after the authors approve the revised manuscript.
 
 ### Added
+
+- **Logged CFD study (points 6–10, 17).** `cfd/` generates, runs and analyses a two-dimensional
+  OpenFOAM v2412 k–ω SST campaign: front wing in ground effect (5 angles × 4 heights), rear
+  wing in free stream (5 angles), three-mesh families for the grid-convergence study and the
+  NASA DSMA661 validation case, plus a wake-resolution check. `cfd/analyze.py` writes
+  `results/cfd/` (case summary, aerodynamic map, GCI with the adopted uncertainty rule,
+  validation and wake tables, logs and solver dictionaries); `cfd/figures.py` the CFD figures.
+- **Independent reference lap-time model (points 5, 14, 25).** `vdpm.reference_model`: a
+  quasi-steady-state lap simulation with load-sensitive tyres, aerodynamic balance, load
+  transfer, a friction ellipse, power-limited traction and four-wheel braking, checked
+  against measured 2018 qualifying laps.
+- **Held-out experiment pipeline (points 12, 16, 23–27).** `vdpm.revision`: 100 car-level
+  candidates composed from the CFD map, the 18 circuits of the TUM racetrack database, a
+  frozen train/test split and leave-one-circuit-out cross-validation, H1 and H2 tests,
+  five baselines including a point-mass lap simulation, ablation, one-at-a-time and Monte
+  Carlo uncertainty, run time. `python -m vdpm.revision.experiments` writes
+  `results/revision/`.
+- **Manuscript build.** `paper/values.py` collects every number of the revised manuscript
+  from the archived results; `paper/build.py` fills the text, numbers figures and tables and
+  builds the manuscript and the response to the reviewer as Word files with pandoc.
+- **Licences and citation.** `LICENSE` (MIT, code), `LICENSE-DATA.md` (CC BY 4.0 for the
+  project's own results; third-party licences listed), `CITATION.cff` and `.zenodo.json`.
+
+The following were added earlier for points 28 and 29:
 
 - **Identical inputs across circuits (point 28).** `vdpm research` now ranks every setup on
   Circuits A, B and C with one shared input set (Table 1, default corner demand, strict gate,

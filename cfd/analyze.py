@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import math
 import re
@@ -202,6 +203,92 @@ def gci(f1: float, f2: float, f3: float, h1: float, h2: float, h3: float) -> dic
     return out
 
 
+#: Formal order of the discretisation (second-order schemes, Table 4).
+P_FORMAL = 2.0
+
+
+def adopted_uncertainty(res: dict, f2: float, f3: float) -> dict:
+    """Discretisation uncertainty of the fine and the medium (production) solution.
+
+    * Monotonic convergence with an observed order 1 <= p <= P_FORMAL: the GCI of
+      Celik et al. (2008), safety factor 1.25 and the observed order.
+    * Monotonic convergence with an observed order outside that range: the observed
+      order is not credible (the solutions are not in the asymptotic range), so the
+      conservative estimate of Roache (1994) is used, safety factor 3 with the formal
+      order: U = 3 |eps| / (r^P_FORMAL - 1).
+    * Oscillatory convergence: half the range of the three solutions (Stern et al.
+      2001), relative to the solution concerned.
+    """
+    f1 = res["phi1"]
+    e21, e32 = abs((res["phi2"] - f1) / f1), abs((f3 - f2) / f2)
+    if res["convergence"] == "oscillatory":
+        half = 0.5 * (max(f1, f2, f3) - min(f1, f2, f3))
+        return {
+            "u_method": "half range (Stern 2001)",
+            "u_fine": half / abs(f1),
+            "u_medium": half / abs(f2),
+        }
+    p = res.get("p")
+    if p is not None and 1.0 <= p <= P_FORMAL:
+        return {
+            "u_method": "GCI, observed p (Celik 2008)",
+            "u_fine": res["gci_fine"],
+            "u_medium": 1.25 * e32 / (res["r32"] ** p - 1.0),
+        }
+    return {
+        "u_method": "GCI, Fs = 3, formal p = 2 (Roache 1994)",
+        "u_fine": 3.0 * e21 / (res["r21"] ** P_FORMAL - 1.0),
+        "u_medium": 3.0 * e32 / (res["r32"] ** P_FORMAL - 1.0),
+    }
+
+
+WAKE_STATIONS = (1.01, 1.05, 1.2, 1.4, 1.8, 2.19, 3.0)
+
+
+def _wake_min(case: Path) -> list[float] | None:
+    """Minimum u/U at every wake station of the last sampled iteration."""
+    root = case / "postProcessing" / "wake"
+    if not (case / "status.json").exists() or not root.exists():
+        return None
+    last = sorted(root.iterdir(), key=lambda p: float(p.name))[-1]
+    speed = json.loads((case / "case.json").read_text())["spec"]["speed"]
+    out = []
+    for xs in WAKE_STATIONS:
+        f = next(last.glob(f"x{str(xs).replace('.', 'p')}_U*.csv"))
+        w = np.genfromtxt(f, delimiter=",", names=True)
+        out.append(float(np.min(w[w.dtype.names[1]])) / speed)
+    return out
+
+
+def write_wake(runs: Path, ref: Path, out: Path) -> None:
+    """Minimum wake velocity per station: experiment, CFL3D, FUN3D (finest grid) and this study."""
+    base = ref / "rans" / "dsma661" / "plot_data" / "sst" / "wake_profiles"
+    with open(base / "experimental_data.csv", newline="") as fh:
+        exp = list(csv.DictReader(fh))
+    cols: dict[str, list[float]] = {
+        "experiment": [
+            min(float(r[f"X_{i}"]) for r in exp if r[f"X_{i}"])
+            for i in range(1, len(WAKE_STATIONS) + 1)
+        ]
+    }
+    for code in ("cfl3d", "fun3d"):
+        with open(base / f"{code}_minvel.csv", newline="") as fh:
+            finest = max(csv.DictReader(fh), key=lambda r: int(r["N"]))
+        cols[code] = [float(finest[f"x{i}"]) for i in range(1, len(WAKE_STATIONS) + 1)]
+    for key, name in (
+        ("openfoam_fine", "V_dsma661_a0_fine"),
+        ("openfoam_wakeband", "W_dsma661_a0_fine_wakeband"),
+    ):
+        vals = _wake_min(runs / name)
+        if vals is not None:
+            cols[key] = vals
+    with open(out / "wake.csv", "w", newline="") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["x_over_c", *cols])
+        for j, xs in enumerate(WAKE_STATIONS):
+            wr.writerow([xs, *(f"{cols[k][j]:.4f}" for k in cols)])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True)
@@ -246,8 +333,10 @@ def main() -> None:
     # GCI families
     fams = {}
     for r in rows:
-        base = re.sub(r"_(coarse|medium|fine)$", "", r["case"])
-        fams.setdefault(base, {})[re.search(r"(coarse|medium|fine)$", r["case"]).group(1)] = r
+        m = re.search(r"_(coarse|medium|fine)$", r["case"])
+        if m is None:  # single cases outside a mesh family (e.g. the wake-band check)
+            continue
+        fams.setdefault(r["case"][: m.start()], {})[m.group(1)] = r
     with open(out / "gci.csv", "w", newline="") as fh:
         wr = None
         for base, f in sorted(fams.items()):
@@ -273,6 +362,7 @@ def main() -> None:
                         * abs((f["coarse"][qty] - f["medium"][qty]) / f["medium"][qty])
                         / (res["r32"] ** res["p"] - 1)
                     )
+                res.update(adopted_uncertainty(res, f["medium"][qty], f["coarse"][qty]))
                 if wr is None:
                     wr = csv.DictWriter(fh, fieldnames=list(res))
                     wr.writeheader()
@@ -312,6 +402,20 @@ def main() -> None:
                             r.get("cd_viscous"),
                         ]
                     )
+            r = by.get("W_dsma661_a0_fine_wakeband")
+            if r:
+                wr.writerow(
+                    [
+                        "OpenFOAM v2412 (this study)",
+                        "fine + wake band",
+                        r["cells"],
+                        r["cl"],
+                        r["cd"],
+                        r.get("cd_pressure"),
+                        r.get("cd_viscous"),
+                    ]
+                )
+        write_wake(runs, Path(a.reference), out)
     # copy logs
     for r in rows:
         src = runs / r["case"]
@@ -343,8 +447,16 @@ def main() -> None:
                     src / d,
                     dst / "case" / d,
                     dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns("polyMesh"),
+                    # 0/U and 0/phi hold the potentialFoam initial field (several MB per case);
+                    # they are regenerated by cfd/case.py and potentialFoam, so they are not copied
+                    ignore=shutil.ignore_patterns("polyMesh", *(("U", "phi") if d == "0" else ())),
                 )
+        # compress the large text files (solver logs, force and residual histories)
+        for big in [q for q in dst.rglob("*") if q.is_file() and q.suffix != ".gz"]:
+            if big.stat().st_size > 200_000:
+                with open(big, "rb") as fi, gzip.GzipFile(f"{big}.gz", "wb", mtime=0) as fo:
+                    shutil.copyfileobj(fi, fo)
+                big.unlink()
     print(f"{len(rows)} cases summarised")
 
 

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vdpm"
-version = "0.1.0"
+version = "0.2.0"
 description = "Vehicle Dynamics Performance Metric: physics-constrained, circuit-aware screening of Formula 1 aerodynamic setups"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -49,6 +49,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "src/vdpm/revision/*.py" = ["N803", "N806"]
 "src/vdpm/reference_model/*.py" = ["N806"]
 "cfd/*.py" = ["N806"]
+# Manuscript table rows are built as one f-string per row.
+"paper/*.py" = ["E501"]
 # Figure captions and OpenFOAM dictionary templates are kept on one line per sentence or entry.
 "src/vdpm/revision/figures.py" = ["N803", "N806", "E501"]
 "cfd/figures.py" = ["N806", "E501"]

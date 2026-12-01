@@ -139,7 +139,7 @@ export function Safety() {
     <div className="workspace">
       <WsHeader
         title="Safety"
-        lead="Grip against demand at a single corner. With the paper's inputs, the case-study corner reproduces Table 2 of the manuscript."
+        lead="Grip against demand at a single corner. With the paper's inputs, the case-study corner reproduces Table 2 of the original manuscript."
         actions={
           <Segmented
             label="Corner to analyse"
@@ -164,7 +164,7 @@ export function Safety() {
                 <NumberField label="Radius" symbol="r" unit="m" value={custom.radius} min={0.1} onChange={(v) => setCustom({ ...custom, radius: v })} slider={{ min: 10, max: 500, step: 1 }} hint={`Demand v²/r = ${fmt((custom.speed * custom.speed) / custom.radius, 2)} m/s²`} />
               </div>
               <button className="btn" onClick={() => setCustom(CASE)} disabled={custom.speed === CASE.speed && custom.radius === CASE.radius}>
-                Table 2 corner (30 m/s, 60 m)
+                Case-study corner (30 m/s, 60 m)
               </button>
             </>
           ) : (
@@ -211,8 +211,8 @@ export function Safety() {
       </div>
 
       <Card
-        title={isTable2 ? "Forces at the case-study corner (reproduces Table 2)" : "Forces at this corner"}
-        subtitle="Eqs. 4.1 to 4.5 with the inputs in the sidebar. The lower block gives the limits at which this corner would just stay feasible."
+        title={isTable2 ? "Forces at the case-study corner (reproduces the original Table 2)" : "Forces at this corner"}
+        subtitle="Eqs. (1) and (2) of the revised manuscript with the inputs in the sidebar. The lower block gives the limits at which this corner would just stay feasible."
       >
         <div className="table-wrap">
           <table className="data">
