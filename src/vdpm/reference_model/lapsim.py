@@ -32,8 +32,10 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 __all__ = ["LapResult", "QSSVehicle", "nominal_f1_vehicle", "simulate_lap", "steady_state_vmax"]
 
@@ -124,8 +126,8 @@ def nominal_f1_vehicle(mass: float = 800.0, area: float = 1.5, rho: float = 1.22
 
 
 def _loads(
-    veh: QSSVehicle, v: np.ndarray, ax: np.ndarray, ay: np.ndarray
-) -> tuple[np.ndarray, ...]:
+    veh: QSSVehicle, v: NDArray[Any], ax: NDArray[Any], ay: NDArray[Any]
+) -> tuple[NDArray[Any], ...]:
     m, g, L, h = veh.mass, veh.g, veh.wheelbase, veh.h_cog
     q = 0.5 * veh.rho * v * v * veh.area
     stat_f = 0.5 * m * g * veh.lr / L
@@ -142,7 +144,7 @@ def _loads(
     return tuple(np.maximum(x, 30.0) for x in (fl, fr, rl, rr))
 
 
-def _pots(veh: QSSVehicle, fz: np.ndarray, front: bool) -> tuple[np.ndarray, np.ndarray]:
+def _pots(veh: QSSVehicle, fz: NDArray[Any], front: bool) -> tuple[NDArray[Any], NDArray[Any]]:
     mux = veh.mux_f if front else veh.mux_r
     muy = veh.muy_f if front else veh.muy_r
     fx = veh.mu_track * (mux + veh.dmux_dfz * (fz - veh.fz0)) * fz
@@ -150,11 +152,11 @@ def _pots(veh: QSSVehicle, fz: np.ndarray, front: bool) -> tuple[np.ndarray, np.
     return np.maximum(fx, 0.0), np.maximum(fy, 0.0)
 
 
-def _resist(veh: QSSVehicle, v: np.ndarray) -> np.ndarray:
+def _resist(veh: QSSVehicle, v: NDArray[Any]) -> NDArray[Any]:
     return np.asarray(0.5 * veh.rho * v * v * veh.area * veh.cd + veh.f_roll * veh.mass * veh.g)
 
 
-def _steady_feasible(veh: QSSVehicle, v: np.ndarray, kappa: np.ndarray) -> np.ndarray:
+def _steady_feasible(veh: QSSVehicle, v: NDArray[Any], kappa: NDArray[Any]) -> NDArray[Any]:
     """True where steady cornering at speed v and curvature kappa is possible (a_x = 0)."""
     ay = v * v * kappa
     fl, fr, rl, rr = _loads(veh, v, np.zeros_like(v), ay)
@@ -192,11 +194,11 @@ def top_speed(veh: QSSVehicle) -> float:
 
 def steady_state_vmax(
     veh: QSSVehicle,
-    kappa: np.ndarray,
+    kappa: NDArray[Any],
     v_cap: float | None = None,
     n_scan: int = 160,
     n_bisect: int = 40,
-) -> np.ndarray:
+) -> NDArray[Any]:
     """Largest speed reachable from rest with steady cornering possible all the way.
 
     For every curvature the speed is scanned upward from 2 m/s; the first
@@ -270,12 +272,12 @@ def _ax_brake(veh: QSSVehicle, v: float, kappa: float, ax_guess: float) -> float
 @dataclass(frozen=True)
 class LapResult:
     lap_time: float
-    speed: np.ndarray  # m/s at each point
-    vmax_steady: np.ndarray
+    speed: NDArray[Any]  # m/s at each point
+    vmax_steady: NDArray[Any]
     ds: float
 
 
-def simulate_lap(veh: QSSVehicle, kappa: np.ndarray, ds: float) -> LapResult:
+def simulate_lap(veh: QSSVehicle, kappa: NDArray[Any], ds: float) -> LapResult:
     """Closed-lap QSS simulation on a racing line sampled every ``ds`` metres."""
     kappa = np.asarray(kappa, dtype=float)
     n = len(kappa)

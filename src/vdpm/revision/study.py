@@ -53,6 +53,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 from ..models import Environment, Vehicle
 from ..reference_model.lapsim import QSSVehicle, nominal_f1_vehicle, simulate_lap
@@ -79,15 +80,15 @@ class TrackData:
     name: str
     line: RacingLine
     layout: TrackLayout
-    baseline_speed: np.ndarray
-    apex_index: np.ndarray
-    apex_radius: np.ndarray
-    apex_speed: np.ndarray  # baseline apex speeds
-    corner_len: np.ndarray
-    straight_len: np.ndarray
-    straight_speed: np.ndarray
+    baseline_speed: NDArray[Any]
+    apex_index: NDArray[Any]
+    apex_radius: NDArray[Any]
+    apex_speed: NDArray[Any]  # baseline apex speeds
+    corner_len: NDArray[Any]
+    straight_len: NDArray[Any]
+    straight_speed: NDArray[Any]
     lap: dict[str, float] = field(default_factory=dict)  # candidate -> reference lap time
-    vlim: dict[str, np.ndarray] = field(default_factory=dict)  # candidate -> ref limit at apexes
+    vlim: dict[str, NDArray[Any]] = field(default_factory=dict)  # candidate -> ref limit at apexes
     pm_lap: dict[str, float] = field(default_factory=dict)  # candidate -> point-mass lap time
 
     @property
@@ -101,7 +102,7 @@ def _ref_vehicle(c: Candidate, base: QSSVehicle) -> QSSVehicle:
 
 def _sim_track(
     args: tuple[str, list[Candidate], QSSVehicle],
-) -> tuple[str, dict[str, Any], dict[str, Any], np.ndarray]:
+) -> tuple[str, dict[str, Any], dict[str, Any], NDArray[Any]]:
     name, cands, base = args
     line = load_racing_line(name)
     laps, vl, speed = {}, {}, None
@@ -171,7 +172,7 @@ def run_reference(
 # --------------------------------------------------------------------------- #
 
 
-def implied_mu(td: TrackData, cand: Candidate, base: QSSVehicle, vtop: float) -> np.ndarray:
+def implied_mu(td: TrackData, cand: Candidate, base: QSSVehicle, vtop: float) -> NDArray[Any]:
     """Friction that makes ``mu (m g + k v^2) = m v^2 / r`` at the reference limit, per apex.
 
     Only grip-limited apexes (reference limit below ``GRIP_LIMITED * v_top``)
@@ -200,13 +201,13 @@ class VdpmInputs:
 
 def vdpm_terms(
     td: TrackData,
-    cd: np.ndarray,
-    cdf: np.ndarray,
+    cd: NDArray[Any],
+    cdf: NDArray[Any],
     p: VdpmInputs,
     lam: float,
     speed_scale: float = 1.0,
     radius_scale: float = 1.0,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[NDArray[Any], NDArray[Any], NDArray[Any], NDArray[Any]]:
     """Drag exposure D, grip capacity G, grip ratio R and corner-wise feasibility per candidate."""
     vc = lam * td.apex_speed * speed_scale
     vs = td.straight_speed * speed_scale
@@ -223,7 +224,9 @@ def vdpm_terms(
     return D, G, R, ratio >= 1.0
 
 
-def penalties(D: np.ndarray, G: np.ndarray, R: np.ndarray, pool: np.ndarray) -> np.ndarray:
+def penalties(
+    D: NDArray[Any], G: NDArray[Any], R: NDArray[Any], pool: NDArray[Any]
+) -> NDArray[Any]:
     """Ratio-to-best penalties (d, q, z), shape (n, 3); NaN outside the pool."""
     out = np.full((len(D), 3), np.nan)
     if pool.any():
@@ -233,7 +236,7 @@ def penalties(D: np.ndarray, G: np.ndarray, R: np.ndarray, pool: np.ndarray) -> 
     return out
 
 
-def weights(s: float, theta0: float, theta1: float, wm: float) -> np.ndarray:
+def weights(s: float, theta0: float, theta1: float, wm: float) -> NDArray[Any]:
     sig = min(1.0, max(0.0, theta0 + theta1 * s))
     return np.array([(1 - wm) * sig, (1 - wm) * (1 - sig), wm])
 
@@ -243,7 +246,7 @@ def weights(s: float, theta0: float, theta1: float, wm: float) -> np.ndarray:
 # --------------------------------------------------------------------------- #
 
 
-def kendall(x: np.ndarray, y: np.ndarray) -> float:
+def kendall(x: NDArray[Any], y: NDArray[Any]) -> float:
     from scipy.stats import kendalltau
 
     ok = np.isfinite(x) & np.isfinite(y)
@@ -252,7 +255,7 @@ def kendall(x: np.ndarray, y: np.ndarray) -> float:
     return float(kendalltau(x[ok], y[ok]).statistic)
 
 
-def spearman(x: np.ndarray, y: np.ndarray) -> float:
+def spearman(x: NDArray[Any], y: NDArray[Any]) -> float:
     from scipy.stats import spearmanr
 
     ok = np.isfinite(x) & np.isfinite(y)
@@ -262,10 +265,10 @@ def spearman(x: np.ndarray, y: np.ndarray) -> float:
 
 
 def selection_metrics(
-    score: np.ndarray,
-    laps: np.ndarray,
-    allowed: np.ndarray | None = None,
-    truth_pool: np.ndarray | None = None,
+    score: NDArray[Any],
+    laps: NDArray[Any],
+    allowed: NDArray[Any] | None = None,
+    truth_pool: NDArray[Any] | None = None,
 ) -> dict[str, float]:
     """Rank agreement and decision quality of a score (lower = better) against lap time.
 
@@ -331,7 +334,7 @@ class Study:
         self.test = [t for i, t in enumerate(order) if i % 2 == 1]
         self.laps = {t: np.array([self.td[t].lap[n] for n in self.names]) for t in self.tracks}
 
-    def calibrate_mu(self, tracks: Sequence[str]) -> tuple[float, np.ndarray]:
+    def calibrate_mu(self, tracks: Sequence[str]) -> tuple[float, NDArray[Any]]:
         central = self.cands[self.names.index(CENTRAL_NAME)]
         mus = np.concatenate(
             [implied_mu(self.td[t], central, self.base, self.vtop) for t in tracks]
@@ -346,11 +349,11 @@ class Study:
         t: str,
         p: VdpmInputs,
         lam: float,
-        cd: np.ndarray | None = None,
-        cdf: np.ndarray | None = None,
+        cd: NDArray[Any] | None = None,
+        cdf: NDArray[Any] | None = None,
         speed_scale: float = 1.0,
         radius_scale: float = 1.0,
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    ) -> tuple[NDArray[Any], NDArray[Any], NDArray[Any], NDArray[Any]]:
         return vdpm_terms(
             self.td[t],
             self.cd if cd is None else cd,
@@ -361,31 +364,31 @@ class Study:
             radius_scale,
         )
 
-    def ref_feasible(self, t: str, lam: float) -> np.ndarray:
+    def ref_feasible(self, t: str, lam: float) -> NDArray[Any]:
         """Reference: can each candidate hold every apex target ``lam * v_baseline``?"""
         td = self.td[t]
         target = lam * td.apex_speed
         # tolerance: the bisection resolution of the reference limit (well below 0.01 m/s)
         return np.array([bool(np.all(td.vlim[n] >= target - 1e-3)) for n in self.names])
 
-    def ref_corner_feasible(self, t: str, lam: float) -> np.ndarray:
+    def ref_corner_feasible(self, t: str, lam: float) -> NDArray[Any]:
         td = self.td[t]
         return np.array([td.vlim[n] >= lam * td.apex_speed - 1e-3 for n in self.names])
 
     # -------------------------------------------------------------- weights
     def penalty_table(
         self, tracks: Sequence[str], p: VdpmInputs, lam: float, gated: bool, **kw: object
-    ) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    ) -> dict[str, tuple[NDArray[Any], NDArray[Any]]]:
         out = {}
         for t in tracks:
             D, G, R, ok = self.terms(t, p, lam, **kw)  # type: ignore[arg-type]
-            pool = ok.all(axis=1) if gated else np.ones(len(D), bool)
+            pool = np.asarray(ok.all(axis=1), dtype=bool) if gated else np.ones(len(D), bool)
             out[t] = (penalties(D, G, R, pool), pool)
         return out
 
     def grid_search(
         self,
-        pens: dict[str, tuple[np.ndarray, np.ndarray]],
+        pens: dict[str, tuple[NDArray[Any], NDArray[Any]]],
         tracks: Sequence[str],
         theta0s: Sequence[float] = tuple(GRID_THETA0),
         theta1s: Sequence[float] = tuple(GRID_THETA1),
@@ -435,12 +438,12 @@ class Study:
         assert best is not None
         return best[2]
 
-    def score(self, t: str, pen: np.ndarray, w: dict[str, float]) -> np.ndarray:
+    def score(self, t: str, pen: NDArray[Any], w: dict[str, float]) -> NDArray[Any]:
         ww = weights(self.td[t].straight_fraction, w["theta0"], w["theta1"], w["w_M"])
         return np.asarray(pen @ ww)
 
 
-def _kendall_grid(sc: np.ndarray, laps: np.ndarray, lap_rank: np.ndarray) -> np.ndarray:
+def _kendall_grid(sc: NDArray[Any], laps: NDArray[Any], lap_rank: NDArray[Any]) -> NDArray[Any]:
     """Kendall tau-b of every score vector in ``sc`` (..., n) against ``laps`` (n,)."""
     n = laps.shape[0]
     iu = np.triu_indices(n, 1)
@@ -503,7 +506,7 @@ def verify_against_scoring(
     setups = [c.setup(study.area) for c in study.cands]
     rk = rank_setups(veh, setups, circ, cw, env, "ratio", "strict")
     D, G, R, ok = study.terms(t, study.inputs(mu), lam)
-    pool = ok.all(axis=1)
+    pool = np.asarray(ok.all(axis=1), dtype=bool)
     sc = penalties(D, G, R, pool) @ ww
     diffs = []
     for i, e in enumerate(rk.entries):

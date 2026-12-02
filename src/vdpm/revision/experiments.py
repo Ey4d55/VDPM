@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 from ..reference_model.lapsim import simulate_lap
 from ..tracks import F1_TRACKS
@@ -162,7 +163,7 @@ class Runner:
             tot = {"train": [0, 0, 0, 0, 0, 0], "test": [0, 0, 0, 0, 0, 0]}
             for t in st.tracks:
                 _, _, _, ok = st.terms(t, p, lam)
-                vd = ok.all(axis=1)
+                vd = np.asarray(ok.all(axis=1), dtype=bool)
                 rf = st.ref_feasible(t, lam)
                 rc = st.ref_corner_feasible(t, lam)
                 tp = int(np.sum(vd & rf))
@@ -242,8 +243,8 @@ class Runner:
         self.pm = {t: np.array(v) for t, v in data["laps"].items()}
 
     def method_scores(
-        self, t: str, w: dict[str, float], gated_pens: np.ndarray, ungated_pens: np.ndarray
-    ) -> dict[str, np.ndarray]:
+        self, t: str, w: dict[str, float], gated_pens: NDArray[Any], ungated_pens: NDArray[Any]
+    ) -> dict[str, NDArray[Any]]:
         st = self.st
         return {
             "VDPM (calibrated weights)": st.score(t, ungated_pens, w),
@@ -525,7 +526,7 @@ class Runner:
             regs.append(r["regret_s"])
             same.append(float(int(r["pick"]) == self.nominal_pick[t]))
             rank_tau.append(float(kendalltau(score, self.nominal_score[t]).statistic))
-            gate = ok.all(axis=1)
+            gate = np.asarray(ok.all(axis=1), dtype=bool)
             agree.append(float(np.mean(gate == st.ref_feasible(t, 1.0))))
             flip = gate != self.nominal_gate[t]
             flips.append(float(np.mean(flip)))
@@ -555,7 +556,7 @@ class Runner:
             self.nominal_pick[t] = int(r["pick"])
             self.nominal_score[t] = sc
             _, _, R, ok = st.terms(t, self.p, 1.0)
-            self.nominal_gate[t] = ok.all(axis=1)
+            self.nominal_gate[t] = np.asarray(ok.all(axis=1), dtype=bool)
             self.nominal_margin[t] = R - 1.0
         rng_def = self.ranges()
         nominal = {k: v[1] for k, v in rng_def.items()}
@@ -703,7 +704,7 @@ class Runner:
             D, G, R, ok = st.terms(t, self.p, 1.0)
             pen = self.pens_u[t][0]
             sc = st.score(t, pen, self.w)
-            gate = ok.all(axis=1)
+            gate = np.asarray(ok.all(axis=1), dtype=bool)
             for i, n in enumerate(st.names):
                 rows.append(
                     {
