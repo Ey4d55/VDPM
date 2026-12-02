@@ -30,8 +30,10 @@ from __future__ import annotations
 import csv
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 __all__ = ["F1_TRACKS", "RacingLine", "corner_runs", "load_racing_line"]
 
@@ -67,16 +69,16 @@ MIN_RUN = 15.0
 class RacingLine:
     name: str
     ds: float
-    kappa: np.ndarray  # signed curvature, 1/m, one value per sample
-    x: np.ndarray
-    y: np.ndarray
+    kappa: NDArray[Any]  # signed curvature, 1/m, one value per sample
+    x: NDArray[Any]
+    y: NDArray[Any]
 
     @property
     def length(self) -> float:
         return self.ds * len(self.kappa)
 
 
-def _periodic_spline(t: np.ndarray, v: np.ndarray):  # type: ignore[no-untyped-def]
+def _periodic_spline(t: NDArray[Any], v: NDArray[Any]):  # type: ignore[no-untyped-def]
     from scipy.interpolate import CubicSpline
 
     return CubicSpline(t, v, bc_type="periodic")

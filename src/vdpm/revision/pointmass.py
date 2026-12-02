@@ -11,14 +11,16 @@ information VDPM uses plus power and the speed trace it computes itself.
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 __all__ = ["pointmass_lap"]
 
 
 def pointmass_lap(
-    kappa: np.ndarray,
+    kappa: NDArray[Any],
     ds: float,
     mass: float,
     mu: float,

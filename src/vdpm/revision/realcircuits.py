@@ -20,8 +20,10 @@ speed over their length.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 from ..models import Circuit, Segment, SegmentKind
 from ..tracks import MIN_RUN, R_CORNER, RacingLine
@@ -43,10 +45,10 @@ class TrackLayout:
 
     name: str
     ds: float
-    pieces: tuple[tuple[str, np.ndarray], ...]  # ("straight"|"corner", sample indices)
+    pieces: tuple[tuple[str, NDArray[Any]], ...]  # ("straight"|"corner", sample indices)
 
     @property
-    def corners(self) -> list[np.ndarray]:
+    def corners(self) -> list[NDArray[Any]]:
         return [ix for kind, ix in self.pieces if kind == "corner"]
 
     @property
@@ -80,7 +82,7 @@ def layout(line: RacingLine, r_corner: float = R_CORNER, min_run: float = MIN_RU
         else:
             i += 1
     runs = [r for r in runs if r[1] - r[0] >= minpts]
-    pieces: list[tuple[str, np.ndarray]] = []
+    pieces: list[tuple[str, NDArray[Any]]] = []
     pos = 0
     for a, b in runs:
         if a > pos:
@@ -92,7 +94,7 @@ def layout(line: RacingLine, r_corner: float = R_CORNER, min_run: float = MIN_RU
     return TrackLayout(line.name, line.ds, tuple(pieces))
 
 
-def apexes(line: RacingLine, lay: TrackLayout, baseline_speed: np.ndarray) -> list[CornerApex]:
+def apexes(line: RacingLine, lay: TrackLayout, baseline_speed: NDArray[Any]) -> list[CornerApex]:
     out = []
     for ix in lay.corners:
         k = np.abs(line.kappa[ix])
@@ -109,7 +111,7 @@ def apexes(line: RacingLine, lay: TrackLayout, baseline_speed: np.ndarray) -> li
 
 
 def vdpm_circuit(
-    line: RacingLine, baseline_speed: np.ndarray, lam: float = 1.0, lay: TrackLayout | None = None
+    line: RacingLine, baseline_speed: NDArray[Any], lam: float = 1.0, lay: TrackLayout | None = None
 ) -> Circuit:
     """The VDPM circuit of a racing line at corner-speed factor ``lam``."""
     lay = lay or layout(line)
