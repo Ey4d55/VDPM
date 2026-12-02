@@ -13,7 +13,7 @@ Time   : 22:05:17
 Host   : vm
 PID    : 9231
 I/O    : uncollated
-Case   : /tmp/claude-0/cfdruns/V_dsma661_a0_fine
+Case   : /work/cfdruns/V_dsma661_a0_fine
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)

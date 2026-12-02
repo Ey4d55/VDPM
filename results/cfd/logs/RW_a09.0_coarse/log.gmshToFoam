@@ -13,7 +13,7 @@ Time   : 23:25:01
 Host   : vm
 PID    : 19971
 I/O    : uncollated
-Case   : /tmp/claude-0/cfdruns/RW_a09.0_coarse
+Case   : /work/cfdruns/RW_a09.0_coarse
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)

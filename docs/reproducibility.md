@@ -28,7 +28,7 @@ vdpm research --out results --browser-output golden/browser-engine-output.json
 
 ## Regenerating the revision study
 
-The evidence of the revised manuscript is regenerated in three steps. OpenFOAM v2412 must be on the path (for example the conda-forge build), and the Python extra `revision` installed (`pip install -e ".[revision]"`).
+The evidence of the revised manuscript is regenerated in three steps. OpenFOAM v2412 must be on the path (for example the conda-forge build), and the Python extra `revision` installed (`pip install -e ".[revision]"`). The case driver sources the OpenFOAM environment from `~/openfoam/etc/bashrc`; set `VDPM_FOAM_BASHRC` to use another location. Absolute paths in the archived solver logs under `results/cfd/logs` are shown with the working directory replaced by `/work/`.
 
 ```bash
 python cfd/campaign.py --root <work-dir> --workers 4         # CFD: 37 cases, about 9 core-hours

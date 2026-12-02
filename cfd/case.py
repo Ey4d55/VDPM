@@ -21,7 +21,7 @@ import numpy as np
 from geometry import naca4, place_section, write_selig, write_stl
 from mesh import MeshSpec, build_mesh
 
-FOAM_BASHRC = os.environ.get("VDPM_FOAM_BASHRC", "/tmp/claude-0/ofenv/etc/bashrc")
+FOAM_BASHRC = os.environ.get("VDPM_FOAM_BASHRC", os.path.expanduser("~/openfoam/etc/bashrc"))
 
 #: Air at 25 deg C, 1 atm (paper Fig. 4 values: rho 1.225, mu 1.789e-5).
 RHO = 1.225
