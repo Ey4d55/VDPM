@@ -1,6 +1,6 @@
 {
  "format": "vdpm-golden/1",
- "generator": "vdpm 0.1.0 (Python reference implementation)",
+ "generator": "vdpm 0.2.0 (Python reference implementation)",
  "relative_tolerance": 1e-12,
  "setups": [
   {

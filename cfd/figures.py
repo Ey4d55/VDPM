@@ -547,7 +547,8 @@ def main() -> None:
             ),
         ),
     ):
-        save(fig, a.out, stem)
+        # the mesh plot has ~100 000 polygons: an SVG would be ~40 MB, so PNG and PDF only
+        save(fig, a.out, stem, ("png", "pdf") if stem == "fig_cfd_mesh" else ("png", "svg", "pdf"))
         plt.close(fig)
         caps[stem] = cap
     (a.out / "captions.json").write_text(json.dumps(caps, indent=2))
