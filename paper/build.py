@@ -40,13 +40,16 @@ PLACEHOLDER = re.compile(r"\{\{([a-z0-9_]+)\}\}")
 FIG_DECL = re.compile(r"^!\[(.*)\]\(([^)]+)\)\{#fig:([a-z0-9_-]+)([^}]*)\}\s*$", re.M)
 TBL_DECL = re.compile(r"^Table \{tbl:([a-z0-9_-]+)\}\.", re.M)
 REF = re.compile(r"\{(fig|tbl):([a-z0-9_-]+)\}")
+# pandoc drops \tag{} when it writes Word equations, so the number is written into the equation
+TAG = re.compile(r"\s*\\tag\{([^}]*)\}\s*\$\$")
 
 
 def fill(text: str, values: dict[str, str], name: str) -> str:
     missing = sorted({k for k in PLACEHOLDER.findall(text) if k not in values})
     if missing:
         sys.exit(f"{name}: no value for placeholder(s) {', '.join(missing)}")
-    return PLACEHOLDER.sub(lambda m: str(values[m.group(1)]), text)
+    text = PLACEHOLDER.sub(lambda m: str(values[m.group(1)]), text)
+    return TAG.sub(lambda m: rf" \qquad\qquad ({m.group(1)})$$", text)
 
 
 def number(text: str, numbers: dict[str, dict[str, int]] | None = None) -> tuple[str, dict]:

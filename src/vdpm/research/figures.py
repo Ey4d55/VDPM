@@ -81,10 +81,12 @@ def apply_style() -> None:
     )
 
 
-def save(fig: Figure, out_dir: Path, stem: str) -> list[Path]:
+def save(
+    fig: Figure, out_dir: Path, stem: str, formats: tuple[str, ...] = ("png", "svg", "pdf")
+) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
-    for ext in ("png", "svg", "pdf"):
+    for ext in formats:
         path = out_dir / f"{stem}.{ext}"
         fig.savefig(path, metadata={"Date": None} if ext in ("svg", "pdf") else None)
         paths.append(path)
