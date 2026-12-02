@@ -84,9 +84,11 @@ def mesh_rows(cases: list[dict[str, str]]) -> str:
         osc_l = max(float(r["cl_osc"]) / abs(float(r["cl"])) for r in g)
         osc_d = max(float(r["cd_osc"]) / abs(float(r["cd"])) for r in g)
         yavg = [float(r["yplus_avg"]) for r in g]
+        ylo, yhi = f(min(yavg), 2), f(max(yavg), 2)
+        yrange = ylo if ylo == yhi else f"{ylo}–{yhi}"
         out.append(
             f"| {names[key[0]]} | {key[1]} | {len(g)} | {ncell} | {f(mx('max_non_orthogonality_deg'), 1)} "
-            f"| {f(mx('max_skewness'), 2)} | {f(min(yavg), 2)}–{f(max(yavg), 2)} | {f(mx('yplus_max'), 2)} "
+            f"| {f(mx('max_skewness'), 2)} | {yrange} | {f(mx('yplus_max'), 2)} "
             f"| {pct(osc_l, 2)} / {pct(osc_d, 2)} |"
         )
     return "\n".join(out)

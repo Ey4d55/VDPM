@@ -208,7 +208,9 @@ def fig_validation(runs: Path, cfd: Path, ref: Path):  # type: ignore[no-untyped
             ax.plot(
                 h, [float(r[q]) for r in rows], marker=mk, ms=3.5, color=col, label=f"{src} (SST)"
             )
-        ours = [r for r in val if r["source"].startswith("OpenFOAM")]
+        ours = [
+            r for r in val if r["source"].startswith("OpenFOAM") and "wake band" not in r["mesh"]
+        ]
         h = [1 / np.sqrt(float(r["cells"])) for r in ours]
         ax.plot(
             h,

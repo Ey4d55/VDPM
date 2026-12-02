@@ -111,7 +111,7 @@ Circuits A, B and C are synthetic layouts that reproduce the summary statistics 
 
 ## Limitations
 
-VDPM is a quasi-steady, point-mass screening model. It has no lap-time simulation, uses a single friction coefficient, and does not model load transfer, tyre load sensitivity, aero balance or elevation. In the held-out study of the revised manuscript, the calibrated ranking agrees well with an independent lap-time model, but it does not outperform ranking by downforce alone or a point-mass lap simulation, and the feasibility gate does not agree with the reference model beyond chance. Use the gate as a diagnostic, not to exclude setups. See [docs/method.md](docs/method.md#assumptions-and-limitations).
+VDPM is a quasi-steady, point-mass screening model. It has no lap-time simulation, uses a single friction coefficient, and does not model load transfer, tyre load sensitivity, aero balance or elevation. In the held-out study of the revised manuscript, the calibrated ranking agrees well with an independent lap-time model, but it does not outperform ranking by downforce alone or a point-mass lap simulation, and the feasibility gate agrees with the reference model little better than chance. Use the gate as a diagnostic, not to exclude setups. See [docs/method.md](docs/method.md#assumptions-and-limitations).
 
 ## Citation and licence
 
