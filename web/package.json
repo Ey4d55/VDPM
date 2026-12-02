@@ -1,7 +1,7 @@
 {
   "name": "vdpm-racetwin-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "VDPM-RaceTwin interactive decision-support dashboard",
   "scripts": {

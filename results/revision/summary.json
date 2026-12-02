@@ -1,0 +1,687 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": "4"
+  },
+  "plausibility": {
+    "tracks": 18,
+    "mean_error_pct": -1.1890027714620741,
+    "mean_abs_error_pct": 1.5863810293710676,
+    "max_abs_error_pct": 3.5415725381636447,
+    "pearson_r": 0.9922249419867379,
+    "mass_kg": 733.0,
+    "air_density": 1.18
+  },
+  "mu_eff": {
+    "value": 1.791487730168381,
+    "n_apexes": 85,
+    "q25": 1.7395150103268135,
+    "q75": 1.8177066372986377,
+    "min": 1.559494071735558,
+    "max": 1.8375896074949996
+  },
+  "split": {
+    "train": [
+      "SaoPaulo",
+      "Catalunya",
+      "Austin",
+      "Silverstone",
+      "Sochi",
+      "YasMarina",
+      "Hockenheim",
+      "Spa",
+      "Montreal"
+    ],
+    "test": [
+      "Suzuka",
+      "Budapest",
+      "Sepang",
+      "Shanghai",
+      "Melbourne",
+      "MexicoCity",
+      "Sakhir",
+      "Spielberg",
+      "Monza"
+    ]
+  },
+  "v_top_mps": 87.79155533873697,
+  "h1": [
+    {
+      "lambda": 0.94,
+      "split": "test",
+      "decisions": 900,
+      "both_feasible": 740,
+      "both_infeasible": 0,
+      "vdpm_only_feasible": 160,
+      "reference_only_feasible": 0,
+      "agreement": 0.8222222222222222,
+      "cohen_kappa": 0.0,
+      "corner_agreement": 0.9664893617021276,
+      "reference_feasible_share": 0.8222222222222222
+    },
+    {
+      "lambda": 0.96,
+      "split": "test",
+      "decisions": 900,
+      "both_feasible": 665,
+      "both_infeasible": 0,
+      "vdpm_only_feasible": 235,
+      "reference_only_feasible": 0,
+      "agreement": 0.7388888888888889,
+      "cohen_kappa": 0.0,
+      "corner_agreement": 0.9127659574468086,
+      "reference_feasible_share": 0.7388888888888889
+    },
+    {
+      "lambda": 0.98,
+      "split": "test",
+      "decisions": 900,
+      "both_feasible": 540,
+      "both_infeasible": 89,
+      "vdpm_only_feasible": 271,
+      "reference_only_feasible": 0,
+      "agreement": 0.6988888888888889,
+      "cohen_kappa": 0.28268925357331925,
+      "corner_agreement": 0.8056382978723404,
+      "reference_feasible_share": 0.6
+    },
+    {
+      "lambda": 1.0,
+      "split": "test",
+      "decisions": 900,
+      "both_feasible": 0,
+      "both_infeasible": 556,
+      "vdpm_only_feasible": 0,
+      "reference_only_feasible": 344,
+      "agreement": 0.6177777777777778,
+      "cohen_kappa": 0.0,
+      "corner_agreement": 0.6582978723404256,
+      "reference_feasible_share": 0.38222222222222224
+    },
+    {
+      "lambda": 1.02,
+      "split": "test",
+      "decisions": 900,
+      "both_feasible": 0,
+      "both_infeasible": 900,
+      "vdpm_only_feasible": 0,
+      "reference_only_feasible": 0,
+      "agreement": 1.0,
+      "cohen_kappa": NaN,
+      "corner_agreement": 0.770531914893617,
+      "reference_feasible_share": 0.0
+    }
+  ],
+  "weights": {
+    "theta0": 0.15,
+    "theta1": 0.2,
+    "w_M": 0.3,
+    "train_kendall_tau": 0.8052974186307521,
+    "train_regret_s": 0.014567872654115237
+  },
+  "h2": [
+    {
+      "method": "VDPM (calibrated weights)",
+      "split": "test",
+      "tracks": 9,
+      "kendall_tau_mean": 0.7799775533108868,
+      "kendall_tau_sd": 0.0988783356305108,
+      "spearman_rho_mean": 0.9218415174850817,
+      "regret_mean_s": 0.019500168946684146,
+      "regret_max_s": 0.13280325427230366,
+      "top5_hit_rate": 0.8888888888888888
+    },
+    {
+      "method": "VDPM (manuscript default weights)",
+      "split": "test",
+      "tracks": 9,
+      "kendall_tau_mean": 0.010415263748597062,
+      "kendall_tau_sd": 0.31013021135683677,
+      "spearman_rho_mean": -0.015204187085375211,
+      "regret_mean_s": 0.46813790909793973,
+      "regret_max_s": 0.8148808779611443,
+      "top5_hit_rate": 0.1111111111111111
+    },
+    {
+      "method": "Drag only",
+      "split": "test",
+      "tracks": 9,
+      "kendall_tau_mean": -0.4894276094276095,
+      "kendall_tau_sd": 0.113601835382826,
+      "spearman_rho_mean": -0.6688935560222687,
+      "regret_mean_s": 1.5953757373745026,
+      "regret_max_s": 2.2661788225298807,
+      "top5_hit_rate": 0.0
+    },
+    {
+      "method": "Downforce only",
+      "split": "test",
+      "tracks": 9,
+      "kendall_tau_mean": 0.7184736251402919,
+      "kendall_tau_sd": 0.11123551855782758,
+      "spearman_rho_mean": 0.8772330566389972,
+      "regret_mean_s": 0.017112158406552187,
+      "regret_max_s": 0.13280325427230366,
+      "top5_hit_rate": 0.8888888888888888
+    },
+    {
+      "method": "Efficiency (C_DF/C_D)",
+      "split": "test",
+      "tracks": 9,
+      "kendall_tau_mean": 0.7497194163860832,
+      "kendall_tau_sd": 0.07655182602387403,
+      "spearman_rho_mean": 0.9051145114511451,
+      "regret_mean_s": 0.035589274229246196,
+      "regret_max_s": 0.0831357713945522,
+      "top5_hit_rate": 0.8888888888888888
+    },
+    {
+      "method": "Point-mass QSS lap time",
+      "split": "test",
+      "tracks": 9,
+      "kendall_tau_mean": 0.8016161616161618,
+      "kendall_tau_sd": 0.07614500260886362,
+      "spearman_rho_mean": 0.9393846051271795,
+      "regret_mean_s": 0.009284792157394072,
+      "regret_max_s": 0.043025804148044244,
+      "top5_hit_rate": 1.0
+    }
+  ],
+  "gated_decision": [
+    {
+      "lambda": 0.94,
+      "method": "VDPM gated (calibrated weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.024280813852022395,
+      "kendall_tau_mean": 0.7837934904601572
+    },
+    {
+      "lambda": 0.94,
+      "method": "VDPM gated (manuscript default weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.36835464660823747,
+      "kendall_tau_mean": 0.055802469135802474
+    },
+    {
+      "lambda": 0.94,
+      "method": "VDPM (calibrated weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.019500168946684146,
+      "kendall_tau_mean": 0.7799775533108867
+    },
+    {
+      "lambda": 0.94,
+      "method": "VDPM (manuscript default weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.46813790909793973,
+      "kendall_tau_mean": 0.010415263748597081
+    },
+    {
+      "lambda": 0.94,
+      "method": "Drag only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 1.0,
+      "regret_mean_s": 1.5953757373745026,
+      "kendall_tau_mean": -0.4894276094276095
+    },
+    {
+      "lambda": 0.94,
+      "method": "Downforce only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.017112158406552187,
+      "kendall_tau_mean": 0.7184736251402919
+    },
+    {
+      "lambda": 0.94,
+      "method": "Efficiency (C_DF/C_D) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.035589274229246196,
+      "kendall_tau_mean": 0.7497194163860832
+    },
+    {
+      "lambda": 0.94,
+      "method": "Point-mass QSS lap time (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.009284792157394072,
+      "kendall_tau_mean": 0.8016161616161617
+    },
+    {
+      "lambda": 0.96,
+      "method": "VDPM gated (calibrated weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.019500168946684146,
+      "kendall_tau_mean": 0.778540965207632
+    },
+    {
+      "lambda": 0.96,
+      "method": "VDPM gated (manuscript default weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.4444444444444444,
+      "regret_mean_s": 0.44909614961021777,
+      "kendall_tau_mean": 0.013198653198653204
+    },
+    {
+      "lambda": 0.96,
+      "method": "VDPM (calibrated weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.019500168946684146,
+      "kendall_tau_mean": 0.7799775533108867
+    },
+    {
+      "lambda": 0.96,
+      "method": "VDPM (manuscript default weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.4444444444444444,
+      "regret_mean_s": 0.46813790909793973,
+      "kendall_tau_mean": 0.010415263748597081
+    },
+    {
+      "lambda": 0.96,
+      "method": "Drag only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 1.0,
+      "regret_mean_s": 1.5953757373745026,
+      "kendall_tau_mean": -0.4894276094276095
+    },
+    {
+      "lambda": 0.96,
+      "method": "Downforce only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.017112158406552187,
+      "kendall_tau_mean": 0.7184736251402919
+    },
+    {
+      "lambda": 0.96,
+      "method": "Efficiency (C_DF/C_D) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.035589274229246196,
+      "kendall_tau_mean": 0.7497194163860832
+    },
+    {
+      "lambda": 0.96,
+      "method": "Point-mass QSS lap time (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.009284792157394072,
+      "kendall_tau_mean": 0.8016161616161617
+    },
+    {
+      "lambda": 0.98,
+      "method": "VDPM gated (calibrated weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.019500168946684146,
+      "kendall_tau_mean": 0.7426037688209973
+    },
+    {
+      "lambda": 0.98,
+      "method": "VDPM gated (manuscript default weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.4444444444444444,
+      "regret_mean_s": 0.4452547506682802,
+      "kendall_tau_mean": 0.029505326134539624
+    },
+    {
+      "lambda": 0.98,
+      "method": "VDPM (calibrated weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.019500168946684146,
+      "kendall_tau_mean": 0.7799775533108867
+    },
+    {
+      "lambda": 0.98,
+      "method": "VDPM (manuscript default weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.4444444444444444,
+      "regret_mean_s": 0.46813790909793973,
+      "kendall_tau_mean": 0.010415263748597081
+    },
+    {
+      "lambda": 0.98,
+      "method": "Drag only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 1.0,
+      "regret_mean_s": 1.5953757373745026,
+      "kendall_tau_mean": -0.4894276094276095
+    },
+    {
+      "lambda": 0.98,
+      "method": "Downforce only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.017112158406552187,
+      "kendall_tau_mean": 0.7184736251402919
+    },
+    {
+      "lambda": 0.98,
+      "method": "Efficiency (C_DF/C_D) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.035589274229246196,
+      "kendall_tau_mean": 0.7497194163860832
+    },
+    {
+      "lambda": 0.98,
+      "method": "Point-mass QSS lap time (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.009284792157394072,
+      "kendall_tau_mean": 0.8016161616161617
+    },
+    {
+      "lambda": 1.0,
+      "method": "VDPM gated (calibrated weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": NaN
+    },
+    {
+      "lambda": 1.0,
+      "method": "VDPM gated (manuscript default weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": NaN
+    },
+    {
+      "lambda": 1.0,
+      "method": "VDPM (calibrated weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.11111111111111116,
+      "regret_mean_s": 0.01634305260331972,
+      "kendall_tau_mean": 0.7799775533108867
+    },
+    {
+      "lambda": 1.0,
+      "method": "VDPM (manuscript default weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.7777777777777778,
+      "regret_mean_s": 0.46498079275457527,
+      "kendall_tau_mean": 0.010415263748597081
+    },
+    {
+      "lambda": 1.0,
+      "method": "Drag only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 1.0,
+      "regret_mean_s": 1.5922186210311382,
+      "kendall_tau_mean": -0.4894276094276095
+    },
+    {
+      "lambda": 1.0,
+      "method": "Downforce only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.11111111111111116,
+      "regret_mean_s": 0.013955042063187761,
+      "kendall_tau_mean": 0.7184736251402919
+    },
+    {
+      "lambda": 1.0,
+      "method": "Efficiency (C_DF/C_D) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.0,
+      "regret_mean_s": 0.03243215788588177,
+      "kendall_tau_mean": 0.7497194163860832
+    },
+    {
+      "lambda": 1.0,
+      "method": "Point-mass QSS lap time (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": 0.11111111111111116,
+      "regret_mean_s": 0.006127675814029645,
+      "kendall_tau_mean": 0.8016161616161617
+    },
+    {
+      "lambda": 1.02,
+      "method": "VDPM gated (calibrated weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": NaN
+    },
+    {
+      "lambda": 1.02,
+      "method": "VDPM gated (manuscript default weights)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": NaN
+    },
+    {
+      "lambda": 1.02,
+      "method": "VDPM (calibrated weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": 0.7799775533108867
+    },
+    {
+      "lambda": 1.02,
+      "method": "VDPM (manuscript default weights) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": 0.010415263748597081
+    },
+    {
+      "lambda": 1.02,
+      "method": "Drag only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": -0.4894276094276095
+    },
+    {
+      "lambda": 1.02,
+      "method": "Downforce only (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": 0.7184736251402919
+    },
+    {
+      "lambda": 1.02,
+      "method": "Efficiency (C_DF/C_D) (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": 0.7497194163860832
+    },
+    {
+      "lambda": 1.02,
+      "method": "Point-mass QSS lap time (no gate)",
+      "tracks": 9,
+      "infeasible_pick_rate": NaN,
+      "regret_mean_s": NaN,
+      "kendall_tau_mean": 0.8016161616161617
+    }
+  ],
+  "vectorised_vs_package_max_abs_diff": 0.0,
+  "ablation": [
+    {
+      "variant": "Full VDPM",
+      "theta0": 0.15,
+      "theta1": 0.2,
+      "w_M": 0.3,
+      "test_kendall_tau": 0.7799775533108867,
+      "test_regret_unconstrained_s": 0.019500168946684146,
+      "test_regret_gated_lambda1_s": NaN,
+      "test_infeasible_pick_rate_lambda1": NaN
+    },
+    {
+      "variant": "No feasibility gate",
+      "theta0": 0.15,
+      "theta1": 0.2,
+      "w_M": 0.3,
+      "test_kendall_tau": 0.7799775533108867,
+      "test_regret_unconstrained_s": 0.019500168946684146,
+      "test_regret_gated_lambda1_s": 0.01634305260331972,
+      "test_infeasible_pick_rate_lambda1": 0.11111111111111116
+    },
+    {
+      "variant": "No circuit-dependent weights",
+      "theta0": 0.3,
+      "theta1": 0.0,
+      "w_M": 0.4,
+      "test_kendall_tau": 0.7731537598204264,
+      "test_regret_unconstrained_s": 0.03341168603485142,
+      "test_regret_gated_lambda1_s": NaN,
+      "test_infeasible_pick_rate_lambda1": NaN
+    },
+    {
+      "variant": "No grip term (w_G = 0)",
+      "theta0": 1.0,
+      "theta1": 0.0,
+      "w_M": 0.4,
+      "test_kendall_tau": -0.4448933782267116,
+      "test_regret_unconstrained_s": 1.5953757373745026,
+      "test_regret_gated_lambda1_s": NaN,
+      "test_infeasible_pick_rate_lambda1": NaN
+    },
+    {
+      "variant": "No margin term (w_M = 0)",
+      "theta0": 0.1,
+      "theta1": 0.2,
+      "w_M": 0.0,
+      "test_kendall_tau": 0.7790347923681258,
+      "test_regret_unconstrained_s": 0.020745942259667218,
+      "test_regret_gated_lambda1_s": NaN,
+      "test_infeasible_pick_rate_lambda1": NaN
+    },
+    {
+      "variant": "No drag term (w_D = 0)",
+      "theta0": 0.0,
+      "theta1": 0.0,
+      "w_M": 0.0,
+      "test_kendall_tau": 0.7184736251402919,
+      "test_regret_unconstrained_s": 0.017112158406552187,
+      "test_regret_gated_lambda1_s": NaN,
+      "test_infeasible_pick_rate_lambda1": NaN
+    }
+  ],
+  "loocv": {
+    "kendall_tau_mean": 0.7879685746352414,
+    "kendall_tau_sd": 0.0862007574021164,
+    "regret_mean_s": 0.015373685001883075,
+    "top5_hit_rate": 0.8888888888888888,
+    "default_kendall_tau_mean": 0.08588103254769922,
+    "default_regret_mean_s": 0.35755251546590155,
+    "pointmass_kendall_tau_mean": 0.8091133557800225,
+    "pointmass_regret_mean_s": 0.009898144889541684,
+    "mu_eff_range": [
+      1.7876401159583255,
+      1.7909400221770886
+    ]
+  },
+  "gci_bounds_used": {
+    "cl": 0.13883843314882974,
+    "cd": 0.08943418102268597
+  },
+  "uncertainty": {
+    "ranges": {
+      "mu_eff": [
+        1.7395150103268135,
+        1.791487730168381,
+        1.8177066372986377
+      ],
+      "mass_kg": [
+        750.0,
+        800.0,
+        850.0
+      ],
+      "air_density": [
+        1.15,
+        1.225,
+        1.25
+      ],
+      "section_cl_rel": [
+        -0.13883843314882974,
+        0.0,
+        0.13883843314882974
+      ],
+      "section_cd_rel": [
+        -0.08943418102268597,
+        0.0,
+        0.08943418102268597
+      ],
+      "endplate_factor": [
+        1.2,
+        1.5,
+        1.8
+      ],
+      "oswald": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "speed_scale": [
+        0.97,
+        1.0,
+        1.03
+      ],
+      "radius_scale": [
+        0.95,
+        1.0,
+        1.05
+      ],
+      "theta0_offset": [
+        -0.1,
+        0.0,
+        0.1
+      ]
+    },
+    "nominal": {
+      "test_kendall_tau": 0.7799775533108867,
+      "test_regret_s": 0.019500168946684146,
+      "h1_agreement_lambda1": 0.6177777777777776,
+      "same_pick_rate": 1.0,
+      "rank_tau_vs_nominal": 1.0,
+      "gate_flip_rate": 0.0,
+      "gate_flip_rate_near_zero_margin": 0.0
+    },
+    "mc_samples": 500,
+    "mc_seed": 20261201,
+    "mc_test_kendall_tau_mean": 0.7621498540965208,
+    "mc_test_kendall_tau_p05": 0.7040269360269361,
+    "mc_test_kendall_tau_p95": 0.7910235690235691,
+    "mc_test_regret_s_mean": 0.02469139411643864,
+    "mc_test_regret_s_p05": 0.01685660020691652,
+    "mc_test_regret_s_p95": 0.03812485110529609,
+    "mc_h1_agreement_lambda1_mean": 0.5975066666666665,
+    "mc_h1_agreement_lambda1_p05": 0.38222222222222224,
+    "mc_h1_agreement_lambda1_p95": 0.7179444444444442,
+    "mc_same_pick_rate_mean": 0.6288888888888889,
+    "mc_same_pick_rate_p05": 0.3333333333333333,
+    "mc_same_pick_rate_p95": 1.0,
+    "mc_rank_tau_vs_nominal_mean": 0.9289607182940517,
+    "mc_rank_tau_vs_nominal_p05": 0.835510662177329,
+    "mc_rank_tau_vs_nominal_p95": 0.9869450056116725,
+    "mc_gate_flip_rate_mean": 0.19710222222222223,
+    "mc_gate_flip_rate_p05": 0.0,
+    "mc_gate_flip_rate_p95": 1.0,
+    "mc_gate_flip_rate_near_zero_margin_mean": 0.19710222222222223,
+    "mc_gate_flip_rate_near_zero_margin_p05": 0.0,
+    "mc_gate_flip_rate_near_zero_margin_p95": 1.0
+  },
+  "runtime": {
+    "vdpm_package_s": 0.004610717399979573,
+    "vdpm_vectorised_s": 5.026966670508651e-05,
+    "pointmass_qss_s": 0.19995508333371012,
+    "reference_qss_s": 21.664180026667356
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "circuits": {
+    "A": {
+      "character": "high-speed",
+      "elevation_change_m": 12.0,
+      "key": "A",
+      "lap_time_s": 82.4,
+      "length_m": 5790.0,
+      "mean_corner_radius_m": 320.0,
+      "name": "Circuit A",
+      "straight_fraction": 0.72,
+      "turns": 11
+    },
+    "B": {
+      "character": "balanced",
+      "elevation_change_m": 26.0,
+      "key": "B",
+      "lap_time_s": 74.8,
+      "length_m": 4360.0,
+      "mean_corner_radius_m": 210.0,
+      "name": "Circuit B",
+      "straight_fraction": 0.48,
+      "turns": 14
+    },
+    "C": {
+      "character": "technical",
+      "elevation_change_m": 38.0,
+      "key": "C",
+      "lap_time_s": 69.5,
+      "length_m": 3610.0,
+      "mean_corner_radius_m": 120.0,
+      "name": "Circuit C",
+      "straight_fraction": 0.28,
+      "turns": 18
+    }
+  },
+  "corner_demand_a_ref_mps2": 15.0,
+  "environment": {
+    "air_density_kgm3": 1.225,
+    "gravity_mps2": 9.81
+  },
+  "gate": "strict",
+  "normalisation": "ratio",
+  "setups": [
+    {
+      "C_D": 0.8,
+      "C_DF": 2.5,
+      "name": "Setup A"
+    },
+    {
+      "C_D": 1.1,
+      "C_DF": 3.5,
+      "name": "Setup B"
+    }
+  ],
+  "vehicle": {
+    "friction": 1.5,
+    "mass_kg": 800.0,
+    "reference_area_m2": 1.5
+  },
+  "weights_rule": "w_M = 0.2, w_D = 0.8 s, w_G = 0.8 (1 - s); s = circuit straight fraction"
+}

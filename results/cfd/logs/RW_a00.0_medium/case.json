@@ -1,0 +1,46 @@
+{
+  "spec": {
+    "name": "RW_a00.0_medium",
+    "naca": "4412",
+    "chord": 0.25,
+    "speed": 50.0,
+    "alpha_deg": 0.0,
+    "inverted": true,
+    "h_over_c": null,
+    "mesh_scale": 1.4142135623730951,
+    "first_cell": 0.0,
+    "target_yplus": 0.5,
+    "turb_intensity": 0.005,
+    "visc_ratio": 1.0,
+    "iterations": 3000,
+    "span_m": 0.0,
+    "meta": {
+      "family": "RW"
+    }
+  },
+  "mesh": {
+    "chord": 0.25,
+    "first_cell": 3.3981925796794884e-06,
+    "growth": 1.2,
+    "bl_thickness": 0.04,
+    "surf_size": 0.004,
+    "le_te_size": 0.0012,
+    "wake_size": 0.01,
+    "far_size": 4.0,
+    "domain": "free",
+    "upstream": 50.0,
+    "downstream": 100.0,
+    "half_height": 50.0,
+    "span": 0.01,
+    "scale": 1.4142135623730951,
+    "te_fan": true
+  },
+  "gmsh": {
+    "nodes": 84132,
+    "cells": 70202
+  },
+  "first_cell_m": 3.3981925796794884e-06,
+  "reynolds": 855925.0978200113,
+  "nu": 1.460408163265306e-05,
+  "rho": 1.225
+}

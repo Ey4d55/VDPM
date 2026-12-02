@@ -1,0 +1,7 @@
+{
+  "fig_cfd_validation": "DSMA661 airfoil, Re = 1.2e6, alpha = 0 (NASA TMR 2DANW): forces against the CFL3D and FUN3D SST grid families, surface pressure, and wake velocity against the experiment.",
+  "fig_cfd_gci": "Grid convergence of the five three-mesh families (coarse, medium, fine; refinement ratio about 1.36 in N^-1/2). Error bars: adopted discretisation uncertainty of the fine and the medium (production) solution; stars: Richardson extrapolation where the observed order p lies between 1 and 2.",
+  "fig_cfd_mesh": "Production (medium) mesh of the front wing at 6 deg and h/c = 0.22 (75,462 cells): quadrilateral boundary-layer cells around the section, triangles elsewhere, refined at the leading and trailing edges, in the wake and above the moving ground.",
+  "fig_cfd_convergence": "Residual and lift-coefficient histories; forces are averaged over the last 500 iterations.",
+  "fig_cfd_fields": "Pressure coefficient and streamlines from the converged OpenFOAM fields (medium mesh). The dark band is the moving ground."
+}

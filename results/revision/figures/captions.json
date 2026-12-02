@@ -1,0 +1,13 @@
+{
+  "fig_r_operating_points": "Table 3 inputs (m = 800 kg, A = 1.5 m^2, rho = 1.225 kg/m^3, mu = 1.5). (a, b) Drag and downforce against speed; dashed lines mark every speed that appears in the original manuscript. (c) Margin at 30 m/s against radius, with the three gate cases of Table 3.",
+  "fig_r_aeromap": "(a, b) 2D section coefficients from the OpenFOAM campaign (inverted NACA 4412, Re = 8.6e5, medium mesh). (c) The 100 composed car-level candidates, coloured by front aero balance; diamonds: the prescribed Setups A and B of Table 3.",
+  "fig_r_mu_calibration": "Friction that makes the VDPM grip law reproduce the reference model's steady-state cornering limit of the baseline car at every grip-limited apex. The fall with speed is the tyre load sensitivity that a constant mu cannot represent.",
+  "fig_r_h1": "H1 on the nine held-out tracks: does the VDPM gate agree with the independent reference model on whether each of the 100 candidates can hold every apex speed lambda * v_baseline?",
+  "fig_r_h2": "H2 on the nine held-out tracks, 100 candidates each. Bars: mean; dots: individual tracks. Regret is the reference lap time of the selected candidate minus that of the fastest candidate.",
+  "fig_r_gated": "Constrained selection on the held-out tracks: the pick must hold every apex target in the reference model. Negative regret means an infeasible, nominally faster candidate was picked.",
+  "fig_r_ablation": "Ablation on the nine held-out tracks; every variant is recalibrated on the training tracks.",
+  "fig_r_uncertainty": "Uncertainty of the VDPM inputs with the reference truth fixed. (a) One-at-a-time ranges; (b, c) Monte Carlo with all inputs drawn uniformly from the same ranges.",
+  "fig_r_runtime": "Mean over Monza, Budapest and Spa on one core of the machine described in Sec. 3.",
+  "fig_r_plausibility": "Reference lap-time model against measured qualifying laps (shaded: +/-3%).",
+  "fig_r_tracks": "The 18 F1 racing lines of the TUM racetrack database (commit e59595d). Blue: corner runs (|kappa| >= 1/400 m^-1); grey: straights. s is the straight fraction; 'train'/'test' is the split."
+}

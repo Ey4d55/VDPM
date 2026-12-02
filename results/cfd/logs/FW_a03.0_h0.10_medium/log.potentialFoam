@@ -1,0 +1,52 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v2412 OPENFOAM=2412 version=v2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : potentialFoam -writephi
+Date   : Dec 01 2026
+Time   : 22:19:55
+Host   : vm
+PID    : 16251
+I/O    : uncollated
+Case   : /work/cfdruns/FW_a03.0_h0.10_medium
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+potentialFlow: Operating solver in PISO mode
+
+Reading velocity field U
+
+Constructing pressure field p
+
+Constructing velocity potential field Phi
+
+No MRF models present
+
+
+Calculating potential flow
+GAMG:  Solving for Phi, Initial residual = 1, Final residual = 0.006737016302, No Iterations 26
+GAMG:  Solving for Phi, Initial residual = 0.09509479432, Final residual = 0.000781478302, No Iterations 3
+GAMG:  Solving for Phi, Initial residual = 0.0100350739, Final residual = 8.616718654e-05, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 0.004803145484, Final residual = 4.336888069e-05, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 0.002840320943, Final residual = 2.81436762e-05, No Iterations 7
+GAMG:  Solving for Phi, Initial residual = 0.00203268603, Final residual = 1.709842527e-05, No Iterations 8
+GAMG:  Solving for Phi, Initial residual = 0.001463467475, Final residual = 1.313022426e-05, No Iterations 8
+Continuity error = 0.00765399478
+Interpolated velocity error = 2.512122828e-05
+ExecutionTime = 0.43 s  ClockTime = 1 s
+
+End
+
